@@ -1,0 +1,21 @@
+<includeonly>{{#widget:AkComponents}}{{#widget:style|style=.enemy-sm {display: none;} .enemycatediv .enemycate{display:grid;grid-template-columns:repeat(auto-fill,72px);} @media (max-width: 639px){.enemycatediv .enemycate{grid-template-columns:repeat(auto-fill,55px);}.enemycatediv .ak-panel__body, .enemycatediv .ak-card__body {padding: var(--ak-space-2);} .enemy-md {display: none;} .enemy-sm {display: unset;} } }}<div class="ak-host ak-panel ak-panel--collapsible is-collapsed enemycatediv">
+  <div class="ak-panel__head" style="{{{标题样式|}}}">
+  <h3 class="ak-panel__title" style="text-align:center;">
+   <span role="button" tabindex="0"><big>{{{标题|{{{活动名称|{{ROOTPAGENAME}}}}}}}}</big><br>作战环境&敌人一览表</span>
+  </h3>
+ </div>
+ <div class="ak-panel__body">{{#if:{{{环境信息|}}}|<div class="ak-card">
+ <div class="ak-card__body" style="background:#2f2f2f;color:#fff;">
+ <span class="ak-card__eyebrow" style="color:unset;">INFO.</span><p class="ak-fs-sm ak-mb-0">{{{环境信息|}}}</p>
+ </div>
+ </div>}}
+ <div class="ak-card">
+ <div class="ak-card__body"><span class="ak-card__eyebrow" style="color:unset;">ENEMY LIST</span>
+ <div class="enemy-md"><div class="enemycate">{{#invoke:EnemyCategory|enemy|{{{活动名称|{{ROOTPAGENAME}}}}}|宽度=72|akskin=1}}</div></div>
+ <div class="enemy-sm"><div class="enemycate">{{#invoke:EnemyCategory|enemy|{{{活动名称|{{ROOTPAGENAME}}}}}|宽度=55|akskin=1}}</div></div>
+ </div>
+ </div>
+ </div>
+</div></includeonly><noinclude>
+{{doc}}
+</noinclude>
