@@ -1,0 +1,9 @@
+.diff_block {background:#2F2F2F; color:#FFF;}
+.diff_block a, .diff_block .term {
+    color:orange;
+}
+.diff_block .poem p { 
+	margin-top: 0em ! important; 
+	margin-bottom: 0em ! important; 
+	text-indent: 0em !important;
+}

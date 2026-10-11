@@ -1,0 +1,28 @@
+#EnemyCE > span > a{color:#FFF}
+@media screen and (max-width:700px) {
+  .stage-enemy-table-scroll {
+    max-width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    margin:0.8em 0;
+    border:1px solid #a2a9b1;
+    background:
+      linear-gradient(to right, #fff 30%, rgba(255,255,255,0)),
+      linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) right,
+      radial-gradient(farthest-side at left center, rgba(0,0,0,.18), rgba(0,0,0,0)),
+      radial-gradient(farthest-side at right center, rgba(0,0,0,.18), rgba(0,0,0,0)) right;
+    background-repeat:no-repeat;
+    background-size:24px 100%,24px 100%,10px 100%,10px 100%;
+    background-attachment:local,local,scroll,scroll;
+  }
+  .stage-enemy-table-scroll > .stage-enemy-table {
+    width:max-content !important;
+    min-width:900px;
+    margin:0;
+    white-space:nowrap;
+  }
+  .stage-enemy-table-scroll > .stage-enemy-table th,
+  .stage-enemy-table-scroll > .stage-enemy-table td {
+    white-space:nowrap;
+  }
+}
