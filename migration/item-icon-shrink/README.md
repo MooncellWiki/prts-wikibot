@@ -83,7 +83,8 @@ Minerva 390（Chromium / WebKit）各表尺寸不变。
 390 宽下抽样（预演）：240 页里 1 页（`潮起潮又起` 390 → 441，`模块:CollectGoalTable` 生成的表）；另抽 100 页里 2 页
 （`此地之外` 390 → 398、`危机合约/利刃行动` 表宽 377，都只多出十来像素）。
 
-全量预演（5465 页，360 宽）见下面「全量」一节，量出来的页面按 `../mobile-table/README.md` 第四步的办法包 `ak-table-scroll`。
+全量预演（5465 页，360 宽）没跑完：跑到 500 页时浏览器崩了（`build/icon-shrink/full-360.log`）。之后由全站扫描的整页宽度接手，
+见 `../mobile-table/README.md` 第九步（「收集方式」那组就是这里说的 `模块:CollectGoalTable`）。
 
 ## 落地命令
 
