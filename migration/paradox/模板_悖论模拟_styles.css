@@ -2,35 +2,97 @@
    组件样式由皮肤提供（其他皮肤由 微件:AkComponents 加载），这里只写模板特有的部分。
    见 prts-skin-migration/migration/paradox/README.md */
 
-/* 关卡卡片：wikitext 写不出 <a class>，.ak-stage 写在外层、里面是一条不带类名的真链接，同设计稿首页的 .mp-a。
-   链接得是个真盒子：照抄 .ak-stage 的网格排法（display 与轨道、对齐、间距全部 inherit），铺满卡片的内容区，
-   编号和关卡名排出来与直接放在卡片里一样；::after 铺满整张卡（含内边距）接点击。
-   不能写 display: contents：没有盒子的 <a> 在 Chromium / WebKit 里拖不出去（拖到标签栏开新标签页失效）。
-   焦点环用皮肤自带的 :focus-visible，画在链接盒子上（设计稿用 :has() 画在容器上，css-sanitizer 不认 :has() 和 :focus-visible）。
-   卡片内边距、编号字号照设计稿写在行内：css-sanitizer 不认 font-size: var(…) */
-.prts-paradox .ak-stage > a {
-  display: inherit;
-  grid-template-columns: inherit;
-  grid-template-rows: inherit;
-  grid-auto-flow: inherit;
-  row-gap: inherit;
-  column-gap: inherit;
-  align-items: inherit;
-  justify-items: inherit;
-  grid-area: 1 / 1 / -1 / -1;
-  align-self: stretch;
-  justify-self: stretch;
+/* Vector（新旧两版）的正文不限宽，卡片会跟着铺满整行（1440 宽的窗口里 1215px）；限到 870px，即 Skin:Arknights 在 1440 宽窗口里的卡片宽度。
+   Arknights 自己有阅读区上限、Minerva 是手机版，不用限 */
+body.skin-vector .prts-paradox {
   box-sizing: border-box;
-  height: 100%;
-  color: inherit;
+  max-width: 870px;
+}
+
+/* 关卡入口：照旧版 {{悖论模拟}} 的横幅（设计稿的 .op-paradox-entry，那是样例页自己的样式、不在组件包里）——
+   关卡载入图铺底（文件:悖论模拟_<picId>.png，没有图时是纯深灰底），左端压一枚战斗图标，左「关卡情报」、右关卡名，白字带黑描边阴影。
+   wikitext 写不出 <a class>：类名写在外层 <span> 上，它只负责在页脚里占位（宽度、左边给图标留的 10px），
+   横幅本身画在里面那条真链接上——链接得是个真盒子，没有盒子的 <a> 在 Chromium / WebKit 里拖不出去。
+   焦点环用皮肤自带的 :focus-visible（css-sanitizer 不认这个伪类）。
+   底图外面包一层 <span>：Minerva 有 .content a > img { height: auto !important }，直接放在链接里的图高度定不住、会从横幅底下露出来。
+   css-sanitizer 不认 inset、不认 transition 里的 var()，所以四边分开写、时长与曲线写成 --ak-dur-fast / --ak-ease 的值 */
+.prts-paradox-entry {
+  flex: 0 1 260px;
+  display: flex;
+  min-width: 220px;
+  margin-left: 10px;
+}
+.prts-paradox-entry > a {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px 0 50px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: 0 0 3px #000, 0 0 1px #000;
+  background: #313131;
+  box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.5);
+}
+.prts-paradox-entry > a:hover,
+.prts-paradox-entry > a:visited,
+.prts-paradox-entry > a:focus,
+.prts-paradox-entry > a:active {
+  color: #fff;
   text-decoration: none;
 }
-.prts-paradox .ak-stage > a::after {
+.prts-paradox-entry > a::after {
   content: "";
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.45));
+  transition: background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.prts-paradox-entry > a:hover::after {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.prts-paradox-entry__bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+}
+.prts-paradox-entry__bg > img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+.prts-paradox-entry__icon {
+  position: absolute;
+  z-index: 2;
+  left: -10px;
+  top: 50%;
+  width: 52px;
+  max-width: none;
+  height: 52px;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+.prts-paradox-entry__label,
+.prts-paradox-entry__name {
+  position: relative;
   z-index: 1;
+  white-space: nowrap;
+}
+.prts-paradox-entry__name {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

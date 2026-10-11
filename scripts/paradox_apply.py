@@ -1,8 +1,8 @@
 """悖论模拟改用设计系统的档案类卡片（.ak-archive）：
-把 migration/paradox/ 下的三个源文件写进
-微件:AkComponents、模板:悖论模拟/styles.css（不存在时新建）和 模板:悖论模拟。
+把 migration/paradox/ 下的四个源文件写进
+微件:AkComponents、模板:悖论模拟/picId、模板:悖论模拟/styles.css（不存在时新建）和 模板:悖论模拟。
 
-整页覆盖（源文件是唯一来源）。先写微件和样式表再写模板，模板用到的页面总是先就位。
+整页覆盖（源文件是唯一来源）。先写微件、查表页和样式表再写模板，模板用到的页面总是先就位。
 描述里的黑字走 模板:Color 的语义变量，由 theme_apply.py 的 dark_mode_fix 一步改。
 见 migration/paradox/README.md。
 
@@ -37,23 +37,32 @@ PAGES = [
         f"做法同新首页。见 {DOC}",
     ),
     (
+        "模板:悖论模拟/picId",
+        "模板_悖论模拟_picId.wiki",
+        True,
+        "悖论模拟关卡入口的底图：标题 → 关卡载入图 id"
+        "（游戏 handbook_info_table 的 loadingPicId），"
+        "干员页没填 picId 时 模板:悖论模拟 按 name 来查。"
+        f"见 {DOC}",
+    ),
+    (
         "模板:悖论模拟/styles.css",
         "模板_悖论模拟_styles.css",
         True,
-        "悖论模拟卡片里模板特有的样式：关卡卡片整块可点。"
-        "链接从 display: contents 改成真盒子，修复拖不出链接；"
-        "术语加粗改由模板输出 <b>。"
+        "跟随设计稿：关卡入口从 .ak-stage 卡片换回旧版横幅"
+        "（载入图铺底 + 战斗图标 + 关卡名），样式写在这里；"
+        "底图包一层 span，Minerva 的 a > img { height: auto !important } 不再把它撑出横幅；"
+        "Vector 下卡片限宽 870px。"
         f"见 {DOC}",
     ),
     (
         "模板:悖论模拟",
         "模板_悖论模拟.wiki",
         False,
-        "照设计稿改用档案类卡片 .ak-archive + 关卡卡片 .ak-stage + 道具 .ak-item"
-        "（Skin:Arknights 原生样式、跟随明暗主题；"
-        "其他皮肤由 微件:AkComponents 加载样式），"
-        "描述里 {{color|#000000|…}} 的术语输出为 <b>（同设计稿）；"
-        f"去掉 nomobile / nodesktop 双份渲染与首页死类名；参数不变。见 {DOC}",
+        "跟随设计稿：标题栏去掉 kicker 与「解锁方式」小标，"
+        "解锁条件改成精英化图标（图标_升级_精英化N.png）+ Lv.N、悬停提示全文；"
+        "关卡入口换回旧版横幅，底图取 picId，没填时按 name 查 模板:悖论模拟/picId；"
+        f"参数不变。见 {DOC}",
     ),
 ]
 
