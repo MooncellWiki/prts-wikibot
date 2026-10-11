@@ -97,8 +97,11 @@ uv run python scripts/purge_embeddedin.py 模板:Code
 
 ## 第二、三步：皮肤给正文表格包横滑外壳、放宽竖条（2026-10-03）
 
-状态：**沙箱验证，未上线**。复测后不再作为主方案，只给真二维和归不了类的表兜底，上不上待定（见 `docs/移动端表格问题归类与适配方案.md` §4、§5）。
-改动都没提交，收在两个仓库的 `git stash` 里（`table-fit: 手机正文表格横滑外壳 + 竖条放宽…`）：
+状态：**已放弃**（2026-10-05）。复测后不再作为主方案（见 `docs/移动端表格问题归类与适配方案.md` §4、§5），撑破改由第四步在内容里包外壳、
+竖条改由换版式处理，兜底也不上了。两个仓库收着这批改动的 `git stash` 已删除（prts-design `1a86518`、皮肤 `100b792`，
+`git gc` 之前还能 `git stash apply <sha>` 找回）。下面保留当时的方案与实测作记录。
+
+当时的改动（没提交）：
 
 - `prts-design`：新建 `packages/css/src/table-fit.js`（皮肤与预览共用，无依赖，ES5，同 `sidebar-tree.js` 的做法）；
   `packages/css/src/chrome/responsive.css` ≤639 那条 `table.wikitable { display:block }` 改写；参考皮肤 `skin/`（`skin.json`、
@@ -500,7 +503,8 @@ uv run python scripts/story_chat_apply.py
 
 `新人入门` · 脚本 `scripts/novice_akcollapse_apply.py`
 
-状态：AKCollapse 标题**已上线**（2026-10-04 15:10，BotCathPalug，`新人入门` r434329；沙箱先落地）。折叠表格那一半改在设计系统里（`prts-design` 工作区，**未提交、未同步到皮肤**）。
+状态：AKCollapse 标题**已上线**（2026-10-04 15:10，BotCathPalug，`新人入门` r434329；沙箱先落地）。折叠表格那一半改在设计系统里：
+prts-design ebaeb96（v0.1.20）→ 皮肤 8861709 同步，`../mw` 钉的皮肤版本里已包含（现网是否已重建部署没核实）。
 
 页面上有两种折叠，手机上各有一个问题。
 
@@ -536,7 +540,7 @@ uv run python scripts/story_chat_apply.py
 | `家具一览` | 9 张 `furniture-table`（行组是模板给的 `display:block`），量了第 1 张 | 366，不变 | 行组仍是 `block` |
 | `黍的试验田/剧情` | 12 张（不是 `wikitable`） | 不受影响 | |
 
-四页都没有横向溢出，整页 390。带 `caption` 的折叠表没量。stash 里的 table-fit 改写的是同一条 `display:block` 规则，`stash pop` 时这里会冲突，要手工合。
+四页都没有横向溢出，整页 390。带 `caption` 的折叠表没量。
 
 ### AKCollapse 标题：长标题压住箭头、掉出标题条（页面，已上线）
 
