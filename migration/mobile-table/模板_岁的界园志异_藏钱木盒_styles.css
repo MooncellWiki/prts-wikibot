@@ -1,0 +1,72 @@
+/* 藏钱木盒的通宝表（岁的界园志异 用 #lsth 嵌「通宝目录」一节，样式标签在那一节里，两页都带上）。
+ *
+ * 通宝目录的各组、普通 / 稀有 / 绝世通宝：每枚通宝是 54px 的定宽块，按表格 10 枚一行要 730px，正文栏窄于这个宽度
+ * （手机、640–约 900 的视口）就得横滑。不按表格排：通宝一枚接一枚往下排，每格至少 70px，放不下就换行；
+ * 标题、备注占满一行；末行补位的空格子隐藏。正文栏够 730px 时一行正好 10 枚，同原来的表格。 */
+.ro5-coin-grid > tbody {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+}
+
+.ro5-coin-grid > tbody > tr {
+	display: contents;
+}
+
+/* 格子不再是表格单元格，合并边框不起作用：负外边距让相邻格子的边线叠成一条。
+ * 左右内边距收到 4px，最窄 70px 的格子也装得下 54px 的通宝 */
+.ro5-coin-grid > tbody > tr > td,
+.ro5-coin-grid > tbody > tr > th {
+	margin: -1px 0 0 -1px;
+	padding-left: 4px;
+	padding-right: 4px;
+}
+
+.ro5-coin-grid > tbody > tr > [colspan] {
+	grid-column: 1 / -1;
+}
+
+/* 末行补位的空格子：最后一格带换行符，:empty 选不到，按「跟在空格子后面」认 */
+.ro5-coin-grid > tbody > tr > td:empty,
+.ro5-coin-grid > tbody > tr > td:empty + td:last-child {
+	display: none;
+}
+
+/* 随盒赠钱：第二行是分组标签（大炎通宝 1 格｜四厉煞 4 格｜五行生 5 格），对着下一行的 10 枚。
+ * 标签排成一整行图例，宽度按 1:4:5（一行 10 枚时正好对齐）；通宝下沿画同色的线，列数变了也对得上 */
+.ro5-coin-groups > tbody > tr:nth-child(2) {
+	display: flex;
+	grid-column: 1 / -1;
+}
+
+/* Minerva 的单元格不折行，「大炎通宝」四个字会把 10% 那格撑宽，整行伸出去 */
+.ro5-coin-groups > tbody > tr:nth-child(2) > * {
+	box-sizing: border-box;
+	flex: 0 0 10%;
+	min-width: 0;
+	white-space: normal;
+}
+
+.ro5-coin-groups > tbody > tr:nth-child(2) > [colspan="4"] {
+	flex-basis: 40%;
+}
+
+.ro5-coin-groups > tbody > tr:nth-child(2) > [colspan="5"] {
+	flex-basis: 50%;
+}
+
+.ro5-coin-groups > tbody > tr:nth-child(3) > td:nth-child(n+2):nth-child(-n+5) {
+	box-shadow: inset 0 -3px darkred;
+}
+
+.ro5-coin-groups > tbody > tr:nth-child(3) > td:nth-child(n+6) {
+	box-shadow: inset 0 -3px seagreen;
+}
+
+/* 升级通宝：列对齐表示谁升级成谁，不能换行；手机上只超出三十来像素，收窄格子左右内边距就放得下 */
+@media (max-width: 639px) {
+	.ro5-coin-tight > tbody > tr > td,
+	.ro5-coin-tight > tbody > tr > th {
+		padding-left: 2px;
+		padding-right: 2px;
+	}
+}
