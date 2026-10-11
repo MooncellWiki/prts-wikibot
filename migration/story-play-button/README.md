@@ -202,7 +202,7 @@ Vector 是 14px，两行 40px 正好放得下。按钮是定死尺寸的图形�
 `node scripts/story_jump_measure.mjs sample 40`（页内预演）：新皮肤 1000 / 390 Chromium、1000 WebKit 下 72 个按钮里被裁的 66 → 0，整页宽不变；
 Vector 1000、Minerva 390 原本 0、改后 0。上线后 `page 1-7 暴君 情报处理室`（126 个按钮）五种环境都是 0。脚本 `scripts/story_jump_apply.py`。
 
-### 敌人头像：按页面类型抽样预演（未上线）
+### 敌人头像：按页面类型抽样预演 → 只改样式上线（2026-10-05）
 
 `node scripts/enemy_icon_measure.mjs sample 25`：`模板:敌人头像` 主名字空间 5510 个嵌入页，按经哪个模板调用分类，每类固定间隔抽 25 页（不足全取），
 新皮肤 1280 / 1000 / 390 和 Minerva 390 各量一次，同一次加载里先量「前」、给 `.enemyicon` 写上图的宽度量「后」。结果在 `build/enemy-icon/summary.md`。
@@ -220,6 +220,16 @@ Vector 1000、Minerva 390 原本 0、改后 0。上线后 `page 1-7 暴君 情�
 结论：**不在 `模板:敌人头像` 里一刀切**。改成调用方显式开启——`模板:敌人头像` 加可选参数（如 `定宽=1`），
 有值时外壳写 `style="width:{{{px|130}}}px"`；`敌方情报`、`敌方情报pro`、`敌人信息/common2`、`特殊敌方情报` 的 6 处调用传这个参数。
 `登场敌人`、`集成战略` 等固定布局的不传，维持现状（B 类，格子本来就窄）。
+
+**实际上线的是只改样式的版本**（不加参数、不改调用方）：`微件:Enemyiconstyle`（`模板:敌人头像` 每次都加载）末尾加
+`.stage-enemy-table .enemyicon, .enemy-info-common .enemyicon, .logo-top .enemyicon { width: max-content }`，按调用方表格的类名限定。
+沙箱库全文查过：`stage-enemy-table` 只有 `敌方情报` 用，`enemy-info-common` 只有 `敌人信息/common2` 用，`logo-top` 是 `敌方情报pro` 和
+`EnemyDataMini` 系列共用（后者本来就没缩）。现网注入预演（`build/enemy-icon/css-variants.mjs`）和「外壳行内写宽度」逐项相同，Minerva 也一起好；
+`max-width:none` 在 Minerva 上不生效，没选。`特殊敌方情报` 的表没有类名，管不到（3 页）。
+
+上线：`scripts/enemy_icon_width_apply.py`（`微件:Enemyiconstyle` r1398 → 新版），随后 `purge_embeddedin.py 模板:敌人头像` 清了 5550 页（失败 0）。
+复测（`build/enemy-icon/live-check.mjs`，不注入）：敌方情报 / 敌人信息 / 敌方情报pro 在新皮肤 1280 / 1000 / 390（Chromium、WebKit）与 Minerva 390 下
+被挤小的头像 0、最小 50 / 130 / 120，伸出格子 0、整页宽不变；登场敌人、集成战略、EnemyDataMini、旧 Vector 与改前相同。
 
 这次扫描之前已经修过的：`模板:道具图标`（`item-icon-shrink`）、合约矩阵（`contract-rune`）、`模板:剧情简介` 与情报处理室（本目录）——
 扫描时它们都已上线，不在上表里（情报处理室的封面是扫到之后修的）。
