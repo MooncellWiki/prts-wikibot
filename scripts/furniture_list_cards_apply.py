@@ -10,6 +10,7 @@
     uv run python scripts/furniture_list_cards_apply.py --dry-run               # 只打印 diff
     uv run python scripts/furniture_list_cards_apply.py -c config.sandbox.toml  # 沙箱演练
     uv run python scripts/furniture_list_cards_apply.py                         # 线上落地
+    uv run python scripts/furniture_list_cards_apply.py --summary "…"           # 追加改动，换编辑摘要
 """
 
 from __future__ import annotations
@@ -71,6 +72,7 @@ async def main() -> None:
     ap.add_argument(
         "-c", "--config", type=Path, help="换配置文件，如 config.sandbox.toml"
     )
+    ap.add_argument("--summary", help="覆盖编辑摘要（上线后的追加改动用）")
     ns = ap.parse_args()
 
     cfg = load_config(ns.config)
@@ -101,7 +103,7 @@ async def main() -> None:
             await wiki.edit(
                 target.title,
                 new,
-                summary,
+                ns.summary or summary,
                 baserevid=None if target.missing else target.revid,
                 nocreate=not target.missing,
             )

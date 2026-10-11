@@ -299,6 +299,7 @@ ENGINE=webkit WIDTHS=390,360 OUT=verify-webkit.jsonl node scripts/mobile_table_s
 `模板:家具一览/styles.css`（新建，源文件 `模板_家具一览_styles.css`）、`家具一览` · 脚本 `scripts/furniture_list_cards_apply.py`
 
 状态：**已上线**（2026-10-04 10:07，BotCathPalug；`模板:家具一览/styles.css` r434070、`家具一览` r434071）。沙箱先落地（r420828–r420829）。
+2026-10-05 09:18 追加：卡片改直角、首尾相接（`模板:家具一览/styles.css` r434629，沙箱先落地），见下面「直角、首尾相接」。
 
 ### 问题
 
@@ -317,6 +318,19 @@ ENGINE=webkit WIDTHS=390,360 OUT=verify-webkit.jsonl node scripts/mobile_table_s
 - 常驻主题那一行的淡绿渐变（页内 `.perm`）还在，变成卡片左侧的底色。
 - 断点用 767 而不是皮肤的 639：640–767 之间正文栏 550–677px，描述列只有 104–150px，照样是竖条。
 - 颜色用皮肤变量带回落值（`var(--ak-border, #c8ccd1)`），旧皮肤里也能用。
+
+### 直角、首尾相接（2026-10-05 追加）
+
+第一版的卡片（含表题行）是 4px 圆角、彼此隔 8px，和新皮肤对不上——设计系统 `--ak-radius` 是 0（「方舟 = 直角」），
+表格也是一条条线连着的。改成：去掉圆角和 `margin-top`，卡片首尾相接；除表题行外每个 `tr` 不画顶边，上一张的底边当分隔线
+（每张卡上面总有表题行或另一张卡），所以相邻两张之间只有一条 1px 线。只动样式页，页面不改。
+
+线上真实页面（URL 加随机参数绕过 CDN）390 下：9 张表的可见行之间间距全部为 0、圆角 0，展开的折叠表同样；整页 390；
+常驻主题的淡绿底色贴着分隔线铺满；暗色下边框跟随主题；1280 下表格不变（不在媒体查询里）。
+截图：`build/shots/mts/furn-flat-before-390.png`（改前）、`furn-flat-live390.png`、`furn-flat-after-390-perm-dark.png`。
+
+落地时 `家具一览` 的 purge 请求超过客户端 30s 超时（这页解析要 ~30s），服务器端照样生效（page_touched 更新、源站重新解析）；
+脚本只在样式页有变化时才 purge，内容已同步后重跑不会补，要单独 purge。匿名访问 `?useskin=arknights` 的网址另受 CDN 缓存（最多一小时）。
 
 ### 验证
 

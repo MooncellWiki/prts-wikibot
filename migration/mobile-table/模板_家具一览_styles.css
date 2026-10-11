@@ -26,10 +26,11 @@
 			"part part";
 		column-gap: 8px;
 		row-gap: 4px;
-		margin-top: 8px;
 		padding: 12px;
+		/* 直角、卡片首尾相接（新皮肤 --ak-radius 是 0）：不留间距，上面一张的底边当分隔线，
+		   所以除表题行外都不画顶边——每张卡上面总有表题行或另一张卡 */
 		border: 1px solid var( --ak-border, #c8ccd1 );
-		border-radius: 4px;
+		border-top: 0;
 	}
 	.furniture-table > * > tr > th,
 	.furniture-table > * > tr > td {
@@ -48,7 +49,7 @@
 	.furniture-table > thead > tr:first-child,
 	.furniture-table:not( .jquery-tablesorter ) > tbody > tr:first-child {
 		display: block;
-		margin-top: 0;
+		border-top: 1px solid var( --ak-border, #c8ccd1 );
 		background: var( --ak-bg-surface-2, #eaecf0 );
 	}
 	.furniture-table > * > tr > th[ colspan ] {
