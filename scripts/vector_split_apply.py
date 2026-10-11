@@ -3,7 +3,7 @@
 依据 docs/Vector.css分流清单.md。每一步都是幂等的：已经包含目标片段就跳过。
 
     uv run python scripts/vector_split_apply.py --dry-run          # 只打印 diff
-    uv run python scripts/vector_split_apply.py --only pathnav2    # 只跑某一步
+    uv run python scripts/vector_split_apply.py --only navbox      # 只跑某一步
     uv run python scripts/vector_split_apply.py -c config.sandbox.toml  # 先在沙箱演练
     uv run python scripts/vector_split_apply.py                    # 全部落地
 """
@@ -133,17 +133,8 @@ def create_with(block: str):
 # --------------------------------------------------------------------------- 各步骤
 
 
-async def step_pathnav2(c: Ctx) -> None:
-    block = """/* 基础态：蓝底上的链接用白字（自 MediaWiki:Vector.css 1256–1264 行分流） */
-.pathnav2-center a,
-.pathnav2-center a:visited {
-  color: #fff;
-}
-
-.pathnav2-center a:hover {
-  color: #ddd;
-}"""
-    await c.edit("模板:Pathnav2/styles.css", prepend_if_missing("基础态：蓝底上的链接用白字", block), "Pathnav2 白字")
+# pathnav2 一步（模板:Pathnav2/styles.css 补 .pathnav2-center 白字）已撤：模板改用设计系统路径条 .ak-pathnav，
+# 不再引用这张样式表，重跑会把旧规则写回去。见 migration/pathnav2/README.md
 
 
 NAVBOX_LAYOUT = """/* 布局（自 MediaWiki:Vector.css 1772–1907 行分流；配色交给皮肤 / 模板行内样式） */
@@ -528,7 +519,6 @@ async def step_vector_css(c: Ctx) -> None:
 
 
 STEPS = {
-    "pathnav2": step_pathnav2,
     "navbox": step_navbox,
     "navbox_parity": step_navbox_parity,
     "common_css": step_common_css,

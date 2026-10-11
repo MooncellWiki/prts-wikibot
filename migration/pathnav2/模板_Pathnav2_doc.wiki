@@ -1,0 +1,28 @@
+正文第一行的路径条「首页 · 所属一览 · 本页」，读者从条目回到一览的入口。
+
+{{Pathnav2|干员一览}}
+
+== 用法 ==
+<pre>
+{{Pathnav2|干员一览}}
+{{Pathnav2|关卡一览|显示的本页名}}
+</pre>
+
+{| class="wikitable"
+! 参数 !! 说明
+|-
+| <code>1</code> || 所属一览的页面名，显示成链接（如 <code>关卡一览</code>、<code>干员一览</code>、<code>家具一览</code>、<code>敌人一览</code>）。不填就只有「首页」和本页
+|-
+| <code>2</code> || 本页显示的名字，不填为 <code><nowiki>{{PAGENAME}}</nowiki></code>
+|}
+
+放在正文最前面。[[模板:敌人信息]]、[[模板:家具信息]] 已经自带，用了这两个模板的页面不用再写。
+
+== 外观 ==
+设计系统的路径条组件 <code>.ak-pathnav</code>（prts-design <code>components/pathnav.css</code>）：首页、所属一览是两块深色板（亮 / 暗主题下都是深色），本页是浅底文字；放不下时先省略本页名。
+
+* Arknights 皮肤自带组件样式；其他皮肤（Vector / Vector 2022 / 手机版）由 [[微件:AkComponents]] 加载同一套样式
+* 单份 DOM，窄屏由组件自己处理（手机上加高到 36px）
+* 外层带 <code>prts-pathnav2</code> 类，页面要单独调整时用它
+
+见 prts-skin-migration/migration/pathnav2/README.md。
