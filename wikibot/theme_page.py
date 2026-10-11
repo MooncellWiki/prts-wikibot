@@ -9,6 +9,10 @@
   ``dark_variant``。写了文字色的行内徽章（span）保持原样——深字配浅底本来就读得清
 - **深色字**：没写底色的元素上、在暗色表面达不到 4.5:1 的文字色，换成 ``text_variant``
 - **页内样式**：``{{#widget:style}}`` 里写了浅色底、没写文字色的类，同样换底色
+- **页内变量**：``style="{{#var:hardlvl}}"`` 这种由 ``{{#vardefine:}}`` 给出的行内样式，
+  变量在这些源码里只有一个字面值时先代进去再认（关卡一览的关卡格底色）
+- **图标**（``icons=True`` 才做）：``{{mdi|color=X|…}}`` 的深色图标，同深色字。
+  图标落在哪种底上从源码看不出来，逐页渲染确认过再开
 
 行内样式只能用属性选择器去认（``!important`` 才压得过行内）。两处细节：
 
@@ -109,6 +113,13 @@ _COLOR_TEMPLATE = re.compile(r"\{\{\s*[Cc]olor\s*\|\s*([^|{}]+?)\s*\|")
 _FONT_TEMPLATE = re.compile(
     r"\{\{\s*[Ff]ont\s*\|(?:[^|{}]*\|)*?\s*color\s*=\s*([^|{}]+?)\s*[|}]"
 )
+# {{mdi|color=X|…}} → <span class="mdi …" style="font-size:;color:X;">
+_MDI_TEMPLATE = re.compile(
+    r"\{\{\s*[Mm]di\s*\|(?:[^|{}]*\|)*?\s*color\s*=\s*([^|{}]+?)\s*[|}]"
+)
+_VARDEFINE_NAME = re.compile(r"\{\{\s*#vardefine\s*:\s*([^|{}]+?)\s*\|")
+_VARDEFINE = re.compile(_VARDEFINE_NAME.pattern + r"([^{}]*)\}\}")
+_VAR = re.compile(r"\{\{\s*#var\s*:\s*([^|{}]+?)\s*\}\}")
 _DECL = re.compile(
     r"(?P<prop>(?<![\w-])(?:background-color|background|color))\s*:\s*(?P<value>[^;]*)"
 )
@@ -275,6 +286,35 @@ def font_template_values(wikitext: str) -> list[str]:
     return [m.group(1) for m in _FONT_TEMPLATE.finditer(wikitext)]
 
 
+def mdi_template_values(wikitext: str) -> list[str]:
+    """``{{mdi|color=X|…}}`` 的 X。"""
+    return [m.group(1) for m in _MDI_TEMPLATE.finditer(wikitext)]
+
+
+def expand_vars(sources: list[str]) -> list[str]:
+    """把 ``{{#var:名}}`` 换成 ``{{#vardefine:名|值}}`` 的值。
+
+    只认这些源码里从头到尾只有一个字面值的变量；中途改过值的、值里带模板 / 参数的，
+    渲染结果定不下来，原样留着。
+    """
+    defined: dict[str, int] = defaultdict(int)
+    literal: dict[str, list[str]] = defaultdict(list)
+    for text in sources:
+        for name in _VARDEFINE_NAME.findall(text):
+            defined[name] += 1
+        for name, value in _VARDEFINE.findall(text):
+            literal[name].append(value.strip())
+    constant = {
+        name: values[0]
+        for name, values in literal.items()
+        if len(set(values)) == 1 and len(values) == defined[name]
+    }
+    return [
+        _VAR.sub(lambda m: constant.get(m.group(1), m.group(0)), text)
+        for text in sources
+    ]
+
+
 def _quote(text: str) -> str:
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -360,17 +400,20 @@ def _without_styles(text: str) -> str:
     return text
 
 
-def derive(sources: list[str], *, skip: frozenset[str] = frozenset()) -> PageRules:
+def derive(
+    sources: list[str], *, skip: frozenset[str] = frozenset(), icons: bool = False
+) -> PageRules:
     """从条目源码（含嵌入的子页面）推导 night 规则。
 
     ``skip`` 里的色值（小写 #rrggbb）不处理——页面里已经手写过暗色规则的。
+    ``icons`` 为真时 ``{{mdi|color=…}}`` 的深色图标也换成暗色值。
     """
     blocks: dict[str, list[str]] = defaultdict(list)
 
     def add(body: str, selectors: list[str]) -> None:
         blocks[body].extend(f"{NIGHT_SCOPE} {s}" for s in selectors)
 
-    bare = [_without_styles(text) for text in sources]
+    bare = expand_vars([_without_styles(text) for text in sources])
     styles = [s for text in bare for s in inline_styles(text)]
 
     # 浅色底：没写文字色的任何元素，或「面板」；面板换底色时，写了深色字的一并换成正文色
@@ -441,6 +484,13 @@ def derive(sources: list[str], *, skip: frozenset[str] = frozenset()) -> PageRul
                 f"span[style*={_quote(f' color: {value};')} i]"
                 ':not([style*="background" i])',
             ]
+        for value in mdi_template_values(text) if icons else ():
+            hex_ = to_hex(value)
+            if hex_ is None or hex_ in skip:
+                continue
+            light = SEMANTIC_TEXT.get(hex_) or text_variant(hex_)
+            if light != hex_:
+                lifted[light].append(f"span.mdi[style*={_quote(f';color:{value};')} i]")
     for light, selectors in lifted.items():
         add(f"  color: {light} !important;", selectors)
 

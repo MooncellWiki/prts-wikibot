@@ -1211,6 +1211,7 @@ class PageDark:
     # 主条目放进页内第一段 {{#widget:style}}，不多出空段落
     sub: bool = True
     skip: frozenset[str] = frozenset()  # 页内已经手写过暗色规则的色值
+    icons: bool = False  # {{mdi|color=…}} 的深色图标一并换
     extra: str | None = None  # 追加的手写片段（scripts/theme_css/）
 
 
@@ -1287,7 +1288,7 @@ def place_page_block(text: str, css: str, sub: bool) -> str:
 def page_dark(opts: PageDark, embedded: list[str]) -> Transform:
     def run(text: str) -> str | None:
         current = _block_re("page-dark").sub("", text)
-        css = derive([current, *embedded], skip=opts.skip).css()
+        css = derive([current, *embedded], skip=opts.skip, icons=opts.icons).css()
         if opts.extra:
             css = snippet(opts.extra) + "\n" + css
         if not css.strip():
@@ -1433,6 +1434,24 @@ async def step_oracle_db(c: Ctx) -> None:
             "深色底表格挂 prts-table-dark；页内浅色底 / 深色字补暗色值；"
             "折叠按钮、折叠面板的样式改走 styles.css",
         )
+
+
+STAGE_LIST_MAIN = "关卡一览/主题曲"
+
+
+@step("stage_list")
+async def step_stage_list(c: Ctx) -> None:
+    """§13.19：关卡一览/主题曲 的关卡格（突袭 / 已下线 / 支线的浅色底）与页内深色字。"""
+    source = c.live or c.wiki
+    await c.edit(
+        STAGE_LIST_MAIN,
+        page_dark(
+            # #22bbff 是篇章总览里接着渐变的一格，渐变不换，这格也不换
+            PageDark(sub=False, skip=frozenset({"#22bbff"}), icons=True),
+            await _embedded_articles(source, STAGE_LIST_MAIN),
+        ),
+        "关卡格的浅色底、页内深色字与图标补暗色值",
+    )
 
 
 @step("os_branch")

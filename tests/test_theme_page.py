@@ -124,3 +124,39 @@ def test_font_template_color_lifted() -> None:
     assert 'span[style^="color: #72a;" i]:not([style*="background" i])' in out
     assert 'span[style*=" color: #72a;" i]' in out
     assert css("{{Font|color=#ffd700|金}}") == ""
+
+
+def test_page_variables_expand_into_inline_styles() -> None:
+    # 关卡一览：格子底色写在页首的变量里
+    text = (
+        "{{#vardefine:hardlvl|background: #ffded4;}}"
+        "{{#vardefine:boss|<span>{{mdi|color=#8a2f16|skull}}</span>}}\n"
+        '{|\n|style="{{#var:hardlvl}}"|a\n'
+        '|width="25%" style="{{#var:hardlvl}}position:relative;"|{{#var:boss}}b\n|}'
+    )
+    out = css(text)
+    assert out.count("{") == 1  # 两种写法共用一条选择器
+    assert ':is(td, th)[style^="background: #ffded4;" i]' in out
+    assert f"background: {dark_variant('#ffded4')} !important;" in out
+
+
+def test_page_variables_with_changing_or_computed_values_left_alone() -> None:
+    redefined = (
+        "{{#vardefine:lvl|background: #ffded4;}}{{#vardefine:lvl|background: #c5c0c0;}}"
+        '\n{|\n|style="{{#var:lvl}}"|a\n|}'
+    )
+    computed = (
+        "{{#vardefine:lvl|background: {{{1|#ffded4}}};}}"
+        '\n{|\n|style="{{#var:lvl}}"|a\n|}'
+    )
+    assert css(redefined) == ""
+    assert css(computed) == ""
+
+
+def test_mdi_icon_color_lifted_only_when_asked() -> None:
+    text = "{{mdi|color=#8a2f16|skull}} {{mdi|hexagon|color=white}} {{mdi|lock}}"
+    assert css(text) == ""
+    out = css(text, icons=True)
+    lifted = text_variant("#8a2f16")
+    assert f'span.mdi[style*=";color:#8a2f16;" i] {{\n  color: {lifted}' in out
+    assert "white" not in out  # 本来就够亮
