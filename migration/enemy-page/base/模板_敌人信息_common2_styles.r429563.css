@@ -1,0 +1,67 @@
+html.skin-theme-clientpref-night body .enemy-info-common,
+html.skin-theme-clientpref-night body .enemy-info-common {
+  background: #202122 !important;
+  border-color: #54595d !important;
+}
+
+html.skin-theme-clientpref-night body .enemy-info-common th,
+html.skin-theme-clientpref-night body .enemy-info-common th,
+html.skin-theme-clientpref-night body .enemy-info-common td,
+html.skin-theme-clientpref-night body .enemy-info-common td {
+  border-color: #54595d !important;
+}
+
+html.skin-theme-clientpref-night body .enemy-info-common > tbody > tr:first-child > th,
+html.skin-theme-clientpref-night body .enemy-info-common > tbody > tr:first-child > th {
+  background: #8f2529 !important;
+  color: #fff !important;
+}
+
+html.skin-theme-clientpref-night body .enemy-info-common > tbody > tr > th,
+html.skin-theme-clientpref-night body .enemy-info-common > tbody > tr > th {
+  background-color: #27292d !important;
+  color: #eaecf0 !important;
+}
+
+html.skin-theme-clientpref-night body .enemy-info-common .enemy-stage-list a,
+html.skin-theme-clientpref-night body .enemy-info-common .enemy-stage-list a,
+html.skin-theme-clientpref-night body .enemy-info-common .enemy-stage-list a:visited,
+html.skin-theme-clientpref-night body .enemy-info-common .enemy-stage-list a:visited {
+  color: #88a3e8 !important;
+}
+html.skin-theme-clientpref-night body .enemy-info-common #enemy_grade {
+	filter: invert(1);
+}
+
+/* theme-os:begin 自动偏好（跟随系统暗色）。由上方 night 规则机械生成，勿手改 */
+@media (prefers-color-scheme: dark) {
+  html.skin-theme-clientpref-os body .enemy-info-common {
+    background: #202122 !important;
+    border-color: #54595d !important;
+  }
+
+  html.skin-theme-clientpref-os body .enemy-info-common th,
+  html.skin-theme-clientpref-os body .enemy-info-common td {
+    border-color: #54595d !important;
+  }
+
+  html.skin-theme-clientpref-os body .enemy-info-common > tbody > tr:first-child > th {
+    background: #8f2529 !important;
+    color: #fff !important;
+  }
+
+  html.skin-theme-clientpref-os body .enemy-info-common > tbody > tr > th {
+    background-color: #27292d !important;
+    color: #eaecf0 !important;
+  }
+
+  html.skin-theme-clientpref-os body .enemy-info-common .enemy-stage-list a,
+  html.skin-theme-clientpref-os body .enemy-info-common .enemy-stage-list a:visited {
+    color: #88a3e8 !important;
+  }
+
+  html.skin-theme-clientpref-os body .enemy-info-common #enemy_grade {
+    filter: invert(1);
+  }
+}
+/* theme-os:end */

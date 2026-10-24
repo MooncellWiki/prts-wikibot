@@ -1,0 +1,158 @@
+.diff_block {
+	background:#2F2F2F; color:#FFF;
+}
+.diff_block a, .diff_block .term {
+    color:orange;
+}
+.diff_block .poem p { 
+	margin-top: 0em ! important; 
+	margin-bottom: 0em ! important; 
+	text-indent: 0em !important;
+}
+
+/* 新旧二选一（解析缓存不分皮肤，模板两版都输出）：这里默认藏起新版（.en-level，模块:EnemyPage 输出的这一级三张表），所有皮肤都看原来的表格；
+   微件:EnemyPage 的样式在 Arknights 皮肤上把新版换上来（body.skin-arknights .en-level，特指度更高）、藏起表格（.prts-enemy-level-table）。
+   样式没到（任何原因）时 Arknights 皮肤上也照旧看表格。本样式在模板开头引入，排在两版之前。
+   .prts-enemy-level-card 是 10-07 起 Arknights 皮肤看的那版卡片，模板里已经没有了；留着这条，只把模板回滚时旧皮肤上也不会露出来。
+   见 prts-skin-migration/migration/enemy-page/README.md */
+.en-level,
+body:not(.skin-arknights) .prts-enemy-level-card {
+	display: none;
+}
+
+/* 以下只管旧皮肤的表格：10-07 改卡片时从本页和 微件:EnemyDataController 删掉的表格样式，原样找回，限在 .prts-enemy-level-table 里 */
+/* 评级字母贴在格子左上角（微件现在把它摆在卡片属性格的正中） */
+.prts-enemy-level-table .statusRanked {
+	overflow: hidden;
+	transition: 0.1s linear;
+}
+.prts-enemy-level-table .statusRankText {
+	top: -0.5em;
+	left: -0.1em;
+	width: auto;
+	transform: none;
+	font-weight: bold;
+	font-family: inherit;
+}
+/* 评级单元格悬停：皮肤的 .wikitable 行悬停底色特异性更高，会盖掉蓝底只剩白字 */
+.prts-enemy-level-table .wikitable > tbody > tr > td.statusRanked:hover {
+	background: #0098dc;
+	color: #fff;
+}
+/* 地位有变更时格子是深底，黑色图标反白 */
+.prts-enemy-level-table .class_rank_changed img {
+	filter: invert(1);
+}
+/* 目标价值表头：漏怪不扣血蓝底、扣血红底（字色由微件给） */
+.prts-enemy-level-table .enemyLifeDeduct.safe {
+	background: #006b9b26;
+}
+.prts-enemy-level-table .enemyLifeDeduct.danger {
+	background: #ff2c2c26;
+}
+/* 技能 / 天赋表头的问号：点开 微件:EnemyDataController 建的「关于敌人技能 / 天赋与能力」对话框，同卡片的「关于技能 / 关于能力」按钮 */
+.prts-enemy-level-table .prts-enemy-level-about {
+	cursor: pointer;
+}
+.prts-enemy-level-table .enemy-info-level-side-tag {
+	position: absolute;
+	right: .2em;
+	top: 50%;
+	background: #fff;
+	color: #000;
+	padding: 0 .5em;
+	border-radius: 3px;
+	box-shadow: 0 0 5px 0 #fff;
+	transform: translateY(-50%);
+}
+@media screen and (max-width: 500px) {
+	.prts-enemy-level-table .narrowTitle {
+		font-size: 0.6rem;
+		padding: 0 !important;
+	}
+}
+
+/* 表格的暗色：变更格照旧深底 */
+html.skin-theme-clientpref-night .prts-enemy-level-table .diff_block {
+	background: #2f2f2f;
+	outline: none;
+}
+html.skin-theme-clientpref-night body .prts-enemy-level-table .enemy-info-level {
+	background: #202122 !important;
+	border-color: #54595d !important;
+}
+html.skin-theme-clientpref-night body .prts-enemy-level-table .enemy-info-level th,
+html.skin-theme-clientpref-night body .prts-enemy-level-table .enemy-info-level td {
+	border-color: #54595d !important;
+}
+html.skin-theme-clientpref-night body .prts-enemy-level-table .enemy-info-level th {
+	background-color: #27292d !important;
+	color: #eaecf0 !important;
+}
+html.skin-theme-clientpref-night body .prts-enemy-level-table .enemy-info-level .enemyLifeDeduct.danger {
+	background: rgba(255, 115, 115, 0.18) !important;
+	color: #ff9d9d !important;
+}
+html.skin-theme-clientpref-night body .prts-enemy-level-table .enemy-info-level .diff_block {
+	background: #33363b !important;
+	color: #f8f9fa !important;
+}
+html.skin-theme-clientpref-night body .prts-enemy-level-table .enemy-info-level .enemy-rank-icon {
+	filter: invert(1);
+}
+html.skin-theme-clientpref-night body .prts-enemy-level-table .enemy-info-level-side-tag {
+	background: #34373d;
+	color: #f1f3f5;
+	box-shadow: 0 0 5px 0 rgba(0, 0, 0, .85);
+}
+
+/* theme:begin enemy-level-diff 主题适配，见 prts-skin-migration/docs/主题适配盘点.md */
+/* 变更高亮格：皮肤的 .wikitable 行悬停底色会盖掉深底，浅色下只剩白字 */
+.wikitable > tbody > tr:hover > td.diff_block {
+  background: #2f2f2f;
+}
+/* theme:end enemy-level-diff */
+
+/* theme-os:begin 自动偏好（跟随系统暗色）。由上方 night 规则机械生成，勿手改 */
+@media (prefers-color-scheme: dark) {
+  html.skin-theme-clientpref-os .prts-enemy-level-table .diff_block {
+    background: #2f2f2f;
+    outline: none;
+  }
+
+  html.skin-theme-clientpref-os body .prts-enemy-level-table .enemy-info-level {
+    background: #202122 !important;
+    border-color: #54595d !important;
+  }
+
+  html.skin-theme-clientpref-os body .prts-enemy-level-table .enemy-info-level th,
+  html.skin-theme-clientpref-os body .prts-enemy-level-table .enemy-info-level td {
+    border-color: #54595d !important;
+  }
+
+  html.skin-theme-clientpref-os body .prts-enemy-level-table .enemy-info-level th {
+    background-color: #27292d !important;
+    color: #eaecf0 !important;
+  }
+
+  html.skin-theme-clientpref-os body .prts-enemy-level-table .enemy-info-level .enemyLifeDeduct.danger {
+    background: rgba(255, 115, 115, 0.18) !important;
+    color: #ff9d9d !important;
+  }
+
+  html.skin-theme-clientpref-os body .prts-enemy-level-table .enemy-info-level .diff_block {
+    background: #33363b !important;
+    color: #f8f9fa !important;
+  }
+
+  html.skin-theme-clientpref-os body .prts-enemy-level-table .enemy-info-level .enemy-rank-icon {
+    filter: invert(1);
+  }
+
+  html.skin-theme-clientpref-os body .prts-enemy-level-table .enemy-info-level-side-tag {
+    background: #34373d;
+    color: #f1f3f5;
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, .85);
+  }
+}
+/* theme-os:end */

@@ -1,0 +1,285 @@
+<includeonly>{{#widget:AkComponents}}<templatestyles src="敌人信息/levelcontent/styles.css" />
+<!--
+-->{{#vardefine:reindex|{{#if:{{{reindex|}}}|0|1}}}}<!--
+-->{{#vardefine:名称|{{{名称|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?名称|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#vardefine:种类|{{{种类|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?种类|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#vardefine:地位|{{{地位|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?地位|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:地位}}||{{#vardefine:地位|普通}}}}<!--
+-->{{#vardefine:描述|{{{描述|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?描述|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#vardefine:攻击方式|{{{攻击方式|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?攻击方式|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:攻击方式}}||{{#vardefine:攻击方式|无标签}}}}<!--
+-->{{#vardefine:行动方式|{{{行动方式|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?行动方式|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:行动方式}}||{{#vardefine:行动方式|地面}}}}<!--
+-->{{#vardefine:生命恢复速度|{{{生命恢复速度|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?生命恢复速度|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:生命恢复速度}}||{{#vardefine:生命恢复速度|0}}}}<!--
+-->{{#vardefine:最大生命值|{{{最大生命值|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?最大生命值#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:最大生命值}}||{{#vardefine:最大生命值|100}}}}<!--
+-->{{#vardefine:攻击力|{{{攻击力|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?攻击力#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:攻击力}}||{{#vardefine:攻击力|0}}}}<!--
+-->{{#vardefine:防御力|{{{防御力|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?防御力#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:防御力}}||{{#vardefine:防御力|0}}}}<!--
+-->{{#vardefine:法术抗性|{{{法术抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?法术抗性#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:法术抗性}}||{{#vardefine:法术抗性|0}}}}<!--
+-->{{#vardefine:攻击范围半径|{{{攻击范围半径|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?攻击范围半径|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:攻击范围半径}}||{{#vardefine:攻击范围半径|—}}}}<!--
+-->{{#vardefine:重量等级|{{{重量等级|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?重量等级#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:重量等级}}||{{#vardefine:重量等级|0}}}}<!--
+-->{{#vardefine:移动速度|{{{移动速度|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?移动速度#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:移动速度}}||{{#vardefine:移动速度|1.0}}}}<!--
+-->{{#vardefine:攻击间隔|{{{攻击间隔|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?攻击间隔#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:攻击间隔}}||{{#vardefine:攻击间隔|1.0}}}}<!--
+-->{{#vardefine:元素抗性|{{{元素抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?元素抗性#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:元素抗性}}||{{#vardefine:元素抗性|0}}}}<!--
+-->{{#vardefine:损伤抵抗|{{{损伤抵抗|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?损伤抵抗#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:损伤抵抗}}||{{#vardefine:损伤抵抗|0}}}}<!--
+-->{{#vardefine:基础嘲讽等级|{{{基础嘲讽等级|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?基础嘲讽等级#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:基础嘲讽等级}}||{{#vardefine:基础嘲讽等级|0}}}}<!--
+-->{{#vardefine:目标价值|{{{数量|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?目标价值#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:目标价值}}||{{#vardefine:目标价值|1}}}}<!--
+-->{{#vardefine:沉默抗性|{{{沉默抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?沉默抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:沉默抗性|{{#var:沉默抗性|无}}}}<!--
+-->{{#vardefine:眩晕抗性|{{{眩晕抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?眩晕抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:眩晕抗性|{{#var:眩晕抗性|无}}}}<!--
+-->{{#vardefine:沉睡抗性|{{{沉睡抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?沉睡抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:沉睡抗性|{{#var:沉睡抗性|无}}}}<!--
+-->{{#vardefine:冻结抗性|{{{冻结抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?冻结抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:冻结抗性|{{#var:冻结抗性|无}}}}<!--
+-->{{#vardefine:浮空抗性|{{{浮空抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?浮空抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:浮空抗性|{{#var:浮空抗性|无}}}}<!--
+-->{{#vardefine:战栗抗性|{{{战栗抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?战栗抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:战栗抗性|{{#var:战栗抗性|无}}}}<!--
+-->{{#vardefine:恐惧抗性|{{{恐惧抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?恐惧抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:恐惧抗性|{{#var:恐惧抗性|无}}}}<!--
+-->{{#vardefine:麻痹抗性|{{{麻痹抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?麻痹抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:麻痹抗性|{{#var:麻痹抗性|无}}}}<!--
+-->{{#vardefine:诱导抗性|{{{诱导抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?诱导抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:诱导抗性|{{#var:诱导抗性|无}}}}<!--
+-->{{#vardefine:传送抗性|{{{传送抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?传送抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:传送抗性|{{#var:传送抗性|无}}}}<!--
+-->{{#vardefine:缚地抗性|{{{缚地抗性|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?缚地抗性|mainlabel=-|headers=hide}}}}}}}{{#vardefine:缚地抗性|{{#var:缚地抗性|无}}}}<!--
+-->{{#arraydefine:异常抗性|{{#invoke:SplitFormat|split|str={{#ifeq:{{#var:沉默抗性}}|无||沉默}}{{#ifeq:{{#var:眩晕抗性}}|无||,晕眩}}{{#ifeq:{{#var:沉睡抗性}}|无||,沉睡}}{{#ifeq:{{#var:冻结抗性}}|无||,冻结}}{{#ifeq:{{#var:浮空抗性}}|无||,浮空}}{{#ifeq:{{#var:战栗抗性}}|无||,战栗}}{{#ifeq:{{#var:恐惧抗性}}|无||,恐惧}}{{#ifeq:{{#var:麻痹抗性}}|无||,麻痹}}{{#ifeq:{{#var:诱导抗性}}|无||,诱导}}{{#ifeq:{{#var:传送抗性}}|无||,传送}}{{#ifeq:{{#var:缚地抗性}}|无||,缚地}}|sep0=,}}|,}}<!--
+-->{{#vardefine:初始技力|{{{初始技力|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?初始技力#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:初始技力}}||{{#vardefine:初始技力|0}}}}<!--
+-->{{#vardefine:技力上限|{{{技力上限|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?技力上限#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:技力上限}}||{{#vardefine:技力上限|0}}}}<!--
+-->{{#vardefine:技力槽回复类型|{{{技力槽回复类型|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?技力槽回复类型|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#vardefine:技力回复速度|{{{技力回复速度|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?技力回复速度#|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#if:{{#var:技力回复速度}}||{{#vardefine:技力回复速度|0}}}}<!--
+-->{{#vardefine:天赋|{{{天赋|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?天赋|mainlabel=-|headers=hide}}}}}}}<!--
+-->{{#subobject:LEVEL{{{index}}}
+|名称={{#var:名称}}
+|种类={{#var:种类}}
+|地位={{#var:地位}}
+|描述={{#var:描述}}
+|攻击方式={{#var:攻击方式}}
+|行动方式={{#var:行动方式}}
+|生命恢复速度={{#var:生命恢复速度}}
+|最大生命值={{#var:最大生命值}}
+|攻击力={{#var:攻击力}}
+|防御力={{#var:防御力}}
+|法术抗性={{#var:法术抗性}}
+|攻击范围半径={{#var:攻击范围半径}}
+|重量等级={{#var:重量等级}}
+|移动速度={{#var:移动速度}}
+|攻击间隔={{#var:攻击间隔}}
+|元素抗性={{#var:元素抗性}}
+|损伤抵抗={{#var:损伤抵抗}}
+|基础嘲讽等级={{#var:基础嘲讽等级}}
+|目标价值={{#var:目标价值}}
+|沉默抗性={{#var:沉默抗性}}
+|眩晕抗性={{#var:眩晕抗性}}
+|沉睡抗性={{#var:沉睡抗性}}
+|冻结抗性={{#var:冻结抗性}}
+|浮空抗性={{#var:浮空抗性}}
+|战栗抗性={{#var:战栗抗性}}
+|恐惧抗性={{#var:恐惧抗性}}
+|麻痹抗性={{#var:麻痹抗性}}
+|诱导抗性={{#var:诱导抗性}}
+|传送抗性={{#var:传送抗性}}
+|缚地抗性={{#var:缚地抗性}}
+|初始技力={{#var:初始技力}}
+|技力上限={{#var:技力上限}}
+|技力槽回复类型={{#var:技力槽回复类型}}
+|技力回复速度={{#var:技力回复速度}}
+|天赋={{#var:天赋}}
+}}<!--
+  两版都输出，由 styles.css 按皮肤二选一（解析缓存不分皮肤）：
+  Arknights 皮肤看下面的卡片（.prts-enemy-level-card），其他皮肤（旧 Vector / Vector 2022 / Minerva）看卡片后面原来的表格（.prts-enemy-level-table）。
+  改文案时两版都要改；表格版的技能循环只读卡片版定义好的变量，所以必须排在卡片后面。
+-->
+<div class="enemy-info-level prts-enemy-level-card ak-host ak-card ak-card--accent-top" style="width:100%;max-width:825px;">
+<div class="ak-card__body">
+<!--版：名称/地位/种类/描述-->
+<div>
+<div class="ak-card__eyebrow">INFO.</div>
+<div style="display:flex;gap:0.5em;align-items:flex-end;">
+ <div {{#if:{{{名称|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block padding-inline"|}}}}>'''{{#var:名称}}'''{{#if:{{{名称|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|{{mdi|pencil-plus|class=diff_pen ak-fs-sm|size=0.8em|style=line-height:unset !important;padding-left:0.1em;}}|}}}}</div>
+ <div class="ak-tag ak-tag--{{#switch:{{#var:地位}}|精英=yellow|领袖=danger-solid|普通=outline}}">{{#switch:{{#var:地位}}|精英=[[文件:图标_敌方精英_黑.png|20px|link=]]&nbsp;|领袖=[[文件:图标_领袖_黑.png|20px|link=|class=class_rank_boss]]&nbsp;}}{{#var:地位}}{{#if:{{{地位|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|{{mdi|pencil-plus|class=diff_pen ak-fs-sm|style=margin-left:-0.2em;}}|}}}}</div>
+ <div class="ak-tag ak-tag--outline {{#if:{{{种类|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}">{{#if:{{#var:种类}}|{{#var:种类}}|''-无种类-''}}{{#if:{{{种类|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|{{mdi|pencil-plus|class=diff_pen ak-fs-sm|style=margin-left:-0.2em;}}|}}}}</div>
+</div>
+<div class="diff_block padding-inline ak-fs-sm" style="margin-top:0.5em;">{{#var:描述}}</div>
+</div>
+<hr style="--ak-space-section:1em;">
+<!--版：属性值-->
+<div>
+<div class="ak-card__eyebrow">ATTRIBUTES</div>
+<!--属性值：攻击方式/行动方式/生命自回速度-->
+<div class="ak-attrs ak-attrs--compact" style="margin-bottom: 1em;">
+ <div class="ak-attr {{#if:{{{攻击方式|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">攻击方式 {{popup|内容=体现该敌人在常规认知上的攻击方式，本质为一个标签，与实现层面是否真的会进行此类攻击无关。<br>※与普通攻击的攻击途径不一致时，站内会特别说明（{{mdi|alert|color=goldenrod}}施工中，尚未完全标注{{mdi|alert|color=goldenrod}}）。<br/>※会检测这个标签的干员：[[守林人]]、[[棘刺]]。}}</span><span class="ak-attr__value">{{#var:攻击方式}}</span></div>
+ <div class="ak-attr {{#if:{{{行动方式|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">行动方式</span><span class="ak-attr__value">{{#var:行动方式}}</span></div>
+ <div class="ak-attr {{#if:{{{生命恢复速度|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">生命自回速度</span><span class="ak-attr__value {{#ifexpr:{{#var:生命恢复速度}}>0|text-green|}}">{{#var:生命恢复速度}}</span></div>
+</div>
+<!--属性值：十二属性-->
+<div class="ak-attrs ak-attrs--compact">
+ <div class="statusRanked ak-attr {{#if:{{{最大生命值|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">最大生命</span><span class="ak-attr__value"><span class="statusValue" data-status="hp">{{#var:最大生命值}}</span></span></div>
+ <div class="statusRanked ak-attr {{#if:{{{攻击力|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">攻击力</span><span class="ak-attr__value"><span class="statusValue" data-status="atk">{{#var:攻击力}}</span></span></div>
+ <div class="statusRanked ak-attr {{#if:{{{防御力|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">防御力</span><span class="ak-attr__value"><span class="statusValue" data-status="def">{{#var:防御力}}</span></span></div>
+ <div class="statusRanked ak-attr {{#if:{{{法术抗性|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">法术抗性</span><span class="ak-attr__value"><span class="statusValue" data-status="res">{{#var:法术抗性}}</span></span></div>
+</div>
+<div class="ak-attrs ak-attrs--compact">
+ <div class="statusRanked ak-attr {{#if:{{{移动速度|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">移动速度</span><span class="ak-attr__value"><span class="statusValue" data-status="movespeed">{{#var:移动速度}}</span></span></div>
+ <div class="statusRanked ak-attr {{#if:{{{攻击间隔|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">攻击间隔</span><span class="ak-attr__value"><span class="statusValue" data-status="atkspeed">{{#var:攻击间隔}}</span></span></div>
+ <div class="statusRanked ak-attr {{#if:{{{元素抗性|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">元素抗性</span><span class="ak-attr__value"><span class="statusValue" data-status="eres">{{#var:元素抗性}}</span></span></div>
+ <div class="statusRanked ak-attr {{#if:{{{损伤抵抗|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">损伤抵抗</span><span class="ak-attr__value"><span class="statusValue" data-status="epres">{{#var:损伤抵抗}}</span></span></div>
+</div>
+<div class="ak-attrs ak-attrs--compact">
+ <div class="ak-attr {{#if:{{{攻击范围半径|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">攻击半径 {{popup|内容=如无特殊说明，默认没有攻击半径时仅进行阻挡攻击，有攻击半径时未被阻挡也可以进行普通攻击（{{mdi|alert|color=goldenrod}}施工中，尚未完全标注{{mdi|alert|color=goldenrod}}）。}}</span><span class="ak-attr__value">{{#var:攻击范围半径}}</span></div>
+ <div class="ak-attr {{#if:{{{重量等级|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">重量</span><span class="ak-attr__value">{{#var:重量等级}}</span></div>
+ <div class="ak-attr {{#if:{{{基础嘲讽等级|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">基础嘲讽等级 {{Popup|内容=以属性值写入的嘲讽等级，实际嘲讽等级需算上自身所受效果带来的变动。<br>※嘲讽等级的数值范围为-2~2。}}</span><span class="ak-attr__value">{{#var:基础嘲讽等级}}</span></div>
+ <div class="ak-attr {{#if:{{{数量|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><span class="ak-attr__label">目标价值 {{Popup|内容=该敌人因到达自身路径终点而退场后，将要扣除关卡生命值时，通常情况下会扣除的关卡生命值数量。}}</span><span class="ak-attr__value"><span class="enemyLifeDeduct enemyLifeDeduct-value" data-index="{{{index}}}">{{#var:目标价值}}</span></span></div>
+</div>
+<!--属性值：异常抗性-->
+<div class="ak-attrs ak-attrs--compact">
+ <div class="ak-attr"><span class="ak-attr__label">{{#ifexpr:{{#arraysize:异常抗性}}>0|{{mdi|security}}异常抗性}}</span><span class="ak-attr__value" style="font-weight:normal;font-size: var(--ak-fs-sm);">{{#ifexpr:{{#arraysize:异常抗性}}>0|{{#arrayprint:异常抗性|&nbsp;<b>·</b>&nbsp;|@@@|{{#switch:@@@|晕眩={{术语|ba.stun|晕眩}}|沉睡={{术语|ba.sleep|沉睡}}|冻结={{术语|ba.frozen|冻结}}|浮空={{术语|ba.levitate|浮空}}|战栗={{术语|ba.tremble|战栗}}|恐惧={{术语|ba.fear|恐惧}}|麻痹={{术语|ba.palsy|麻痹}}|诱导={{术语|ba.attract|诱导}}|缚地={{术语|ba.groundbind|缚地}}|@@@}}}}|{{mdi|shield-off-outline}}{{mdi|emoticon-cry-outline|flip=h}} ''没有任何常见的抗性''}}</span></div>
+</div>{{#if:{{{抗性覆写|}}}|<div class="ak-attrs ak-attrs--compact">
+ <div class="ak-attr"><span class="ak-attr__label">额外持有抗性</span><span class="ak-attr__value" style="font-weight:normal;font-size:var(--ak-fs-sm);">{{{抗性覆写|}}}</span></div>
+</div>}}<!--
+属性值：技力条-->{{#if:{{#var:技力槽回复类型}}|<div class="ak-attrs ak-attrs--compact">
+ <div class="ak-attr diff_block"><span class="ak-attr__label">{{mdi|lightning-bolt}} 技力槽</span><span class="ak-attr__value" style="font-size:var(--ak-fs-sm);">{{#var:初始技力}}/{{#var:技力上限}} {{技能类型|{{#var:技力槽回复类型}}}}{{#switch:{{#var:技力槽回复类型}}|自动回复=<nowiki>[</nowiki>{{#var:技力回复速度}} SP/s<nowiki>]</nowiki>|攻击回复={{#switch:{{#var:技力回复速度}}|1|1.0=|<nowiki>[</nowiki>{{#var:技力回复速度}} SP/击<nowiki>]</nowiki>}}}}</span></div>
+</div>}}
+</div>
+<hr style="--ak-space-section:1em;">
+<!--版：能力-->
+<div><!--技能表-->{{#vardefine:i|0}}{{#vardefine:技能{{#var:i}}|{{{技能{{#var:i}}|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?技能{{#var:i}}|mainlabel=-|headers=hide}}}}}}}{{#if:{{#var:技能0}}|<div class="ak-card__eyebrow">SKILLS</div>}}
+{{#if:{{#var:技能{{#var:i}}}}|<div class="ak-attrs ak-attrs--compact"><div class="ak-attr"><span class="ak-attr__label">{{mdi|auto-fix}} 技能</span><div class="ak-btn ak-btn--xs open-about-skill" type="button">{{mdi|help-circle}}关于技能</div></div></div>{{#while:|{{#var:技能{{#var:i}}}}|<nowiki/><!--
+-->{{#vardefine:技能{{#var:i}}初始|{{{技能{{#var:i}}初始|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?技能{{#var:i}}初始|mainlabel=-|headers=hide|link=none}}}}}}}<!--
+-->{{#vardefine:技能{{#var:i}}消耗|{{{技能{{#var:i}}消耗|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?技能{{#var:i}}消耗|mainlabel=-|headers=hide|link=none}}}}}}}<!--
+-->{{#vardefine:技能{{#var:i}}技力|{{{技能{{#var:i}}技力|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?技能{{#var:i}}技力|mainlabel=-|headers=hide|link=none}}}}}}}<!--
+-->{{#if:{{#var:技能{{#var:i}}技力}}||{{#vardefine:技能{{#var:i}}技力|0}}}}<!--
+-->{{#vardefine:技能{{#var:i}}效果|{{{技能{{#var:i}}效果|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?技能{{#var:i}}效果|mainlabel=-|headers=hide}}}}}}}
+<div class="ak-card {{#if:{{{技能{{#var:i}}效果|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|ak-card--accent-left|}}}}">
+<div class="ak-card__body skill_card">
+<div class="ak-card__title">{{#var:技能{{#var:i}}}}
+<div class="ak-countdown"><!--
+--><span class="skill_cost {{#if:{{{技能{{#var:i}}|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><small>{{mdi|play-circle}}</small><b>{{#var:技能{{#var:i}}初始}}</b></span><!--
+--><span class="skill_cost {{#if:{{{技能{{#var:i}}初始|}}}{{{技能{{#var:i}}消耗|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><small>{{mdi|circle-slice-5|flip=h}}</small><b>{{#var:技能{{#var:i}}消耗}}</b></span><!--
+--><span class="skill_cost {{#if:{{{技能{{#var:i}}技力|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}"><small>{{mdi|lightning-bolt}}</small><b>{{#switch:{{#var:技能{{#var:i}}技力}}|0=/|{{#var:技能{{#var:i}}技力}}}}</b></span>
+</div>
+</div>
+<p class="ak-fs-xs" style="padding:0.3em 0;">{{#var:技能{{#var:i}}效果}}</p>
+</div>
+</div><!--
+-->{{#subobject:LEVEL{{{index}}}
+|技能{{#var:i}}={{#var:技能{{#var:i}}}}
+|技能{{#var:i}}初始={{#var:技能{{#var:i}}初始}}
+|技能{{#var:i}}消耗={{#var:技能{{#var:i}}消耗}}
+|技能{{#var:i}}技力={{#var:技能{{#var:i}}技力}}
+|技能{{#var:i}}效果={{#var:技能{{#var:i}}效果}}
+}}<!--
+-->{{#vardefine:i|{{#expr:{{#var:i}}+1}}}}{{#vardefine:技能{{#var:i}}|{{{技能{{#var:i}}|{{#ask:[[{{Decode|{{FULLPAGENAME}}#LEVEL{{#expr:{{{index}}}-1}}}}]]|?技能{{#var:i}}|mainlabel=-|headers=hide}}}}}}}
+}}
+{{#if:{{#var:天赋}}|</div>
+<hr style="--ak-space-section:1em;">
+<div>}}
+}}<!--天赋表-->{{#if:{{#var:天赋}}|<div class="ak-card__eyebrow">TALENTS & ABILITIES</div>
+<div class="ak-attrs ak-attrs--compact"><div class="ak-attr {{#if:{{{天赋|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block_talent}}}}"><div style="display:flex;gap:0.5em;"><span class="ak-attr__label">{{mdi|asterisk}} 天赋与能力</span>{{#if:{{{天赋|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|<span class="ak-tag ak-tag--outline diff_block">{{mdi|pencil-plus|class=diff_pen ak-fs-sm}} 有变更</span>}}}}</div><div class="ak-btn ak-btn--xs open-about-talent" type="button">{{mdi|help-circle}}关于能力</div></div></div><div class="ak-card"><div class="ak-card__body skill_card"><p class="ak-fs-xs" style="padding:0.3em 0;">{{#var:天赋}}</p></div></div>}}
+{{#if:{{#var:天赋}}{{#var:技能0}}||<div class="ak-card__eyebrow">// {{mdi|close-circle}} NO ABILITIES</div>}}
+</div>
+<!---->
+</div>
+</div>
+<div class="prts-enemy-level-table">
+{| class="wikitable logo-top enemy-info-level" style="text-align:center; white-space:normal;width:100%;max-width:825px;display:table; table-layout:fixed"
+|-
+! colspan=10 | 名称
+! colspan=10 | 地位
+{{#if:{{#var:种类}}|<nowiki/>
+! colspan=10 {{!}} 种类<nowiki/>
+|{{!}} colspan=10 rowspan=2 {{!}} ''— 无种类 —''}}
+|-
+| colspan=10 {{#if:{{{名称|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block"|}}}} | {{#var:名称}}
+| colspan=10 {{#if:{{{地位|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block class_rank_changed"|}}}} | {{#switch:{{#var:地位}}|精英=[[文件:图标_敌方精英_黑.png|20px|link=|class=enemy-rank-icon]]&nbsp;|领袖=[[文件:图标_领袖_黑.png|20px|link=|class=enemy-rank-icon]]&nbsp;}}{{#var:地位}}
+{{#if:{{#var:种类}}|<nowiki/>
+{{!}} colspan=10 {{#if:{{{种类|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block"|}}}} {{!}} {{#var:种类}}}}{{#if:{{#var:描述}}|<nowiki/>
+{{!}}-
+! colspan=30 {{!}} 描述
+{{!}}-
+{{!}} colspan=30 class="diff_block" {{!}} {{#tag:poem|{{#var:描述}}}}
+}}
+|-
+! colspan=5 | 攻击方式 {{popup|内容=体现该敌人在常规认知上的攻击方式，本质为一个标签，与实现层面是否真的会进行此类攻击无关。<br>※与普通攻击的攻击途径不一致时，站内会特别说明（{{mdi|alert|color=goldenrod}}施工中，尚未完全标注{{mdi|alert|color=goldenrod}}）。<br/>※会检测这个标签的干员：[[守林人]]、[[棘刺]]。}}
+| colspan=5 {{#if:{{{攻击方式|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block"|}}}} | {{#var:攻击方式}}
+! colspan=5 | 行动方式
+| colspan=5 {{#if:{{{行动方式|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block"|}}}} | {{#var:行动方式}}
+! colspan=5 class="narrowTitle" style="color:{{#ifexpr:{{#var:生命恢复速度}}>0|green|}}" | 生命自回速度
+| colspan=5 {{#if:{{{生命恢复速度|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block"|}}}} | {{#var:生命恢复速度}}
+|-
+! colspan=5 | 最大生命值
+! colspan=5 | 攻击力
+! colspan=5 | 防御力
+! colspan=5 | 法术抗性
+! colspan=5 class="narrowTitle" | 攻击半径 {{popup|内容=如无特殊说明，默认没有攻击半径时仅进行阻挡攻击，有攻击半径时未被阻挡也可以进行普通攻击（{{mdi|alert|color=goldenrod}}施工中，尚未完全标注{{mdi|alert|color=goldenrod}}）。}}
+! colspan=5 | 重量
+|-
+| colspan=5 class="statusRanked {{#if:{{{最大生命值|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}" | <span class="statusValue" data-status="hp">{{#var:最大生命值}}</span>{{#ifexpr:{{#var:生命恢复速度}}>0|&nbsp;{{mdi|shape-circle-plus|color=limegreen}}|}}
+| colspan=5 class="statusRanked {{#if:{{{攻击力|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}" | <span class="statusValue" data-status="atk">{{#var:攻击力}}</span>
+| colspan=5 class="statusRanked {{#if:{{{防御力|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}" | <span class="statusValue" data-status="def">{{#var:防御力}}</span>
+| colspan=5 class="statusRanked {{#if:{{{法术抗性|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}" | <span class="statusValue" data-status="res">{{#var:法术抗性}}</span>
+| colspan=5 {{#if:{{{攻击范围半径|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block"|}}}} | {{#var:攻击范围半径}}
+| colspan=5 {{#if:{{{重量等级|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block"|}}}} | {{#var:重量等级}}
+|-
+! colspan=5 | 移动速度
+! colspan=5 | 攻击间隔
+! colspan=5 | 元素抗性
+! colspan=5 | 损伤抵抗
+! colspan=5 class="narrowTitle" | 基础嘲讽等级{{Popup|内容=以属性值写入的嘲讽等级，实际嘲讽等级需算上自身所受效果带来的变动。<br>※嘲讽等级的数值范围为-2~2。}}
+! colspan=5 class="enemyLifeDeduct" data-index="{{{index}}}" | 目标价值 {{Popup|内容=该敌人因到达自身路径终点而退场后，将要扣除关卡生命值时，通常情况下会扣除的关卡生命值数量。}}
+|-
+| colspan=5 class="statusRanked {{#if:{{{移动速度|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}" | <span class="statusValue" data-status="movespeed">{{#var:移动速度}}</span>
+| colspan=5 class="statusRanked {{#if:{{{攻击间隔|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}" | <span class="statusValue" data-status="atkspeed">{{#var:攻击间隔}}</span>
+| colspan=5 class="statusRanked {{#if:{{{元素抗性|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}" | <span class="statusValue" data-status="eres">{{#var:元素抗性}}</span>
+| colspan=5 class="statusRanked {{#if:{{{损伤抵抗|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|diff_block|}}}}" | <span class="statusValue" data-status="epres">{{#var:损伤抵抗}}</span>
+| colspan=5 {{#if:{{{基础嘲讽等级|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block"|}}}} | {{#var:基础嘲讽等级}}
+| colspan=5 {{#if:{{{数量|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block"|}}}} | <span class="enemyLifeDeduct-value" data-index="{{{index}}}">{{#var:目标价值}}</span>{{#ifexpr:{{#arraysize:异常抗性}}>0|<nowiki/>
+{{!}}-
+! colspan=5 {{!}} {{mdi|security}} 异常抗性
+{{!}} colspan=25 {{!}} {{#arrayprint:异常抗性|&nbsp;<b>·</b>&nbsp;|@@@|{{#switch:@@@|晕眩={{术语|ba.stun|晕眩}}|沉睡={{术语|ba.sleep|沉睡}}|冻结={{术语|ba.frozen|冻结}}|浮空={{术语|ba.levitate|浮空}}|战栗={{术语|ba.tremble|战栗}}|恐惧={{术语|ba.fear|恐惧}}|麻痹={{术语|ba.palsy|麻痹}}|诱导={{术语|ba.attract|诱导}}|缚地={{术语|ba.groundbind|缚地}}|@@@}}}}|<nowiki/>
+{{!}}-
+{{!}} colspan=30 {{!}} {{mdi|shield-off-outline}}{{mdi|emoticon-cry-outline|flip=h}} ''没有任何常见的抗性''
+}}{{#if:{{#var:技力槽回复类型}}|<nowiki/>
+{{!}}-
+! colspan=5 {{!}} {{mdi|lightning-bolt}} 技力槽
+{{!}} colspan=25 class="diff_block" {{!}} {{#var:初始技力}}/{{#var:技力上限}}，{{技能类型|{{#var:技力槽回复类型}}}}{{#switch:{{#var:技力槽回复类型}}|自动回复=（{{#var:技力回复速度}} SP/s）|攻击回复={{#switch:{{#var:技力回复速度}}|1|1.0=|（{{#var:技力回复速度}} SP/击）}}}}
+}}{{#if:{{{抗性覆写|}}}|<nowiki/>
+{{!}}-
+! colspan=5 {{!}} 额外持有抗性
+{{!}} colspan=25 {{!}} {{{抗性覆写|}}}|}}
+|}
+{| class="wikitable logo-top" style="display:table;text-align:center; white-space:normal;width:100%;max-width:825px;table-layout:fixed;"
+<!--
+-->{{#vardefine:i|0}}{{#if:{{#var:技能0}}|
+<nowiki/>
+{{!}}-
+! colspan=8 {{!}} {{mdi|auto-fix}} 技能 <span class="open-about-skill prts-enemy-level-about" title="关于敌人技能">{{mdi|help-circle-outline|color=var(--darkblue)}}</span>
+{{!}}-
+!名称
+!冷却时间
+!技力消耗
+! colspan=5 {{!}} 效果{{#while:|{{#var:技能{{#var:i}}}}|<nowiki/>
+{{!}}-
+{{!}} {{#if:{{{技能{{#var:i}}|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block" {{!}} |}}}}{{#var:技能{{#var:i}}}}
+{{!}} {{#if:{{{技能{{#var:i}}初始|}}}{{{技能{{#var:i}}消耗|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block" {{!}} |}}}}{{mdi|play-circle}}{{#var:技能{{#var:i}}初始}}<br>{{mdi|circle-slice-5|flip=h}}{{#var:技能{{#var:i}}消耗}}
+{{!}} {{#if:{{{技能{{#var:i}}技力|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block" {{!}} |}}}}{{#switch:{{#var:技能{{#var:i}}技力}}|0=/|{{#var:技能{{#var:i}}技力}}}}
+{{!}} colspan=5 {{#if:{{{技能{{#var:i}}效果|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|class="diff_block"|}}}} {{!}} {{#var:技能{{#var:i}}效果}}<!--
+-->{{#vardefine:i|{{#expr:{{#var:i}}+1}}}}}}
+|}}<!--
+-->{{#if:{{#var:天赋}}|<nowiki/>
+{{!}}-
+! colspan=8 style="position:relative;{{#if:{{{天赋|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|background:linear-gradient(180deg, #2f2f2f, #8f8f8f);color:#fff;}}}}" {{!}} {{mdi|asterisk}} 天赋&能力 <span class="open-about-talent prts-enemy-level-about" title="关于敌人的天赋与能力">{{mdi|help-circle-outline|color=var(--{{#if:{{{天赋|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|blue|darkblue}}|darkblue}})}}</span>{{#if:{{{天赋|}}}|{{#ifexpr:{{{index}}}*{{#var:reindex}}|<div class="enemy-info-level-side-tag">{{mdi|pencil-plus}} 有变更</div>|}}}}
+{{!}}-
+{{!}} colspan=8 {{!}} {{#var:天赋}}}}
+{{#if:{{#var:天赋}}{{#var:技能0}}||
+{{!}}-
+{{!}} colspan=8 {{!}} {{mdi|close-circle}} ''无特殊能力。''}}
+|}
+</div></includeonly><noinclude>{{Documentation}}[[分类:PRTS模板]]</noinclude>
