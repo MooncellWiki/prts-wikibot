@@ -483,8 +483,6 @@ def nav_sprite_css() -> str:
 """
 
 
-# 设计稿的补充说明栏只有一种样式（G7）：「服务器维护中」和「资质凭证刷新」长得一模一样。
-# 这里补出 danger / warning 两档，作为 G7 那条建议的可运行示例。
 # MediaWiki 把模板输出的 <h4> 包进 <div class="mw-heading">，那层自带正文标题的外边距与
 # flex 布局。让它不出盒子，标题就还是按设计稿的规则排（选择器另由 patch_heading_selectors 补）。
 HEADING_SHIM = """
@@ -492,11 +490,42 @@ HEADING_SHIM = """
 .mp .mw-heading{display:contents}
 """
 
+# 设计稿的补充说明栏只有一种样式（G7）：「服务器维护中」和「资质凭证刷新」长得一模一样。
+# 这里补出 danger / warning 两档，作为 G7 那条建议的可运行示例。图标的颜色给 color：
+# mask 图标的 background-color 是 currentColor，MDI 是字体，两种都跟着走。
+# 条目还可以换 MDI 图标、带一段可展开的详情（{{当前信息/条|mdi=…|detail=…}}），设计稿也没有。
+# MDI 同 FA 是现网全站已引的字体图标，皮肤给非 svg 的 .ak-icon 铺 currentColor 底，要去掉（见 fa_css）。
+# 详情的开关照未来七天的「+ 详情」（桌面靠右、手机靠左），开合由 NOTES_DETAIL_SHIM 接。
 NOTES_SHIM = """
 /* ── 补充说明的轻重分档（设计稿缺，见迁移盘点 G7） ── */
-.mp-notes li.is-danger .ak-icon{background-color:var(--ak-red-500)}
+.mp-notes li.is-danger .ak-icon{color:var(--ak-red-500)}
 .mp-notes li.is-danger b{color:var(--ak-red-500)}
-.mp-notes li.is-warning .ak-icon{background-color:var(--ak-yellow-500)}
+.mp-notes li.is-warning .ak-icon{color:var(--ak-yellow-500)}
+
+/* ── 补充说明的 MDI 图标与可展开的详情（设计稿缺）：MDI 是字体图标，去掉皮肤给 .ak-icon 铺的底色。
+ *    带详情的条目：正文 + 时间是一段，整段都能点；开关照未来七天的「+ 详情」，桌面上在最右一列（同未来七天靠右），
+ *    手机上时间在第二行，开关挪到最左一列、只出 + / −（同未来七天在手机上回到左边）。只有带详情的那条加这一列，
+ *    其余照旧占满。详情在下面另起一段，与上一行隔 4px
+ *    （行距 12px 收回 8px，手机上正文与时间之间不受影响）。无 JS 时不留这一列、开关不出、详情照常展开 ── */
+.mp-notes .ak-icon.mdi{display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;background:none}
+.mp-notes__more{display:none}
+.client-js .mp-notes__more{display:inline-flex;align-items:center;gap:4px;grid-column:4;grid-row:1;justify-self:end;cursor:pointer;user-select:none;white-space:nowrap;font-size:var(--ak-fs-xs);font-weight:700;color:var(--ak-fg-secondary)}
+.mp-notes__more::before{content:"+";width:12px;font:700 16px/1 var(--ak-font-label);color:var(--ak-accent)}
+.mp-notes li.is-open .mp-notes__more::before{content:"−"}
+.mp-notes li:hover > .mp-notes__more{color:var(--ak-fg)}
+.mp-notes__more:focus-visible{outline:2px solid var(--ak-focus);outline-offset:2px}
+.client-js .mp-notes > li:has(> .mp-notes__more){grid-template-columns:18px minmax(0, 1fr) auto auto;cursor:pointer}
+.mp-notes__detail{grid-column:2 / -1;margin-top:-8px;color:var(--ak-fg-secondary);cursor:auto}
+.client-js .mp-notes li:not(.is-open) > .mp-notes__detail{display:none}
+@media (max-width: 639px) {
+  .client-js .mp-notes > li:has(> .mp-notes__more){grid-template-columns:12px 18px minmax(0, 1fr)}
+  .client-js .mp-notes > li:has(> .mp-notes__more) > .ak-icon{grid-column:2}
+  .client-js .mp-notes > li:has(> .mp-notes__more) > .mp-notes__meta{grid-column:3}
+  .client-js .mp-notes__more{grid-column:1;justify-self:stretch;justify-content:center}
+  .mp-notes__more::before{width:auto}
+  .mp-notes__more-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .client-js .mp-notes__detail{grid-column:3 / -1}
+}
 """
 
 # 设计稿的模组图标是剥掉光晕、裁到字形外接框的素材（~38×38），
@@ -580,6 +609,39 @@ DETAILS_SHIM = """
   });
 })();
 """
+
+NOTES_DETAIL_SHIM = """
+/* 补充说明里带详情的条目（模板:当前信息/条 的 detail 参数）：默认收起，「+ 详情」是开关（Enter / 空格），
+   正文那一段哪里都能点；点链接照常跳转，选中文字时不开合 */
+(function () {
+  var btns = mpRoot.querySelectorAll('.mp-notes__more');
+  Array.prototype.forEach.call(btns, function (btn, i) {
+    var item = btn.closest('li');
+    var body = item && item.querySelector('.mp-notes__detail');
+    if (!body) { return; }
+    body.id = 'mp-note-detail-' + (i + 1);
+    btn.setAttribute('aria-controls', body.id);
+    function set(open) {
+      item.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    set(false);
+    item.addEventListener('click', function (e) {
+      if (body.contains(e.target) || e.target.closest('a')) { return; }
+      if (e.target !== btn && String(window.getSelection())) { return; }
+      set(!item.classList.contains('is-open'));
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+    });
+  });
+})();
+"""
+
+# 微件页本身也按 wikitext 解析：样式注释里的 [[…]] 会在微件页登记成链接（现网上是红链「目标」）。
+# 设计稿注释里的示例链接换成纯文字，同 FireflySentinel 在现网的手改（rev 442979）。
+WIDGET_TEXT_SWAPS = [("[[目标|…]]", "（指向目标页面）")]
+WIKILINK = re.compile(r"\[\[[^\[\]\n]*\]\]")
 
 
 # convert_body 把 <details> / <summary> / <thead> / <tbody> 换掉了，样式与脚本里的选择器跟着换。
@@ -707,6 +769,12 @@ def main() -> None:
         + DETAILS_CSS
         + HOST_SHIM
     )
+    for old, new in WIDGET_TEXT_SWAPS:
+        if old not in style:
+            raise SystemExit(f"设计稿样式里找不到 {old}，请检查 WIDGET_TEXT_SWAPS")
+        style = style.replace(old, new)
+    if links := WIKILINK.findall(style):
+        raise SystemExit(f"样式里有 wikitext 链接，会在微件页登记成链接：{links}，请补进 WIDGET_TEXT_SWAPS")
 
     widget = (
         "<!-- 新皮肤首页（首页 与 首页/sandbox 共用）的样式与脚本。生成物，别手改——改 prts-design 后重跑\n"
@@ -726,7 +794,7 @@ def main() -> None:
         "    document.addEventListener('DOMContentLoaded', run);\n"
         "  } else { run(); }\n"
         "})(function () {\n"
-        f"{RUN_GUARD}\n{script}\n{DETAILS_SHIM}\n"
+        f"{RUN_GUARD}\n{script}\n{DETAILS_SHIM}\n{NOTES_DETAIL_SHIM}\n"
         "});\n"
         "</script>\n"
     )
