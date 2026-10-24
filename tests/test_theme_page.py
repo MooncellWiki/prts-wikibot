@@ -119,6 +119,37 @@ def test_mark_dark_tables() -> None:
     assert mark_dark_tables(done) is None
 
 
+def test_mark_dark_tables_plain_header() -> None:
+    """没写底色的表头在皮肤下是浅色底，挂上后会成浅底白字。"""
+    white = '{| class="wikitable" style="background:#464646;color:white"\n'
+    plain = white + "! 序号和名称 !! 游戏内图案\n|-\n| a || b\n|}"
+    assert mark_dark_tables(plain) is None
+    attrs = white + '! style="width:80px" |图标\n|}'
+    assert mark_dark_tables(attrs) is None
+    # 链接 / 模板里的 | 不算属性分隔符
+    link = white + '! [[文件:a.png|20px|link=]] 名称 !! style="background:#000" | b\n|}'
+    assert mark_dark_tables(link) is None
+    dark = white + (
+        '! style="background: #000;" colspan=4 | 初始状态值\n|-\n'
+        '! style="background:{{#switch:{{{a|}}}|1=#111|#222}};" '
+        "| [[文件:a.png|x12px]] b\n"
+        "|}"
+    )
+    assert "prts-table-dark" in (mark_dark_tables(dark) or "")
+    # 嵌套表格的表头不算
+    nested = white + '| x\n{| class="wikitable"\n! 内层\n|}\n|}'
+    assert "prts-table-dark" in (mark_dark_tables(nested) or "")
+    # 写了 --color-base：Vector 下整张表（含表头）都是白字，照挂
+    base = '{| class="wikitable" style="background:#7f8082;--color-base:white"\n! a\n|}'
+    assert "prts-table-dark" in (mark_dark_tables(base) or "")
+    # 深色折叠表的表头底色由 Common.css 给
+    collapsible = (
+        '{| class="wikitable mw-collapsible-dark" style="background:#555;color:#fff"\n'
+        "! a\n|}"
+    )
+    assert "prts-table-dark" in (mark_dark_tables(collapsible) or "")
+
+
 def test_font_template_color_lifted() -> None:
     out = css("[[x|{{Font|color=#72a|css=text-shadow:0 0 2px #f0f|卡兹瀑布}}]]")
     assert 'span[style^="color: #72a;" i]:not([style*="background" i])' in out

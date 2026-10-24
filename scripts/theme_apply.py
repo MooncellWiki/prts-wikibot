@@ -1215,7 +1215,15 @@ class PageDark:
     extra: str | None = None  # 追加的手写片段（scripts/theme_css/）
 
 
-IS_ROOTS = ("岁的界园志异", "沉沦者的黑流树海", "萨卡兹的无终奇语")
+IS_ROOTS = (
+    "岁的界园志异",
+    "沉沦者的黑流树海",
+    "萨卡兹的无终奇语",
+    # §13.20：前三个主题当时没走查，初始状态值等深色底表格浅色下黑底黑字
+    "傀影与猩红孤钻",
+    "水月与深蓝之树",
+    "探索者的银凇止境",
+)
 IS_PAGE_OPTS = {
     "岁的界园志异": PageDark(
         sub=False,
@@ -1225,6 +1233,9 @@ IS_PAGE_OPTS = {
     ),
     "沉沦者的黑流树海": PageDark(sub=False),
     "萨卡兹的无终奇语": PageDark(sub=False, extra="is5_sarkaz.css"),
+    "傀影与猩红孤钻": PageDark(sub=False),
+    "水月与深蓝之树": PageDark(sub=False),
+    "探索者的银凇止境": PageDark(sub=False),
 }
 # 只被嵌入、不单独阅读的片段（图标、带参数的预览）：样式由嵌入它们的页面推导
 IS_EMBED_ONLY = {
@@ -1310,7 +1321,7 @@ async def _embedded_articles(wiki: Wiki, title: str) -> list[str]:
 
 @step("is_pages")
 async def step_is_pages(c: Ctx) -> None:
-    """§13.12：集成战略三个主题的条目与子页面。"""
+    """§13.12、§13.20：集成战略各主题的条目与子页面。"""
     source = c.live or c.wiki
     for root in IS_ROOTS:
         titles = [root]
@@ -1350,6 +1361,32 @@ async def step_is_pages(c: Ctx) -> None:
         ),
         "表格底色 / 表头改用语义变量（浅色值不变），暗色下不再是白底",
     )
+
+
+# 集成战略以外的条目里同样写法的深色底表格。名单是挂上前后渲染对比确实变好的页面
+# （奇象巡展/道具 整页在 <includeonly> 里，预览量不到，写法同 岁的界园志异/通宝）；
+# 其余命中的页面挂上后没有变化（表格没有表头、或表头自己写了文字色），不动
+DARK_TABLE_PAGES = [
+    "Mysterious Cave",
+    "卫戍协议/2024",
+    "卫戍协议：盟约/PRTS盟约记录",
+    "卫戍协议：盟约/PRTS盟约记录/参战干员",
+    "卫戍协议：盟约 下半",
+    "卫戍协议：盟约 下半/PRTS盟约记录/参战干员",
+    "卫戍协议：盟约 下半/活动公告",
+    "奇象巡展/道具",
+    "崔林特尔梅之金/PRTS金律记录",
+    "沙洲遗闻/见闻陈列",
+    "纷争演绎",
+    "重启锚点/信息记录中心",
+]
+
+
+@step("dark_tables")
+async def step_dark_tables(c: Ctx) -> None:
+    """§13.20：深色底表格浅色下深底深字，只挂 prts-table-dark，不推导暗色区块。"""
+    for title in DARK_TABLE_PAGES:
+        await c.edit(title, mark_dark_tables, "深色底表格挂 prts-table-dark")
 
 
 OD_ROOT = "ORACLE DATABASE"

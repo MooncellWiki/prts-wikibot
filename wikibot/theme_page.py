@@ -520,6 +520,37 @@ _TABLE_START = re.compile(r"^([:*]*\s*\{\|)(.*)$", re.MULTILINE)
 _COLOR_BASE_LIGHT = re.compile(
     r"--color-base\s*:\s*(?:white|#fff|#ffffff)\s*(?:;|$)", re.IGNORECASE
 )
+_LINK_OR_TEMPLATE = re.compile(r"\[\[[^\[\]]*\]\]|\{\{[^{}]*\}\}")
+
+
+def _header_cell_attrs(cell: str) -> str:
+    """表头单元格的属性部分（``!`` 与 ``|`` 之间），没有属性时为空。"""
+    while True:  # 先去掉链接 / 模板，里面的 | 不是属性分隔符
+        stripped = _LINK_OR_TEMPLATE.sub("", cell)
+        if stripped == cell:
+            break
+        cell = stripped
+    attrs = re.match(r"([^|]*)\|(?!\|)", cell)
+    return attrs.group(1) if attrs else ""
+
+
+def _has_plain_header(body: str) -> bool:
+    """表格（``{|`` 那一行之后，不含嵌套表格）里有没有没写底色的表头。"""
+    depth = 1
+    for line in body.split("\n"):
+        line = line.lstrip(":* \t")
+        if line.startswith("{|"):
+            depth += 1
+        elif line.startswith("|}"):
+            depth -= 1
+            if depth == 0:
+                return False
+        elif depth == 1 and line.startswith("!"):
+            for cell in line[1:].split("!!"):
+                attrs = _header_cell_attrs(cell)
+                if "background" not in attrs and "prts-cell-dark" not in attrs:
+                    return True
+    return False
 
 
 def mark_dark_tables(text: str) -> str | None:
@@ -528,6 +559,10 @@ def mark_dark_tables(text: str) -> str | None:
     Vector 下这些表格靠 ``--color-base:white`` 或表格上的 ``color:white`` 变白字；
     皮肤 tables.css 直接给 ``.wikitable`` 和表头上 ``var(--ak-fg)``，浅色下深底深字。
     认这几种：写了 ``--color-base:white``；深色底且没写文字色或写的是白字。
+
+    没写 ``--color-base`` 的表格里有没写底色的表头时不挂：皮肤给这种表头浅色底，
+    挂上后表头跟随表格白字，成了浅底白字（Vector 下这种表头本来就是深字）。
+    ``mw-collapsible-dark`` 的表头底色由 Common.css 给，不受影响。
     """
 
     def fix(match: re.Match[str]) -> str:
@@ -536,7 +571,8 @@ def mark_dark_tables(text: str) -> str | None:
         cls = re.search(r'class\s*=\s*"([^"]*)"', attrs)
         if not style or not cls or "prts-table-dark" in cls.group(1).split():
             return match.group(0)
-        if "wikitable" not in cls.group(1).split():
+        classes = cls.group(1).split()
+        if "wikitable" not in classes:
             return match.group(0)
         background, color = _decls(style.group(1))
         dark_bg = (
@@ -547,6 +583,12 @@ def mark_dark_tables(text: str) -> str | None:
         white_text = color is not None and color.hex in ("#ffffff", "#f8f9fa")
         base = _COLOR_BASE_LIGHT.search(style.group(1))
         if not (base or (dark_bg and (color is None or white_text))):
+            return match.group(0)
+        if (
+            not base
+            and "mw-collapsible-dark" not in classes
+            and _has_plain_header(match.string[match.end() :])
+        ):
             return match.group(0)
         end = cls.end(1)
         return match.group(1) + attrs[:end] + " prts-table-dark" + attrs[end:]
