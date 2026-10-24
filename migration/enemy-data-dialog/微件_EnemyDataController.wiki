@@ -1,0 +1,448 @@
+<includeonly><style>
+
+.rankTableCurrent {
+    background: linear-gradient(45deg,#0000 1.5em,#2f2f2f 1.5em),linear-gradient(135deg,#0098dc 1.5em,#2f2f2f 1.5em);
+    color: white;
+}
+
+.statusRanked {
+    position: relative;
+}
+.statusRankText {
+    position: absolute;
+    top: 50%;
+    left: 4.4em;
+    font-size: 1.2em;
+    opacity: 0.4;
+    transform: translate(-50%, -50%);
+    text-align: left;
+    width: 1.5em;
+    font-family: var(--ak-font-display);
+    pointer-events: none;
+}
+.statusRanked:hover, html.skin-theme-clientpref-night .statusRanked:hover {
+    cursor: pointer;
+    background: #0098dc;
+    color: #fff;
+}
+.statusRanked:hover .ak-attr__label {
+	color: #fff;
+}
+.enemyLifeDeduct.safe {
+    color:#0098dc;
+}
+.enemyLifeDeduct.danger {
+    color:red;
+}
+.skill_card {
+    padding: var(--ak-space-2);
+}
+.ak-countdown > .skill_cost {
+    flex-direction:row;
+    gap: 0.1em;
+}
+.ak-countdown > .skill_cost b {
+    font-size: var(--ak-fs-sm);
+}
+
+@media (prefers-color-scheme: dark) {
+	html.skin-theme-clientpref-night .statusRanked:hover {
+      cursor: pointer;
+      background: #0098dc;
+      color: #fff;
+	}
+}
+</style>
+<script>(window.RLQ = window.RLQ || []).push(["mw"])
+window.RLQ.push(["jquery", function () {
+    let statusRankData = {
+        hp: {
+            name: "生命值",
+            desc: "敌方单位的最大生命值，该值越高代表着其更不容易被击倒。<br>※该值降至0时，若该敌人没有任何复活手段，该敌人将视为被击倒。",
+            rankType: "atLeast",
+            rankData: [
+                {value: 0, rank: "E"},
+                {value: 1000, rank: "D"},
+                {value: 3500, rank: "C"},
+                {value: 5000, rank: "B"},
+                {value: 8000, rank: "B<sub>+</sub>", plain: "B+"},
+                {value: 12000, rank: "A"},
+                {value: 25000, rank: "A<sub>+</sub>", plain: "A+"},
+                {value: 100000, rank: "S"},
+                {value: 250000, rank: "S<sub>+</sub>", plain: "S+"},
+                {value: 500000, rank: "SS"}
+            ]
+        },
+        atk: {
+            name: "攻击力",
+            desc: "该值越高代表着敌方单位的直接威胁更高。",
+            rankType: "atLeast",
+            rankData: [
+                {value: 0, rank: "E"},
+                {value: 200, rank: "D"},
+                {value: 300, rank: "C"},
+                {value: 500, rank: "B"},
+                {value: 700, rank: "B<sub>+</sub>", plain: "B+"},
+                {value: 1000, rank: "A"},
+                {value: 1500, rank: "A<sub>+</sub>", plain: "A+"},
+                {value: 2000, rank: "S"},
+                {value: 3000, rank: "S<sub>+</sub>", plain: "S+"},
+                {value: 5000, rank: "SS"}
+            ]
+        },
+        def: {
+            name: "防御力",
+            desc: "该值越高代表着敌方单位更容易接下物理伤害。",
+            rankType: "atLeast",
+            rankData: [
+                {value: 0, rank: "E"},
+                {value: 100, rank: "D"},
+                {value: 200, rank: "C"},
+                {value: 500, rank: "B"},
+                {value: 800, rank: "B<sub>+</sub>", plain: "B+"},
+                {value: 1000, rank: "A"},
+                {value: 1200, rank: "A<sub>+</sub>", plain: "A+"},
+                {value: 2000, rank: "S"},
+                {value: 3000, rank: "S<sub>+</sub>", plain: "S+"},
+                {value: 5000, rank: "SS"}
+            ]
+        },
+        res: {
+            name: "法术抗性",
+            desc: "该值越高代表着敌方单位更容易接下法术伤害。",
+            rankType: "atLeast",
+            rankData: [
+                {value: 0, rank: "E"},
+                {value: 1, rank: "D"},
+                {value: 10, rank: "C"},
+                {value: 20, rank: "B"},
+                {value: 30, rank: "B<sub>+</sub>", plain: "B+"},
+                {value: 50, rank: "A"},
+                {value: 60, rank: "A<sub>+</sub>", plain: "A+"},
+                {value: 70, rank: "S"},
+                {value: 80, rank: "S<sub>+</sub>", plain: "S+"},
+                {value: 90, rank: "SS"}
+            ]
+        },
+        movespeed: {
+            name: "移动速度",
+            desc: "该值越高代表着敌方单位能以更快的速度到达目标地点。<br>※单位为“格/秒”，但实际移动速度受地图的 move_multiplier 倍率影响。<br>该倍率通常为0.5，也即实际移速为该值的一半，在二倍速下才会视觉相等。",
+            rankType: "atLeast",
+            rankData: [
+                {value: 0, rank: "E"},
+                {value: 0.3, rank: "D"},
+                {value: 0.5, rank: "C"},
+                {value: 0.7, rank: "B"},
+                {value: 0.9, rank: "B<sub>+</sub>", plain: "B+"},
+                {value: 1.0, rank: "A"},
+                {value: 1.2, rank: "A<sub>+</sub>", plain: "A+"},
+                {value: 1.5, rank: "S"},
+                {value: 1.8, rank: "S<sub>+</sub>", plain: "S+"},
+                {value: 2.0, rank: "SS"}
+            ]
+        },
+        atkspeed: {
+            name: "攻击间隔",
+            desc: "该值越低代表着敌方单位其每次攻击之间的间隔更小，也即单位时间内的攻击次数更多。<br>※游戏中显示为“攻击速度”，但该属性并非攻击速度（值范围为20~600）。<br>※单位为“秒”。",
+            rankType: "atMost",
+            rankData: [
+                {value: 0.5, rank: "SS"},
+                {value: 0.8, rank: "S<sub>+</sub>", plain: "S+"},
+                {value: 1.0, rank: "S"},
+                {value: 1.2, rank: "A<sub>+</sub>", plain: "A+"},
+                {value: 1.7, rank: "A"},
+                {value: 2.6, rank: "B<sub>+</sub>", plain: "B+"},
+                {value: 3.5, rank: "B"},
+                {value: 5.0, rank: "C"},
+                {value: 6.9, rank: "D"},
+                {value: 999999, rank: "E"}
+            ]
+        },
+        epres: {
+            name: "损伤抵抗",
+            desc: "该值越高代表着敌方单位实际受到的元素损伤衰减更多，其将更难以进入元素爆发状态。<br>※参见<a href=\"/w/元素\">元素</a>。",
+            rankType: "atLeast",
+            rankData: [
+                {value: 0, rank: "E"},
+                {value: 1, rank: "D"},
+                {value: 10, rank: "C"},
+                {value: 20, rank: "B"},
+                {value: 30, rank: "B<sub>+</sub>", plain: "B+"},
+                {value: 50, rank: "A"},
+                {value: 60, rank: "A<sub>+</sub>", plain: "A+"},
+                {value: 70, rank: "S"},
+                {value: 80, rank: "S<sub>+</sub>", plain: "S+"},
+                {value: 90, rank: "SS"}
+            ]
+        },
+        eres: {
+            name: "元素抗性",
+            desc: "该值越高代表着敌方单位更容易接下元素伤害。<br>※参见<a href=\"/w/元素\">元素</a>。",
+            rankType: "atLeast",
+            rankData: [
+                {value: 0, rank: "E"},
+                {value: 1, rank: "D"},
+                {value: 10, rank: "C"},
+                {value: 20, rank: "B"},
+                {value: 30, rank: "B<sub>+</sub>", plain: "B+"},
+                {value: 50, rank: "A"},
+                {value: 60, rank: "A<sub>+</sub>", plain: "A+"},
+                {value: 70, rank: "S"},
+                {value: 80, rank: "S<sub>+</sub>", plain: "S+"},
+                {value: 90, rank: "SS"}
+            ]
+        },
+    }
+    
+    let rankDescModal = null
+    
+    function getStatusRank(status, value, isPlain) {
+        let stGroup = statusRankData[status]
+        if (stGroup.rankType == "atLeast") {
+            let index = 0
+            while (index < stGroup.rankData.length && typeof stGroup.rankData[index].value == 'number') {
+                if (value < stGroup.rankData[index].value) {
+                    break
+                } else {
+                    index++
+                }
+            }
+            index = Math.max(Math.min(index - 1, stGroup.rankData.length - 1), 0)
+            
+            if (isPlain) {
+                return stGroup.rankData[index].plain || stGroup.rankData[index].rank
+            } else {
+                return stGroup.rankData[index].rank
+            }
+        } else {
+            let index = 0
+            while (index < stGroup.rankData.length && typeof stGroup.rankData[index].value == 'number') {
+                if (value < stGroup.rankData[index].value) {
+                    break
+                } else {
+                    index++
+                }
+            }
+            index = Math.max(Math.min(index, stGroup.rankData.length - 1), 0)
+            
+            if (isPlain) {
+                return stGroup.rankData[index].plain || stGroup.rankData[index].rank
+            } else {
+                return stGroup.rankData[index].rank
+            }
+        }
+    }
+    
+    function generateRankTable(stGroup, rankPlainText) {
+        let table = $('<table/>').addClass('wikitable').append(
+            $('<tr/>').append([
+                $('<th/>').text('评级'),
+                $('<th/>').text(stGroup.rankType == 'atLeast' ? '获评最低阈值' : '获评阈值区间')
+            ])
+        ).css({
+            width: '100%',
+            'max-width': '350px',
+            'text-align': 'center',
+            margin: '1em auto'
+        })
+        
+        stGroup.rankData.forEach( (d) => {
+            let rtext = d.plain || d.rank
+            let line = $('<tr/>').append([
+                $('<td/>').css("font-family", "var(--ak-font-display)").text(rtext),
+                $('<td/>').css("font-family", "var(--ak-font-label)").text((stGroup.rankType == 'atLeast' ? "" : '< ') + (d.value >= 990000 ? "∞" : d.value.toFixed(2)))
+            ])
+            if (rtext == rankPlainText) {
+                line.addClass("rankTableCurrent")
+            }
+            table.append(line)
+        })
+        
+        return table
+    }
+    
+    function registRank() {
+        $(".statusRanked").each(function(){
+            let value = parseFloat($(this).find(".statusValue").eq(0).text())
+            let status = $(this).find(".statusValue").eq(0).attr('data-status')
+            $(this).append(
+                $('<span/>', {'class': "statusRankText"}).html(getStatusRank(status, value))
+            )
+            $(this).click(function() {
+                rankDescModal.title.text(statusRankData[status].name)
+                rankDescModal.desc.html(statusRankData[status].desc)
+                rankDescModal.rankTable.html(generateRankTable(statusRankData[status], getStatusRank(status, value, true)))
+            })
+            $(this).attr("data-dialog-open", "#enemy-data-rank-table-modal")
+        })
+    }
+    
+    function registLifePoint() {
+        $(".enemyLifeDeduct").each(function(){
+            let index = $(this).attr("data-index")
+            let deductValue = parseInt($(`.enemyLifeDeduct-value[data-index='${index}']`).text())
+            if (deductValue <= 0) {
+                $(this).addClass("safe")
+            } else {
+                $(this).addClass("danger")
+            }
+        })
+    }
+    
+    function initSkillIntro() {
+       let akDialog = $("<dialog/>", {class:"ak-dialog ak-host", id:"enemy-skill-modal", "aria-labelledby":"enemy-skill-modal-title"})
+       $("body").prepend(akDialog)
+       //--------------------------
+       let intro_base = $("#skill-intro-base").remove().show();
+       let intro_props = $("#skill-intro-props").remove().show();
+       {
+          //head
+          let head = $("<div/>", {class: "ak-dialog__head"})
+          head.append([
+            $("<h2/>", {id: "enemy-skill-modal-title", class:"ak-dialog__title"}).text("关于敌方技能"),
+            $("<button/>", {class: "ak-btn ak-btn--ghost ak-btn--sm ak-btn--icon", type: "button", title:"关闭", "data-dialog-close":true}).append(
+              $("<span/>", {class: "mdi mdi-close"})
+            )
+          ])
+          akDialog.append(head)
+          
+          //body
+          let body = $("<div/>", {class: "ak-dialog__body"})
+          body.append([
+            $("<div/>", {class:"ak-tabset"}).append([
+              $("<div/>", {class:"ak-tabs", role:"tablist", "data-tabs":"enemy-skill-tab"}).append([
+                $("<button/>", {
+                  id:"enemy-skill-tab-0", type:"button", role:"tab", class:"ak-tab is-active", tabindex:"0", "data-tab":"0"}).text("概述"),
+                $("<button/>", {
+                  id:"enemy-skill-tab-1", type:"button", role:"tab", class:"ak-tab", tabindex:"-1", "data-tab":"1"}).text("表内属性")
+              ]),
+              $("<div/>", {class:"ak-tabpanel", id:"enemy-skill-panel-0", "data-tabs":"enemy-skill-tab", tabindex:"0", "data-tab":"0"}).append([
+                intro_base
+              ]),
+              $("<div/>", {class:"ak-tabpanel", id:"enemy-skill-panel-1", "data-tabs":"enemy-skill-tab", tabindex:"-1", "data-tab":"1", hidden:true}).append([
+                intro_props
+              ])
+            ])
+          ])
+          akDialog.append(body)
+          
+          //因dialog层级极高，重建tippy挂载到dialog内部
+          intro_base.find(".mc-tooltips").each(function(){
+            $(this).children().eq(1).show();
+            $(this).children().eq(0)[0]._tippy.destroy();
+            tippy6($(this).children().eq(0)[0], {
+		      content: $(this).children().eq(1)[0],
+		      allowHTML: true,
+		      arrow: true,
+		      theme: 'light-border',
+		      size: 'large',
+		      interactive: !!$(this).children().eq(1).attr("data-interactive")|| false,
+		      appendTo: body[0],
+		      maxWidth: parseInt($(this).children().eq(1).attr("data-size")),
+		      trigger: 'mouseenter focus'
+            });
+          })
+       }
+       
+       $(".open-about-skill").attr("data-dialog-open", "#enemy-skill-modal")
+    }
+    
+    function initTalentIntro() {
+       let akDialog = $("<dialog/>", {class:"ak-dialog ak-host", id:"enemy-talent-modal", "aria-labelledby":"enemy-talent-modal-title"})
+       $("body").prepend(akDialog)
+       //--------------------------
+       let intro_base = $("#talent-intro-base").remove().show();
+       {
+          //head
+          let head = $("<div/>", {class: "ak-dialog__head"})
+          head.append([
+            $("<h2/>", {id: "enemy-talent-modal-title", class:"ak-dialog__title"}).text("关于敌方天赋与能力"),
+            $("<button/>", {class: "ak-btn ak-btn--ghost ak-btn--sm ak-btn--icon", type: "button", title:"关闭", "data-dialog-close":true}).append(
+              $("<span/>", {class: "mdi mdi-close"})
+            )
+          ])
+          akDialog.append(head)
+          
+          //body
+          let body = $("<div/>", {class: "ak-dialog__body"})
+          body.append([
+            intro_base
+          ])
+          akDialog.append(body)
+          
+          //因dialog层级极高，重建tippy挂载到dialog内部
+          intro_base.find(".mc-tooltips").each(function(){
+            $(this).children().eq(1).show();
+            $(this).children().eq(0)[0]._tippy.destroy();
+            tippy6($(this).children().eq(0)[0], {
+		      content: $(this).children().eq(1)[0],
+		      allowHTML: true,
+		      arrow: true,
+		      theme: 'light-border',
+		      size: 'large',
+		      interactive: !!$(this).children().eq(1).attr("data-interactive")|| false,
+		      appendTo: body[0],
+		      maxWidth: parseInt($(this).children().eq(1).attr("data-size")),
+		      trigger: 'mouseenter focus'
+            });
+          })
+       }
+       
+       $(".open-about-talent").attr("data-dialog-open", "#enemy-talent-modal")
+    }
+    
+    function getIsMobile() {
+        return $(window).width() < 500
+    }
+    
+    function initModal() {
+        let akDialog = $("<dialog/>", {class:"ak-dialog ak-host", id:"enemy-data-rank-table-modal", "aria-labelledby":"enemy-data-rank-table-modal-title"})
+        let _modaltitle = $("<span/>", {"class": "ERankModal-title"})
+        //--------------------------
+        let desctext = $("<span/>").text("")
+        let rankTable = $("<span/>").text("")
+        
+        $("body").prepend(akDialog)
+        {
+          //head
+          let head = $("<div/>", {class: "ak-dialog__head"})
+          head.append([
+            $("<h2/>", {id: "enemy-data-rank-table-modal-title", class:"ak-dialog__title"}).append([
+              $("<span/>").text("敌方属性："),
+              _modaltitle
+            ]),
+            $("<button/>", {class: "ak-btn ak-btn--ghost ak-btn--sm ak-btn--icon", type: "button", title:"关闭", "data-dialog-close":true}).append(
+              $("<span/>", {class: "mdi mdi-close"})
+            )
+          ])
+          akDialog.append(head)
+          
+          //body
+          let body = $("<div/>", {class: "ak-dialog__body"})
+          body.append([
+            desctext,
+            rankTable
+          ])
+          akDialog.append(body)
+        }
+    
+        return {
+            title: _modaltitle,
+            desc: desctext,
+            rankTable: rankTable
+        }
+    }
+    
+    $(function(){
+        rankDescModal = initModal()
+        registRank()
+        registLifePoint()
+        initSkillIntro()
+        initTalentIntro()
+    })
+}])
+</script>
+</includeonly><noinclude>{{doc|content=用于敌人数据的高阶HTML处理，包括：
+* 八项属性的评级Rank
+* 技能与天赋的补充说明
+* 部分CSS变量适用}}</noinclude>

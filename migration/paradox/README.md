@@ -77,6 +77,8 @@ Vector / Vector 2022 / Minerva 不加载设计系统组件。解析缓存各皮�
 - 旧 Vector / Minerva 的 `<html>` 不带 `skin-theme-clientpref-*`，令牌会跟随系统明暗，钉成 `<html data-theme="light">`（同首页）。
   不能钉在 `.ak-scope[data-theme]` 上：那条规则会给作用域根铺画布底色，盖掉卡片自己的 surface 底
 - 一页里写多次只输出一份（Smarty 全局计数，同 `微件:SkinSwitchLink`）
+- 后来补的点击代理（Arknights 皮肤上由 `interactive.js` 代管）：可折叠面板（10-11，`../enemy-list-collapse/`）、
+  页签与对话框（10-12，`../enemy-data-dialog/`）
 
 结果：所有皮肤下都是同一张卡片。旧 Vector 下卡片占满正文宽（原来的表是 500px）；10-05 起 Vector 下限宽 870px。
 
