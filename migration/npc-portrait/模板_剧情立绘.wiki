@@ -1,0 +1,7 @@
+<includeonly>{{#tag:tabber|
+{{#dpl:namespace=文件
+|titlematch={{#invoke:剧情立绘|titlematch|id={{{id|}}}|{{{1|}}}}}
+|nottitleregexp = 头像+.*png${{#if:{{{nottitleregexp|}}}|{{!}}{{{nottitleregexp|}}}}}
+|ordermethod=title
+|format=,{{!}}-{{!}}¶立绘%NR%=[[文件:%TITLE%|{{{float|left}}}|{{{size|{{{2|300px}}}}}}]],,}}
+}}</includeonly><noinclude>{{doc}}[[分类:PRTS模板]]</noinclude>
