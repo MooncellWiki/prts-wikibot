@@ -1,0 +1,20 @@
+<includeonly>{{#vardefine:剧情立绘_npcKey|{{#invoke:GetNpcKey|get|{{{姓名}}}}}}}{|class="wikitable mw-collapsible mw-collapsed logo" style="width:min(600px, 100%); white-space:normal; table-layout:fixed"
+!colspan=5|{{{姓名}}}
+|-
+|rowspan=4 colspan=3|<center>{{#if:{{{id|}}}|{{剧情立绘|id={{{id}}}|335px|nottitleregexp={{{nottitleregexp|}}}}}|{{#if:{{#var:剧情立绘_npcKey}}|{{剧情立绘|id={{#var:剧情立绘_npcKey}}|335px|nottitleregexp={{{nottitleregexp|}}}}}|该角色暂无剧情立绘}}}}</center>
+!colspan=2 height="16px"|基本信息
+|-
+|colspan=2 style="text-align:center"|{{{基本信息|？？？}}}
+|-
+!colspan=2 height="16px"|登场
+|-
+|colspan=2 style="text-align:center"|{{{登场|该角色未在游戏剧情中登场}}}
+|-
+!colspan=5|角色经历
+|-
+|colspan=5|{{{角色经历}}}{{#if:{{{考据|}}}|<nowiki/>
+{{!}}-
+!colspan=5{{!}}考据
+{{!}}-
+{{!}}colspan=5{{!}}{{{考据}}}|}}
+|}</includeonly><noinclude>{{doc}}[[Category:PRTS分析与考据模板]]</noinclude><noinclude>

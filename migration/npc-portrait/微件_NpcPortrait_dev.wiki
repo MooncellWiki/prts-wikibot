@@ -1,0 +1,10 @@
+<includeonly>
+<div id="root"></div>
+<script type="module" data-prts-vite>
+const port = new URLSearchParams(location.search).get("vitePort") ?? "8080";
+if (!/^\d{1,5}$/.test(port)) throw new Error("vitePort 不是端口号：" + port);
+const origin = "http://localhost:" + port;
+await import(origin + "/@vite/client");
+await import(origin + "/src/entries/NpcPortrait.ts");
+</script>
+</includeonly><noinclude>{{#widget:NpcPortrait/dev}}</noinclude>
