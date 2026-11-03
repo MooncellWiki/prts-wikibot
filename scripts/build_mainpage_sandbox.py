@@ -643,6 +643,28 @@ NOTES_DETAIL_SHIM = """
 WIDGET_TEXT_SWAPS = [("[[目标|…]]", "（指向目标页面）")]
 WIKILINK = re.compile(r"\[\[[^\[\]\n]*\]\]")
 
+# 双语标签：设计稿是静态预览，没有站点语言可读，只看浏览器语言；现网先跟网站的界面语言（ULS 选的），
+# 否则在网站上切了语言，首页标签还跟着浏览器走，界面与标签两种语言混着（现网反馈「新版皮肤首页语言异常」）。
+DESIGN_LANG = """\
+  var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'zh'];
+  if (!langs.some(function (l) { return /^zh(-|$)/i.test(l); })) {
+    document.querySelectorAll('.mp [data-en]').forEach(function (el) { el.textContent = el.dataset.en; el.lang = 'en'; });
+  }
+"""
+SITE_LANG = """\
+  /* 现网：用户在网站上选过语言就跟界面语言（wgUserLanguage），没选过才看浏览器。服务器定界面语言的顺序是
+     ?uselang= → 登录用户的偏好 → 未登录用户的 language Cookie（ULS 切语言时写的）→ 站点默认 zh-cn（现网没开 Accept-Language 探测），
+     前三种都算选过。mw.user / mw.cookie 要等 ResourceLoader，走 RLQ 的数组形式 */
+  (window.RLQ = window.RLQ || []).push([['mediawiki.user', 'mediawiki.cookie'], function () {
+    var chosen = !mw.user.isAnon() || mw.cookie.get('language') || /[?&]uselang=/.test(location.search);
+    var langs = chosen ? [mw.config.get('wgUserLanguage')]
+      : navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'zh'];
+    if (!langs.some(function (l) { return /^zh(-|$)/i.test(l); })) {
+      document.querySelectorAll('.mp [data-en]').forEach(function (el) { el.textContent = el.dataset.en; el.lang = 'en'; });
+    }
+  }]);
+"""
+
 
 # convert_body 把 <details> / <summary> / <thead> / <tbody> 换掉了，样式与脚本里的选择器跟着换。
 # 每条都必须命中；换完以后样式（去掉注释）与脚本的字符串里不能再有这几个标签名。
@@ -758,6 +780,9 @@ def main() -> None:
     style, headings = patch_heading_selectors(strip_preview_patch(style))
     style, scoped = scope_legacy_classes(style)
     style, script = swap_wikitext_selectors(style, script)
+    if script.count(DESIGN_LANG) != 1:
+        raise SystemExit("设计稿脚本里找不到双语标签那一段，请检查 DESIGN_LANG")
+    script = script.replace(DESIGN_LANG, SITE_LANG)
     style = (
         style
         + icon_css(args.design, all_icons | icons)
