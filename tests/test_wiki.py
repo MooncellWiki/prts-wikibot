@@ -288,3 +288,46 @@ async def test_protect_dry_run_never_writes() -> None:
 
     async with make_wiki(handler, dry_run=True) as wiki:
         await wiki.protect("模板:A", {"edit": "sysop", "move": "sysop"}, "理由")
+
+
+async def test_upload_sends_multipart_with_ignorewarnings() -> None:
+    bodies: list[bytes] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "GET":
+            return httpx.Response(200, json={"query": {"tokens": {"csrftoken": "C"}}})
+        assert request.headers["content-type"].startswith("multipart/form-data")
+        bodies.append(request.read())
+        return httpx.Response(
+            200, json={"upload": {"result": "Success", "filename": "立绘_X_1.png"}}
+        )
+
+    async with make_wiki(handler) as wiki:
+        await wiki.upload("立绘_X_1.png", b"\x89PNG-bytes", "换高清")
+    body = bodies[-1]
+    assert b'name="action"\r\n\r\nupload' in body
+    assert b'name="ignorewarnings"\r\n\r\n1' in body
+    assert b'name="token"\r\n\r\nC' in body
+    assert b"\x89PNG-bytes" in body
+
+
+async def test_upload_warning_result_raises() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "GET":
+            return httpx.Response(200, json={"query": {"tokens": {"csrftoken": "C"}}})
+        return httpx.Response(
+            200, json={"upload": {"result": "Warning", "warnings": {"exists": "X.png"}}}
+        )
+
+    async with make_wiki(handler) as wiki:
+        with pytest.raises(WikiError, match="uploadfailed"):
+            await wiki.upload("X.png", b"x", "s")
+
+
+async def test_upload_dry_run_never_writes() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise AssertionError("dry-run 不该发请求")
+
+    async with make_wiki(handler, dry_run=True) as wiki:
+        result = await wiki.upload("X.png", b"x", "s")
+    assert result["upload"]["result"] == "DryRun"

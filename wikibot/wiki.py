@@ -98,14 +98,17 @@ class Wiki:
             reraise=True,
         )
 
-    async def _do_request(self, method: str, params: dict[str, Any]) -> dict[str, Any]:
+    async def _do_request(
+        self, method: str, params: dict[str, Any], files: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
         payload = {"format": "json", "formatversion": "2", **params}
         if self.client.maxlag:
             payload["maxlag"] = str(self.client.maxlag)
         if method == "GET":
             res = await self.http.get(self.api_url, params=payload)
         else:
-            res = await self.http.post(self.api_url, data=payload)
+            # 带 files 时 httpx 自动改用 multipart/form-data（上传文件要这样发）
+            res = await self.http.post(self.api_url, data=payload, files=files)
         if res.status_code >= 500:
             res.raise_for_status()
         data = res.json()
@@ -119,9 +122,11 @@ class Wiki:
             logger.warning("API warning: {}", warning)
         return data
 
-    async def _request(self, method: str, params: dict[str, Any]) -> dict[str, Any]:
+    async def _request(
+        self, method: str, params: dict[str, Any], files: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
         retrying = self._new_retrying()
-        return await retrying(self._do_request, method, params)
+        return await retrying(self._do_request, method, params, files)
 
     async def get(self, **params: Any) -> dict[str, Any]:
         async with self._read_sem:
@@ -316,6 +321,35 @@ class Wiki:
             raise WikiError("editfailed", f"{title}: {result}")
         if "nochange" in result:
             logger.debug("{} 内容无变化，服务器未创建新修订", title)
+        return data
+
+    async def upload(
+        self, filename: str, content: bytes, comment: str
+    ) -> dict[str, Any]:
+        """上传文件；同名文件已存在时作为新版本覆盖上去（``ignorewarnings``）。
+
+        ``filename`` 不带「文件:」前缀。内容与现版本完全相同时服务器会报
+        ``fileexists-no-change``，调用方应先比 sha1 再决定传不传。
+        ``dry_run`` 下只打日志。
+        """
+        if self.dry_run:
+            logger.info("[dry-run] 跳过上传 {}（{} 字节）", filename, len(content))
+            return {"upload": {"result": "DryRun", "filename": filename}}
+
+        params: dict[str, Any] = {
+            "action": "upload",
+            "filename": filename,
+            "comment": comment,
+            "ignorewarnings": "1",
+            "token": await self._token(),
+        }
+        async with self._edit_lock:
+            await self._throttle()
+            files = {"file": (filename, content)}
+            data = await self._request("POST", params, files=files)
+        result = data.get("upload", {})
+        if result.get("result") != "Success":
+            raise WikiError("uploadfailed", f"{filename}: {result}")
         return data
 
     async def purge(self, titles: "Sequence[str]", forcelinkupdate: bool = True) -> int:
