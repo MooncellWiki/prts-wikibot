@@ -1,0 +1,262 @@
+<noinclude>{{#Widget:需要我帮你PRTS么}}</noinclude>
+<includeonly>
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAXCAYAAADtNKTnAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAjnRFWHRDb21tZW50AGNIUk0gY2h1bmtsZW4gMzIgaWdub3JlZA1BU0NJSTogLi56JS4uLi4uLi4lLi4uLi4ubV8uLi5sLi48Li4uLlgNSEVYOiAwMDAwN0EyNTAwMDA4MDgzMDAwMEY0MjUwMDAwODREMTAwMDA2RDVGMDAwMEU4NkMwMDAwM0M4QjAwMDAxQjU4GN773QAAAgFJREFUeJyUlEtLAlEUx0cd7YFagUkvxKIgiB4USEREUNAqWgvtatEnaNVnaVWrNrVoEURFT6JCxBDDIpKScGG5EATR2/9MZ6ZrjjJe+MHMmXt+c+65c0cRQihEuVy2lUolO0HXetwKil31valN3SFFUVygFTQDJ7CBhiSHYA45ncAHvI2INMlH+lNAcgRWkDMI+kCbVZEmwYVg0SlYRc7of5EliSS6AGtIHLMqqpBIoiuwblVUJZFE12Yis+03leBbEanUu2VRlYQExWJRFAoF8fzyWlMkL61CIgvy+bzI5XIiHk/UFdH2GxIzQTabFZlMRkQiUTPR3wdJknqCdDqN/qTE7e2dwNwrJM2AEdDFx8SuSWTB01PSEODZjcQ1uGQJVRMAHuDQJLLA1ezL7ezuaRVw4pbb27OEyfNgGkyAIdAN3IZEEnyDDcQepSXEMHEBzIJxEOSD6uGT/7scFnyBMIJziJ3s7x+KZDJJkmOwyRJaRi8LnJqAd+cIyVmwiNthMIVYGEQTiYQ4OzsnUZTk9KyiF3y69aHy3tPWDThcPX1IPCBBLBYjyT1XEuJ+dHBOxaCymvgN7WikG4kB8AC2wTLik9zUfn5hlUQXqQyValNdfjugb8HPDQ3ydavRD31N8rpMBklb+O1eFlDM+OOZ/2RqV+mQK9Dn/wAAAP//AwCGMlcrSCX+UAAAAABJRU5ErkJggg==" id="arrow" style="display: none;position:absolute;left:0;top:0;z-index:1;">
+<span style="font-size: xx-large;">需要我帮你</span><img src="https://prts.wiki/ak.png?8efd0" class="logo" alt="ak" ><span style="font-size: xx-large;
+">么</span>
+<div class="oo-ui-layout oo-ui-fieldLayout oo-ui-fieldLayout-align-top oo-ui-actionFieldLayout">
+	<div class="oo-ui-fieldLayout-body">
+		<span class="oo-ui-fieldLayout-header"><label for="ooui-php-1" class="oo-ui-labelElement-label"></label></span>
+		<div class="oo-ui-fieldLayout-field">
+			<div class="oo-ui-actionFieldLayout-input">
+				<div id="searchText" class="oo-ui-widget oo-ui-widget-enabled oo-ui-inputWidget oo-ui-iconElement oo-ui-textInputWidget oo-ui-textInputWidget-type-text mw-widget-titleWidget oo-ui-lookupElement mw-widget-titleInputWidget mw-widget-searchInputWidget oo-ui-textInputWidget-type-search" aria-disabled="false" data-ooui="">
+					<input type="search" tabindex="0" aria-disabled="false" name="search" value="" autofocus="autofocus" id="ooui-php-1" class="oo-ui-inputWidget-input" autocomplete="off" role="combobox" aria-owns="ooui-1" aria-autocomplete="list">
+					<span class="oo-ui-iconElement-icon oo-ui-icon-search"></span>
+					<span class="oo-ui-indicatorElement-indicator"></span>
+				</div>
+			</div>
+			<span class="oo-ui-actionFieldLayout-button">
+				<span aria-disabled="false" class="oo-ui-widget oo-ui-widget-enabled oo-ui-flaggedElement-progressive oo-ui-flaggedElement-primary oo-ui-inputWidget oo-ui-buttonElement oo-ui-buttonElement-framed oo-ui-labelElement oo-ui-buttonInputWidget">
+					<button id="search" type="submit" tabindex="0" aria-disabled="false" value="" class="oo-ui-inputWidget-input oo-ui-buttonElement-button">
+						<span class="oo-ui-iconElement-icon oo-ui-image-invert"></span>
+						<span class="oo-ui-labelElement-label">搜索</span>
+						<span class="oo-ui-indicatorElement-indicator oo-ui-image-invert"></span>
+					</button>
+				</span>
+			</span>
+		</div>
+	</div>
+</div>
+<div id="instructions" style="    display: inline-block;
+    margin-top: 40px;
+    min-width: 250px;
+    padding: 1em 2em;
+    color: #999999;
+    background-color: #dcefff;
+    border: 1px solid #b3b7ff;
+    font-size: 1.1em;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+    border-radius: 10px;
+    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #fff), color-stop(100%, rgba(255, 255, 255, 0)));
+    background-image: -webkit-linear-gradient(#fff, rgba(255, 255, 255, 0) 100%);
+    background-image: -moz-linear-gradient(#fff, rgba(255, 255, 255, 0) 100%);
+    background-image: -o-linear-gradient(#fff, rgba(255, 255, 255, 0) 100%);
+    background-image: linear-gradient(#ffffff, rgba(255, 255, 255, 0) 100%);">复制下面的地址</div>
+ <div class="link" style="display: none" id="link">
+     <input type="text" readonly id="lmmcfyLink" class="copyable">
+     <div>
+         <a class="link_button" href="javascript:void(0)" id="copy" data-clipboard-target="#lmmcfyLink">复制</a>
+         <a class="link_button" href="javascript:void(0)" id="go">预览</a>
+     </div>
+ </div>
+
+<script>
+/*
+ * 不依赖 jQuery：交互在 DOMContentLoaded 时挂上。只有加载 OOUI 样式这一句要用 mw，走 RLQ。
+ * （原先整段放在 RLQ 函数里用 $，那时 jQuery 多半还没加载，每次都报 $ is not defined，页面上什么都点不动。）
+ * 脚本里（含注释）不要出现「小于号 + 斜杠 + 字母」：手机版 MobileFrontend 用 libxml 重新解析页面，会在那里截断脚本。
+ * 线上 HTML 过 CDN 时内联脚本会被压缩，语句一律写分号。
+ */
+(window.RLQ = window.RLQ || []).push(function () {
+	mw.loader.load(['oojs-ui-widgets', 'oojs-ui-core', 'oojs-ui-windows']);
+});
+
+(function () {
+	'use strict';
+
+	function byId(id) {
+		return document.getElementById(id);
+	}
+
+	function show(el) {
+		if (el) el.style.display = '';
+	}
+
+	function hide(el) {
+		if (el) el.style.display = 'none';
+	}
+
+	/** 同 jQuery animate 默认的 swing 缓动。 */
+	function swing(p) {
+		return 0.5 - Math.cos(p * Math.PI) / 2;
+	}
+
+	/** 把 el 的 left / top 在 duration 毫秒内移到目标值。 */
+	function animateTo(el, left, top, duration, done) {
+		var fromLeft = parseFloat(el.style.left) || 0;
+		var fromTop = parseFloat(el.style.top) || 0;
+		var start = null;
+		function step(now) {
+			if (start === null) start = now;
+			var p = Math.min(1, (now - start) / duration);
+			var e = swing(p);
+			el.style.left = (fromLeft + (left - fromLeft) * e) + 'px';
+			el.style.top = (fromTop + (top - fromTop) * e) + 'px';
+			if (p < 1) window.requestAnimationFrame(step);
+			else if (done) done();
+		}
+		window.requestAnimationFrame(step);
+	}
+
+	/**
+	 * target 的中心点换算到 arrow（position:absolute）的定位参照系里。arrow 须已显示。
+	 * 箭头图片的尖在左上角，left / top 取中心点即「指着」目标中间。
+	 */
+	function centerIn(target, arrow) {
+		var rect = target.getBoundingClientRect();
+		var x = rect.left + rect.width / 2;
+		var y = rect.top + rect.height / 2;
+		var parent = arrow.offsetParent;
+		if (parent && parent !== document.body && parent !== document.documentElement) {
+			var base = parent.getBoundingClientRect();
+			x += parent.scrollLeft - base.left - parent.clientLeft;
+			y += parent.scrollTop - base.top - parent.clientTop;
+		} else {
+			x += window.pageXOffset;
+			y += window.pageYOffset;
+		}
+		return { left: x, top: y };
+	}
+
+	function searchUrl(keyword) {
+		var script = (window.mw && mw.config && mw.config.get('wgScript')) || '/index.php';
+		return script + '?title=Special:Search&profile=all&fulltext=1&search=' + encodeURIComponent(keyword);
+	}
+
+	/**
+	 * 从地址里取要演示的问题。分享出去的地址形如「?<encodeURIComponent(问题)>」，本身不含 & 和 =；
+	 * 聊天软件追加的「&tdsourcetag=…」「&from=…」从第一个 & 起丢掉；
+	 * 剩下的还带 = 就不是本页生成的（如手机版 / 桌面版切换的 ?useformat=…），不演示。
+	 */
+	function readKeyword() {
+		var query = window.location.search.slice(1).split('&')[0];
+		if (!query || query.indexOf('=') >= 0) return '';
+		try {
+			return decodeURIComponent(query);
+		} catch (err) {
+			return query;
+		}
+	}
+
+	function init() {
+		var input = byId('ooui-php-1');
+		var searchBtn = byId('search');
+		var goBtn = byId('go');
+		var copyBtn = byId('copy');
+		var linkBox = byId('link');
+		var linkInput = byId('lmmcfyLink');
+		var instructions = byId('instructions');
+		var arrow = byId('arrow');
+		if (!input || !searchBtn || !linkInput || !instructions || !arrow) return;
+
+		// ---- 生成分享地址 ----
+		searchBtn.addEventListener('click', function () {
+			var link = window.location.origin + window.location.pathname + '?' + encodeURIComponent(input.value);
+			show(linkBox);
+			instructions.textContent = '复制下面的地址';
+			linkInput.value = link;
+			linkInput.focus();
+			linkInput.select();
+		});
+
+		input.addEventListener('keydown', function (e) {
+			if (e.keyCode === 13 && !e.isComposing) searchBtn.click();
+		});
+
+		if (goBtn) {
+			goBtn.addEventListener('click', function (e) {
+				e.preventDefault();
+				if (linkInput.value) window.location = linkInput.value;
+			});
+		}
+
+		// 「复制」原先靠 data-clipboard-target 等全站 ClipboardJS 来接，现在没人接了，这里自己复制。
+		function copied() {
+			instructions.textContent = '地址已复制';
+		}
+		function legacyCopy() {
+			linkInput.focus();
+			linkInput.select();
+			try {
+				if (document.execCommand('copy')) copied();
+			} catch (err) {
+				// 复制不了就保持选中，让用户自己复制
+			}
+		}
+		if (copyBtn) {
+			copyBtn.addEventListener('click', function (e) {
+				e.preventDefault();
+				if (!linkInput.value) return;
+				linkInput.focus();
+				linkInput.select();
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(linkInput.value).then(copied, legacyCopy);
+				} else {
+					legacyCopy();
+				}
+			});
+		}
+
+		// ---- 打开分享地址：演示一遍，再跳到站内搜索 ----
+		var keyword = readKeyword();
+		if (!keyword) return;
+
+		setTimeout(function () {
+			instructions.textContent = '1、把鼠标放到输入框上';
+			show(arrow);
+			var toInput = centerIn(input, arrow);
+			animateTo(arrow, toInput.left, toInput.top, 2000, function () {
+				instructions.textContent = '2、输入你的问题';
+				hide(arrow);
+				input.focus();
+				var i = 0;
+				var typing = setInterval(function () {
+					input.value = keyword.substr(0, i);
+					i++;
+					if (i > keyword.length) {
+						clearInterval(typing);
+						instructions.textContent = '3、按下“搜索”按钮';
+						show(arrow);
+						var toButton = centerIn(searchBtn, arrow);
+						animateTo(arrow, toButton.left, toButton.top, 1000, function () {
+							var strong = document.createElement('strong');
+							strong.textContent = '这对你而言就是这么困难么？';
+							instructions.textContent = '';
+							instructions.appendChild(strong);
+							setTimeout(function () {
+								window.location = searchUrl(keyword);
+							}, 2000);
+						});
+					}
+				}, 200);
+			});
+		}, 1000);
+	}
+
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+	else init();
+})();
+</script>
+<style  type="text/css">
+a.link_button {
+    display: inline-block;
+    width: 60px;
+    height: 20px;
+    line-height: 20px;
+    margin: 0 2px;
+    background-color: #1532c9;
+    color: white;
+    text-align: center;
+    font-size: 0.8em;
+    text-decoration: none;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    -ms-border-radius: 3px;
+    -o-border-radius: 3px;
+    border-radius: 3px;
+}
+
+</style>
+</includeonly>
