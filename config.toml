@@ -2,18 +2,18 @@
 # 注意 TOML 语法：顶层键必须写在所有 [表] 之前。
 
 api_url = "https://prts.wiki/api.php"
-user_agent = "PRTSSkinMigrationBot/0.1 (https://prts.wiki/w/User:BotPtilopsis)"
+user_agent = "PRTSWikibot/0.1 (https://prts.wiki/w/User:BotPtilopsis)"
 
 # 要停用的内置规则 id，见 `wikibot rules`
 disabled_rules = []
 
 [client]
-timeout = 30.0          # 单次请求超时（秒）
-max_retries = 3         # 网络错误 / maxlag 的重试次数
-maxlag = 5              # MediaWiki maxlag 参数，机器人礼节
-read_batch_size = 50    # 一次 query 拉取的页面数（有 apihighlimits 可提到 500）
-concurrency = 4         # 并发读请求数，别把站点压垮
-edit_delay = 5.0        # 两次写入之间的间隔（秒）
+timeout = 30.0       # 单次请求超时（秒）
+max_retries = 3      # 网络错误 / maxlag 的重试次数
+maxlag = 5           # MediaWiki maxlag 参数，机器人礼节
+read_batch_size = 50 # 一次 query 拉取的页面数（有 apihighlimits 可提到 500）
+concurrency = 4      # 并发读请求数，别把站点压垮
+edit_delay = 5.0     # 两次写入之间的间隔（秒）
 
 # 本地沙箱（../prts-sandbox）的 MySQL 直连，只读，用于离线扫描。
 # 口令是容器里的开发口令，不是线上凭据；要覆盖用环境变量 WIKI_SANDBOX_PASSWORD。
@@ -36,8 +36,8 @@ table_prefix = "ak"
 3002 = "样板"
 
 [paths]
-cache_dir = "cache"     # 页面快照落盘目录
-report_dir = "reports"  # scan / plan 报告输出目录
+cache_dir = "cache"       # 页面快照落盘目录
+report_dir = "reports"    # scan / plan 报告输出目录
 state_path = "state.json"
 
 # ---------------------------------------------------------------------------
