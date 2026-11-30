@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CSS = ROOT / "migration" / "mobile-table" / "模板_岁的界园志异_藏钱木盒_styles.css"
 PAGE = "岁的界园志异/藏钱木盒"
 STYLES = "模板:岁的界园志异/藏钱木盒/styles.css"
-README = "见 prts-skin-migration/migration/mobile-table/README.md"
+README = "见 prts-wikibot/migration/mobile-table/README.md"
 SUMMARY = {
     STYLES: "藏钱木盒的通宝表：各宽度都改成网格流式排列，放不下就换行，不再横滑（正文栏够宽时一行 10 枚，同原来的表格）；"
     "随盒赠钱的分组标签改成图例 + 通宝下沿同色线。" + README,

@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-SCRIPT = "prts-skin-migration/scripts/charlist_unused_maps_apply.py"
+SCRIPT = "prts-wikibot/scripts/charlist_unused_maps_apply.py"
 SUMMARY = "去掉 CharList 早已不读的 #filter-map / #filter-shortLinkMap。见 " + SCRIPT
 
 # (页面, 旧片段, 新片段)；旧片段必须恰好出现一次，对不上就停，不猜

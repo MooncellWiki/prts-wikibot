@@ -5,7 +5,7 @@
 // 微件靠它计数，保证同一页里样式 / 脚本只输出一次。Smarty 把这类变量存在静态属性 Smarty::$global_tpl_vars，
 // 跟着整个 PHP 请求走：一次请求解析多个页面（API purge 带 forcelinkupdate 等）时，第一页以后的页面整段缺失，
 // 结果还进解析缓存。这里给 {{#widget:}} 包一层，按 ParserOutput（一次解析一份）分开存。
-// 见 prts-skin-migration/migration/smarty-scope/README.md
+// 见 prts-wikibot/migration/smarty-scope/README.md
 $wgExtensionFunctions[] = static function () {
     $scopes = new WeakMap();
     // HookContainer::register 注册的排在扩展自己的 ParserFirstCallInit 之后，才盖得掉 Widgets 注册的 widget；

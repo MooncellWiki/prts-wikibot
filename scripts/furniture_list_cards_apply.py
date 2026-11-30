@@ -32,9 +32,9 @@ PAGE = "家具一览"
 STYLES = "模板:家具一览/styles.css"
 SUMMARY = {
     STYLES: "家具一览的主题表：<640 一个主题一张卡（图标、名称、实装时间在上，描述占满一行），"
-    "描述列不再被挤成竖条。见 prts-skin-migration/migration/mobile-table/README.md",
+    "描述列不再被挤成竖条。见 prts-wikibot/migration/mobile-table/README.md",
     PAGE: "主题表引入 家具一览/styles.css：手机上改卡片版式，桌面不变。"
-    "见 prts-skin-migration/migration/mobile-table/README.md",
+    "见 prts-wikibot/migration/mobile-table/README.md",
 }
 
 TS_TAG = '<templatestyles src="家具一览/styles.css" />'

@@ -42,8 +42,10 @@ from wikibot.theme_os import (
 from wikibot.theme_page import derive, mark_dark_tables
 from wikibot.wiki import Wiki
 
-DOC = "prts-skin-migration/docs/主题适配盘点.md"
+DOC = "prts-wikibot/docs/主题适配盘点.md"
 SUMMARY = "主题适配（{}）。见 " + DOC
+# 区块注释里的路径沿用改名前的仓库名：upsert_block 连注释整块替换，改了会把适配过的页面全部重写一遍
+PAGE_DOC = "prts-skin-migration/docs/主题适配盘点.md"
 LIVE_API = "https://prts.wiki/api.php"
 CSS_DIR = Path(__file__).with_name("theme_css")
 
@@ -243,7 +245,7 @@ def step(name: str):
     return register
 
 
-NOTE = "主题适配，见 " + DOC
+NOTE = "主题适配，见 " + PAGE_DOC
 
 
 PAGE_TEXT_AS_BACKGROUND = [
@@ -1159,7 +1161,7 @@ HOVER_KEEP: dict[str, set[str]] = {
     "模板:沃伦姆德的薄暮/styles.css": {"wolumonde-dark-cell"},
     "模板:叙拉古人/艺术评论/styles.css": {"siracusa-art-review-card"},
 }
-HOVER_NOTE = "行悬停时保住单元格底色（皮肤的悬停底色特异性更高），见 " + DOC
+HOVER_NOTE = "行悬停时保住单元格底色（皮肤的悬停底色特异性更高），见 " + PAGE_DOC
 
 
 def hover_keep(title: str, classes: set[str]) -> Transform:
@@ -1244,7 +1246,7 @@ IS_EMBED_ONLY = {
     "沉沦者的黑流树海/零件图标",
     "萨卡兹的无终奇语/思绪图标",
 }
-PAGE_DARK_NOTE = "主题适配：页内写死的浅色底 / 深色字的暗色值，由源码推导，见 " + DOC
+PAGE_DARK_NOTE = "主题适配：页内写死的浅色底 / 深色字的暗色值，由源码推导，见 " + PAGE_DOC
 
 # 界园页手写的这条把所有 color:#132229 / black 的元素改成白字，
 # 浅色渐变格子（没被手写的底色规则换掉）和徽章上因此成了浅底白字

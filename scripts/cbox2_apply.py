@@ -29,7 +29,7 @@ from wikibot.theme_os import add_os_branch
 from wikibot.wiki import Wiki
 
 SRC_DIR = Path(__file__).resolve().parents[1] / "migration" / "cbox2"
-DOC = "prts-skin-migration/migration/cbox2/README.md"
+DOC = "prts-wikibot/migration/cbox2/README.md"
 
 
 def source(name: str) -> Callable[[str], str]:

@@ -35,7 +35,7 @@ from wikibot.wiki import Wiki  # noqa: E402
 TEMPLATE = "模板:干员时装"
 SUMMARY = (
     "桌面版立绘在 Skin:Arknights 下只有半格宽：容器改按整格宽收缩，竖向按实际图高居中。"
-    "见 prts-skin-migration/scripts/outfit_illust_apply.py"
+    "见 prts-wikibot/scripts/outfit_illust_apply.py"
 )
 
 # (页面, 旧写法, 新写法)，按写入顺序

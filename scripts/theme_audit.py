@@ -207,7 +207,7 @@ async def _preview_html(base: str, title: str, text: str) -> str:
                 "formatversion": 2,
                 "format": "json",
             },
-            headers={"User-Agent": "prts-skin-migration theme_audit"},
+            headers={"User-Agent": "prts-wikibot theme_audit"},
         )
         resp.raise_for_status()
         return resp.json()["parse"]["text"]

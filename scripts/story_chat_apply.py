@@ -31,9 +31,9 @@ PAGE = "黍的试验田/剧情"
 STYLES = "模板:黍的试验田/剧情/styles.css"
 SUMMARY = {
     STYLES: "黍的试验田/剧情 的对话表：表宽不再写死 800px；<640 改聊天版式（头像靠说话人一侧，台词成气泡），"
-    "不用横滑。见 prts-skin-migration/migration/mobile-table/README.md",
+    "不用横滑。见 prts-wikibot/migration/mobile-table/README.md",
     PAGE: "对话表引入 黍的试验田/剧情/styles.css：手机上改聊天版式，桌面版式不变。"
-    "见 prts-skin-migration/migration/mobile-table/README.md",
+    "见 prts-wikibot/migration/mobile-table/README.md",
 }
 
 TS_TAG = '<templatestyles src="黍的试验田/剧情/styles.css" />'

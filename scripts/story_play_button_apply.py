@@ -30,7 +30,7 @@ from wikibot.wiki import Wiki  # noqa: E402
 TEMPLATE = "模板:剧情简介"
 SUMMARY = (
     "播放按钮在新皮肤下被表格挤小、部分宽度下消失：按钮外套 50px 宽的 inline-block，格子保底按钮宽。"
-    "见 prts-skin-migration/migration/story-play-button/README.md"
+    "见 prts-wikibot/migration/story-play-button/README.md"
 )
 
 BUTTON = (

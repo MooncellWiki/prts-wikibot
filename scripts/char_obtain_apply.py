@@ -30,7 +30,7 @@ TEMPLATE = "模板:干员获得方式"
 STYLES = "模板:干员获得方式/styles.css"
 SUMMARY = (
     "获得方式表格手机上不再缩成 40% 的窄条：宽度挪进 styles.css，"
-    "<640 拉满、其余保底 320px。见 prts-skin-migration/migration/char-obtain/README.md"
+    "<640 拉满、其余保底 320px。见 prts-wikibot/migration/char-obtain/README.md"
 )
 # 代表页：普通 / 限定（多一行解限时间）/ 联动（带合作方式图标）
 PURGE = ["阿米娅", "重岳", "埃癸斯"]

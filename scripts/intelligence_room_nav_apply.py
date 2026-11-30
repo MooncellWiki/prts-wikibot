@@ -42,7 +42,7 @@ from wikibot.wiki import Wiki  # noqa: E402
 
 TITLE = "情报处理室"
 STYLES = "模板:情报处理室/styles.css"
-README = "见 prts-skin-migration/migration/story-play-button/README.md"
+README = "见 prts-wikibot/migration/story-play-button/README.md"
 WIDE = "页首两张封面导航表写死 1000px，窄屏把整页撑宽：改成随正文栏收窄、最宽 1000px，封面条照旧横滑。"
 INDEX = "手机版两张索引表在新皮肤下填不满表格边框：补 display:table; width:100%。"
 COVER = "特别行动记述的封面被三列 33% 的按钮格挤成 20px、图不见：封面图保持 160px，正文栏放不下时（视口 640–899）隐藏封面列。"

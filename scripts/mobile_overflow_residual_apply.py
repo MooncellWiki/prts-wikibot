@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-README = "见 prts-skin-migration/migration/mobile-table/README.md"
+README = "见 prts-wikibot/migration/mobile-table/README.md"
 INDENT = "缩进里的表在手机上伸出正文栏：`:` 换成等价的 <dl><dd>，表格外面包横滑外壳（旧皮肤不认这个类，渲染不变）。"
 WRAP = "手机上撑宽页面的表格包横滑外壳（旧皮肤不认这个类，渲染不变）。"
 TITLE = "「镜中集」标题放大的是整格宽的块，手机上向右伸出、整页能横拖：块的宽度改成按文字、居中，放大后的样子不变。"

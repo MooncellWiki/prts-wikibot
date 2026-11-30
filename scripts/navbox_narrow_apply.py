@@ -31,7 +31,7 @@ NOTE = "窄屏不撑破页面，见 prts-skin-migration/migration/navbox-narrow/
 ANCHOR = "/* theme:begin navbox-palette"
 SUMMARY = (
     "navbox 窄屏（≤1119px）不再撑宽页面：列表项可在项内折行，"
-    "手机上分组名按空格 / 标点折行。见 prts-skin-migration/migration/navbox-narrow/README.md"
+    "手机上分组名按空格 / 标点折行。见 prts-wikibot/migration/navbox-narrow/README.md"
 )
 
 BLOCK_RE = re.compile(

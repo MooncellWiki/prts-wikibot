@@ -29,7 +29,7 @@ TITLE = "微件:CharinfoV2"
 BASE_REVID = 410622  # 线上 2026-07-27 的修订，源文件在它的基础上改
 SUMMARY = (
     "立绘舞台写死 1024px 宽，正文栏不够宽时收窄到正文栏宽，不再溢出容器（纯 CSS）。"
-    "见 prts-skin-migration/migration/charinfo-fit/README.md"
+    "见 prts-wikibot/migration/charinfo-fit/README.md"
 )
 
 

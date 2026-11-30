@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "migration" / "sitenotice"
 SUMMARY = (
     "公告横幅适配新皮肤：去掉 800px 定宽，窄屏不再撑宽页面；暗色下链接不再是浅青色。"
-    "见 prts-skin-migration/migration/sitenotice/README.md"
+    "见 prts-wikibot/migration/sitenotice/README.md"
 )
 
 PAGES = {

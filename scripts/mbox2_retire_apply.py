@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-SCRIPT = "prts-skin-migration/scripts/mbox2_retire_apply.py"
+SCRIPT = "prts-wikibot/scripts/mbox2_retire_apply.py"
 SUMMARY = "模板:Mbox2 退役，改用 {{cbox2}}（参数相同）。见 " + SCRIPT
 DELETE_REASON = "全站已无调用（剩下的调用已改用 {{cbox2}}），Mbox2 无暗色适配。见 " + SCRIPT
 

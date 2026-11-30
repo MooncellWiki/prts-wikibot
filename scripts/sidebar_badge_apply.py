@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-SUMMARY = "侧栏 NEW 角标改由 CSS 画，新皮肤悬停飞出的标题不再带 NEW。见 prts-skin-migration/scripts/sidebar_badge_apply.py"
+SUMMARY = "侧栏 NEW 角标改由 CSS 画，新皮肤悬停飞出的标题不再带 NEW。见 prts-wikibot/scripts/sidebar_badge_apply.py"
 
 SIDEBAR = "MediaWiki:MenuSidebar"
 # 原来的内联角标（带不带 vertical-align 都认）

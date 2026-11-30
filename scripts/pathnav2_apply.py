@@ -29,7 +29,7 @@ from wikibot.config import get_settings, load_config
 from wikibot.wiki import Wiki
 
 SRC_DIR = Path(__file__).resolve().parents[1] / "migration" / "pathnav2"
-DOC = "prts-skin-migration/migration/pathnav2/README.md"
+DOC = "prts-wikibot/migration/pathnav2/README.md"
 # (标题, 源文件, 盘点时的线上版本, 编辑摘要)。
 # 先写文档再写模板，模板页上的示例一次渲染成新样子
 PAGES = [

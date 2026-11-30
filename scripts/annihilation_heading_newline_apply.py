@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config
 from wikibot.wiki import Wiki
 
-SCRIPT = "prts-skin-migration/scripts/annihilation_heading_newline_apply.py"
+SCRIPT = "prts-wikibot/scripts/annihilation_heading_newline_apply.py"
 SUMMARY = (
     "补回 2026-06-22「抽出剿灭作战进度奖励表模板」时吃掉的换行，"
     "{{剿灭作战进度奖励}} 后面的标题重新按标题解析。见 " + SCRIPT

@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config
 from wikibot.wiki import Wiki
 
-SCRIPT = "prts-skin-migration/scripts/gadget_editdraft_link_apply.py"
+SCRIPT = "prts-wikibot/scripts/gadget_editdraft_link_apply.py"
 SUMMARY = (
     "EditDraft 说明链接改到萌娘百科新页面 Help:编辑草稿本地保存工具"
     "（原 萌娘百科:编辑草稿本地保存工具 已移动，重定向已删）。见 " + SCRIPT

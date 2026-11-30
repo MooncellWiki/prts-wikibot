@@ -34,7 +34,7 @@ from wikibot.wiki import Wiki
 
 LIVE_API = "https://prts.wiki/api.php"
 SRC = Path(__file__).resolve().parents[1] / "migration" / "enemy-level-table"
-DOC = "prts-skin-migration/migration/enemy-level-table/README.md"
+DOC = "prts-wikibot/migration/enemy-level-table/README.md"
 # (标题, 源文件, 盘点时的线上版本, 编辑摘要)。样式页在前
 PAGES = [
     (

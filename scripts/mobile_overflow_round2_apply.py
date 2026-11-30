@@ -37,7 +37,7 @@ from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-README = "见 prts-skin-migration/migration/mobile-table/README.md"
+README = "见 prts-wikibot/migration/mobile-table/README.md"
 GROUPS = json.loads((ROOT / "build" / "round2" / "groups.json").read_text(encoding="utf-8"))
 
 WRAP_OPEN = '<div class="ak-table-scroll">'

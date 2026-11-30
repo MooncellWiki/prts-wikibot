@@ -22,8 +22,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-DOC = "prts-skin-migration/docs/Vector.css分流清单.md"
+DOC = "prts-wikibot/docs/Vector.css分流清单.md"
 SUMMARY = "Vector.css 正文样式分流（{}）。见 " + DOC
+# 写进页面的注释沿用改名前的仓库名，与线上一致（create_with 按原文判断是否已写过）
+PAGE_DOC = "prts-skin-migration/docs/Vector.css分流清单.md"
 
 # --------------------------------------------------------------------------- 工具
 
@@ -306,7 +308,7 @@ th.navbox-group {
 
 async def step_common_css(c: Ctx) -> None:
     parts = [
-        "/***** 以下自 MediaWiki:Vector.css 分流：皮肤无关的正文样式。见 " + DOC + " *****/",
+        "/***** 以下自 MediaWiki:Vector.css 分流：皮肤无关的正文样式。见 " + PAGE_DOC + " *****/",
         "/* ULS 语言列表裁剪（原 244–289 行） */",
         await c.vslice(244, 289),
         "/* 水印表格（原 348–358 行） */",
@@ -420,7 +422,7 @@ div.notelist ol.references {
 async def step_arknights_css(c: Ctx) -> None:
     block = (
         "/* 这里放置的 CSS 只影响 Arknights 皮肤。皮肤级样式优先改 mediawiki-skins-Arknights；\n"
-        "   这里只放站内约定类的兜底。见 " + DOC + " */\n\n"
+        "   这里只放站内约定类的兜底。见 " + PAGE_DOC + " */\n\n"
         "/* 折叠表格：toggle 绝对定位到表头右侧，不挤占标题文字（原 Vector.css 1357–1376 行） */\n"
         + await c.vslice(1358, 1376)
         + "\n\n/* navbox 兜底宽度：TemplateStyles 未生效的场合（微件直出）也不塌 */\n"

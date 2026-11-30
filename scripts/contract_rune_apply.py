@@ -39,7 +39,7 @@ SRC = ROOT / "migration" / "contract-rune"
 RUNE = "模板:危机合约词条"
 RUNE_STYLES = "模板:危机合约词条/styles.css"
 LIVE_API = "https://prts.wiki/api.php"
-README = "见 prts-skin-migration/migration/contract-rune/README.md"
+README = "见 prts-wikibot/migration/contract-rune/README.md"
 SUMMARY = {
     RUNE_STYLES: "危机合约词条的连线长度与图标尺寸：新皮肤下横滑外壳里的图标不再被压小，"
     f"连线按新皮肤的单元格内边距补长；其他皮肤不变。{README}",

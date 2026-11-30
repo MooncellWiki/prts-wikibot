@@ -30,7 +30,7 @@ TITLE = "情报处理室"
 SUMMARY = (
     "夜间模式下「记录修复奖励」表头的字是糊的：表头的黑色文字阴影和压暗遮罩被 .revertrec 的反色滤镜反成白的。"
     "这一格去掉文字阴影，反色表头的遮罩改成白的（反色后是压暗）。"
-    "见 prts-skin-migration/docs/主题适配盘点.md §13.18"
+    "见 prts-wikibot/docs/主题适配盘点.md §13.18"
 )
 
 NIGHT = "html.skin-theme-clientpref-night .intelligence-room-story-table"

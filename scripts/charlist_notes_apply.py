@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-SCRIPT = "prts-skin-migration/scripts/charlist_notes_apply.py"
+SCRIPT = "prts-wikibot/scripts/charlist_notes_apply.py"
 SUMMARY = "干员一览顶部提示：Skin:Arknights 下改用 .ak-cbox--tip（旧皮肤照旧 Cbox2）。见 " + SCRIPT
 
 LIST_PAGE = "干员一览"
@@ -68,13 +68,14 @@ NOTES_HTML = (
     f'<div class="ol-notes">{"".join(cbox(*note) for note in NOTES)}</div>'
 )
 
+# 块里的注释沿用改名前的仓库名，与线上一致。
 STYLES_BLOCK = f"""
 
 /* ── 顶部两条提示（公招计算 / 专属干员） ──
    .ol-notes = 设计系统的 .ak-cbox--tip ×2 并排，窄了折行（prts-design 的干员一览设计稿）。组件样式随 Skin:Arknights
    加载，旧皮肤没有，所以过渡期输出两份：旧皮肤看 .ol-notes-legacy（原来的 {{{{参阅}}}}），Skin:Arknights 看 .ol-notes。
    旧皮肤退役时删掉模板里 legacy 那份和这里的显隐。间距 8px / 16px = --ak-space-2 / --ak-space-4（站点的 TemplateStyles
-   不认 var()，只能写数值）。由 {SCRIPT} 写入。 */
+   不认 var()，只能写数值）。由 prts-skin-migration/scripts/charlist_notes_apply.py 写入。 */
 .ol-notes {{
 	display: none;
 }}

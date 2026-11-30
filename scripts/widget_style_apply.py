@@ -36,7 +36,7 @@ from wikibot.wiki import Page, Wiki
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "migration" / "widget-style"
 LIVE_API = "https://prts.wiki/api.php"
-README = "见 prts-skin-migration/migration/widget-style/README.md"
+README = "见 prts-wikibot/migration/widget-style/README.md"
 
 CALL = re.compile(r"\{\{\s*#widget\s*:\s*style\s*\|\s*style\s*=", re.IGNORECASE)
 

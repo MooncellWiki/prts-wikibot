@@ -27,7 +27,7 @@ TITLE = "微件:Subname"
 SUMMARY = (
     "Skin:Arknights 下副标题改放进标题的 .ak-en 位（标题下方一行），"
     "不再右浮动把标题挤断；"
-    "旧皮肤不变。见 prts-skin-migration/migration/subname/README.md"
+    "旧皮肤不变。见 prts-wikibot/migration/subname/README.md"
 )
 
 

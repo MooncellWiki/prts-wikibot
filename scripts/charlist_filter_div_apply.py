@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-SCRIPT = "prts-skin-migration/scripts/charlist_filter_div_apply.py"
+SCRIPT = "prts-wikibot/scripts/charlist_filter_div_apply.py"
 SUMMARY = "去掉 #filter-filter：筛选项定义已写进 CharList 本身。见 " + SCRIPT
 
 WIDGET_PAGE = "微件:CharList"

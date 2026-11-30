@@ -43,7 +43,7 @@ sys.path.insert(0, str(ROOT))
 from wikibot.config import get_settings, load_config
 from wikibot.wiki import Wiki
 
-SCRIPT = "prts-skin-migration/scripts/mainpage_sandbox_apply.py"
+SCRIPT = "prts-wikibot/scripts/mainpage_sandbox_apply.py"
 SUMMARY = "新皮肤首页（首页/sandbox）：按设计稿落地，见 " + SCRIPT
 MAINPAGE = "首页"
 MAINPAGE_SUMMARY = (

@@ -27,7 +27,7 @@ from wikibot.wiki import Wiki
 
 ICON = "模板:道具图标"
 STYLES = "模板:物品数量角标/styles.css"
-README = "见 prts-skin-migration/migration/item-icon-shrink/README.md"
+README = "见 prts-wikibot/migration/item-icon-shrink/README.md"
 SUMMARY = {
     STYLES: "道具图标不随容器收缩：新皮肤给 [[文件:]] 图 max-width:100%，在收缩包裹的外壳里按 0 算最小宽度，"
     f"手机上窄表格里的图标被挤成十几像素。Vector / Minerva 渲染不变。{README}",

@@ -37,7 +37,7 @@ from wikibot.config import get_settings, load_config
 from wikibot.wiki import Wiki
 
 MIGRATION = Path(__file__).resolve().parents[1] / "migration"
-DOC = "prts-skin-migration/migration/event-timeline/README.md"
+DOC = "prts-wikibot/migration/event-timeline/README.md"
 # (标题, 源文件, 盘点时的线上版本, 编辑摘要)。第一版 r448695 → r448705（去 jQuery），第二版 r448705 → 去重换 data-mw-deduplicate
 PAGES = [
     (

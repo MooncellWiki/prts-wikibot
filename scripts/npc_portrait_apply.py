@@ -34,7 +34,7 @@ WIDGET = "Widget:NpcPortrait"
 TEMPLATE = "模板:角色考据"
 DOC = "模板:角色考据/doc"
 PAGE = "泰拉大典:角色/其他"
-README = "见 prts-skin-migration/migration/npc-portrait/README.md"
+README = "见 prts-wikibot/migration/npc-portrait/README.md"
 TEMPLATE_SUMMARY = (
     "剧情立绘改由前端从 torappu 取图（Widget:NpcPortrait，展开条目时才加载），模板不再跑 DPL；"
     f"表情差分改为编号切换。{README}"

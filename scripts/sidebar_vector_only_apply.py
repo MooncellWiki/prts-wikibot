@@ -50,7 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-SUMMARY = "侧栏按皮肤分流（{}）。见 prts-skin-migration/scripts/sidebar_vector_only_apply.py"
+SUMMARY = "侧栏按皮肤分流（{}）。见 prts-wikibot/scripts/sidebar_vector_only_apply.py"
 
 VMS = "VectorMenuSidebar"
 VMS_MIN = (0, 1, 0)  # 按皮肤读取 MediaWiki:MenuSidebar-<skin> 的第一个版本

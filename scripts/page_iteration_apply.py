@@ -28,7 +28,7 @@ from wikibot.wiki import Wiki
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "migration" / "page-iteration"
-SCRIPT = "prts-skin-migration/scripts/page_iteration_apply.py"
+SCRIPT = "prts-wikibot/scripts/page_iteration_apply.py"
 SUMMARY = "{{页面迭代}} 只在 Arknights 以外的皮肤显示，挂到干员一览、公招计算顶部。见 " + SCRIPT
 
 TEMPLATE_PAGE = "模板:页面迭代"

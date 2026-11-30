@@ -31,9 +31,9 @@ PAGE = "采购中心/可露希尔推荐"
 STYLES = "模板:采购中心/可露希尔推荐/styles.css"
 SUMMARY = {
     STYLES: "可露希尔推荐的台词表：<640 两格上下排（商品名一条在上，台词占满下一行），"
-    "台词列不再被挤成竖条。见 prts-skin-migration/migration/mobile-table/README.md",
+    "台词列不再被挤成竖条。见 prts-wikibot/migration/mobile-table/README.md",
     PAGE: "台词表引入 采购中心/可露希尔推荐/styles.css：手机上两格上下排，桌面不变。"
-    "见 prts-skin-migration/migration/mobile-table/README.md",
+    "见 prts-wikibot/migration/mobile-table/README.md",
 }
 
 TS_TAG = '<templatestyles src="采购中心/可露希尔推荐/styles.css" />'

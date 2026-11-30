@@ -25,7 +25,7 @@ from wikibot.config import get_settings, load_config
 from wikibot.wiki import Wiki
 
 SRC_DIR = Path(__file__).resolve().parents[1] / "migration" / "paradox"
-DOC = "prts-skin-migration/migration/paradox/README.md"
+DOC = "prts-wikibot/migration/paradox/README.md"
 # (标题, 源文件, 允许新建, 编辑摘要)
 PAGES = [
     (

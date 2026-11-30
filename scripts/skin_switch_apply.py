@@ -23,7 +23,7 @@ from wikibot.wiki import Wiki  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "migration" / "skin-switch" / "微件_SkinSwitch.wiki"
 TITLE = "微件:SkinSwitch"
-SUMMARY = "新旧皮肤切换按钮。见 prts-skin-migration/migration/skin-switch/README.md"
+SUMMARY = "新旧皮肤切换按钮。见 prts-wikibot/migration/skin-switch/README.md"
 
 
 async def main() -> None:

@@ -32,11 +32,11 @@ NAV_STYLES = "模板:衍生作品导航/styles.css"
 CODE = "模板:Code"
 SUMMARY = {
     NAV_STYLES: "衍生作品导航手机版：<640 每行拆成表头一条、内容一行，内容列不再被挤成 65px 的竖条。"
-    "见 prts-skin-migration/migration/mobile-table/README.md",
+    "见 prts-wikibot/migration/mobile-table/README.md",
     NAV: "衍生作品导航手机版加 derivative-nav 类并引入 styles.css：<640 内容列不再被挤成竖条。"
-    "见 prts-skin-migration/migration/mobile-table/README.md",
+    "见 prts-wikibot/migration/mobile-table/README.md",
     CODE: "代码框最小宽度 600px → min(600px, 100% - 24px)：手机上不再撑破页面，桌面不变。"
-    "见 prts-skin-migration/migration/mobile-table/README.md",
+    "见 prts-wikibot/migration/mobile-table/README.md",
 }
 # 代表页：音乐条目（展开）/ 衍生作品（默认折叠）/ 两个用 {{Code}} 的页面
 PURGE = ["Runaway", "衍生作品", "模板:收藏品/common", "沉沦者的黑流树海/零件"]

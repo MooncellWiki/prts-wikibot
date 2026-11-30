@@ -25,7 +25,7 @@ from wikibot.wiki import Wiki  # noqa: E402
 TEMPLATE = "模板:剧情跳转"
 SUMMARY = (
     "按钮文字在新皮肤下第二行被裁（正文 16px，两行放不下 41px 的框）：字号行高定成 14px / 19px，各皮肤一致。"
-    "见 prts-skin-migration/migration/story-play-button/README.md"
+    "见 prts-wikibot/migration/story-play-button/README.md"
 )
 OLD = "padding: 2px 0px 0px 4px;line-height: initial;"
 NEW = "padding: 2px 0px 0px 4px;font-size:14px;line-height:19px;"

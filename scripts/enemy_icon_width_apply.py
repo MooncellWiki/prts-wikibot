@@ -34,7 +34,7 @@ from wikibot.wiki import Wiki  # noqa: E402
 TITLE = "微件:Enemyiconstyle"
 SUMMARY = (
     "敌方情报 / 敌人信息 / 敌方情报pro 表里的敌人头像被挤小（关卡页 50 → 最小 14px）：外壳按图的原宽占位（width:max-content），"
-    "按这几个表格的类名限定，固定布局的表不受影响。见 prts-skin-migration/migration/story-play-button/README.md"
+    "按这几个表格的类名限定，固定布局的表不受影响。见 prts-wikibot/migration/story-play-button/README.md"
 )
 # 微件每个头像都输出一份，注释写短
 RULE = """

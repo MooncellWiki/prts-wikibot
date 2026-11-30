@@ -33,7 +33,7 @@ PAGE = "新人入门"
 SUMMARY = (
     "「干员职业」折叠标题：手机上长标题不再压住箭头 / 掉出标题条"
     "（<640：height → min-height，右侧给箭头留位，文字排在图标右边），桌面不变。"
-    "见 prts-skin-migration/migration/mobile-table/README.md"
+    "见 prts-wikibot/migration/mobile-table/README.md"
 )
 
 OLD = ".novice-profession .AKCollapse-title {height:2em;padding: 0.3em 0.5em;}"

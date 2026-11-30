@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config
 from wikibot.wiki import Wiki, WikiError
 
-SCRIPT = "prts-skin-migration/scripts/protect_delete_apply.py"
+SCRIPT = "prts-wikibot/scripts/protect_delete_apply.py"
 REASON = "干员 / 敌人页只允许管理员删除，保护与 Ptilopsis_Bot 新建页面一致。见 " + SCRIPT
 
 OPERATORS = "分类:干员"

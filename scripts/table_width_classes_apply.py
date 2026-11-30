@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config
 from wikibot.wiki import Wiki
 
-DOC = "见 prts-skin-migration/migration/table-fixed-width/README.md"
+DOC = "见 prts-wikibot/migration/table-fixed-width/README.md"
 NARROW_GAP = "窄屏（<640）下皮肤把表格改成 display:block，表格按内容收缩、右侧空出一截框"
 
 DISPLAY_NOTE = (

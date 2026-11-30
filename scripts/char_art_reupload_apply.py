@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-SCRIPT = "prts-skin-migration/scripts/char_art_reupload_apply.py"
+SCRIPT = "prts-wikibot/scripts/char_art_reupload_apply.py"
 TORAPPU = "https://torappu.prts.wiki/assets/"
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 

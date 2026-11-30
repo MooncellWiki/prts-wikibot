@@ -39,11 +39,11 @@ PAGES = ROOT / "migration" / "mobile-table" / "scroll-pages.txt"
 WORK = ROOT / "build" / "mts"
 SUMMARY = (
     "手机上撑破页面的表格包横滑外壳（ak-table-scroll），表格本身不动。"
-    "见 prts-skin-migration/migration/mobile-table/README.md"
+    "见 prts-wikibot/migration/mobile-table/README.md"
 )
 MANUAL_SUMMARY = (
     "模板调用里的定长宽度改成 min(Npx, 100%)：iOS 上不再撑破页面，桌面不变。"
-    "见 prts-skin-migration/migration/mobile-table/README.md"
+    "见 prts-wikibot/migration/mobile-table/README.md"
 )
 WRAP_OPEN = '<div class="ak-table-scroll">'
 # 外壳自带上下外边距（--ak-space-4），并把里面 .wikitable 的外边距清零：对普通 wikitable 正好抵消。
@@ -234,7 +234,7 @@ TEMPLATES: dict[str, list[tuple[str, str]]] = {
 }
 TEMPLATE_SUMMARY = (
     "表格包横滑外壳（ak-table-scroll）：手机上不再撑破页面，表格本身不动。"
-    "见 prts-skin-migration/migration/mobile-table/README.md"
+    "见 prts-wikibot/migration/mobile-table/README.md"
 )
 
 

@@ -24,17 +24,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-SCRIPT = "prts-skin-migration/scripts/badge_compat_apply.py"
+SCRIPT = "prts-wikibot/scripts/badge_compat_apply.py"
 SUMMARY = "页脚徽章过渡期兼容：Skin:Arknights 的白描版在本皮肤下换回官方原图。见 " + SCRIPT
 
 MARKER = "/* ak-badge-compat */"
 
+# 块里的注释沿用改名前的仓库名，与线上一致。
 # 三个皮肤的页脚徽章都是核心的 ul#footer-icons > li > a > img。只认皮肤自带的那几枚
 # （路径含 /resources/badge/，按文件名对回原图），Mooncell / HoRain 原图不动。
 BLOCK = f"""{MARKER}
 /* 页脚徽章过渡期兼容：$wgFooterIcons 全站一份，通用三枚指向 Skin:Arknights 的白描版（白字透明底，
    给黑页脚用），在本皮肤的浅色底板上看不见，这里换回官方彩色原图。随本皮肤退役，不必单独清理。
-   由 {SCRIPT} 写入。 */
+   由 prts-skin-migration/scripts/badge_compat_apply.py 写入。 */
 $( function () {{
 	var base = mw.config.get( 'wgScriptPath' );
 	var originals = {{

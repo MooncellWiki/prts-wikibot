@@ -38,11 +38,11 @@ MODULE = "模块:衍生作品导航"
 LIVE_RAW = "https://prts.wiki/index.php"
 SUMMARY = {
     MODULE: "衍生作品导航手机版的手风琴：当前页面所在的路径默认展开，其余收起。"
-    "见 prts-skin-migration/migration/derivative-nav/README.md",
+    "见 prts-wikibot/migration/derivative-nav/README.md",
     NAV_STYLES: "衍生作品导航手机版改手风琴：样式整页替换，开合记号对齐 PRTS Design 的 Accordion。"
-    "见 prts-skin-migration/migration/derivative-nav/README.md",
+    "见 prts-wikibot/migration/derivative-nav/README.md",
     NAV: "衍生作品导航手机版从整张展开的表改成手风琴（模块:衍生作品导航），条目不变；桌面版 Navbox 不动。"
-    "见 prts-skin-migration/migration/derivative-nav/README.md",
+    "见 prts-wikibot/migration/derivative-nav/README.md",
 }
 # 代表页：单曲 / EP / OST / 出版物 / 大类总览 / 导航首页（全部收起）
 PURGE = ["Runaway", "Summer Calling", "孤星OST", "CURFEW", "衍生作品/音乐", "衍生作品"]

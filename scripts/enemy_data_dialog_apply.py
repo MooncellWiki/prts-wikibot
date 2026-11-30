@@ -30,7 +30,7 @@ from wikibot.config import get_settings, load_config
 from wikibot.wiki import Wiki
 
 MIGRATION = Path(__file__).resolve().parents[1] / "migration"
-DOC = "prts-skin-migration/migration/enemy-data-dialog/README.md"
+DOC = "prts-wikibot/migration/enemy-data-dialog/README.md"
 # (标题, 源文件, 盘点时的线上版本, 编辑摘要)
 PAGES = [
     (

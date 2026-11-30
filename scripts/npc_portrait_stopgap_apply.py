@@ -26,7 +26,7 @@ DIR = Path(__file__).resolve().parents[1] / "migration" / "npc-portrait"
 MODULE = "模块:剧情立绘"
 TEMPLATE = "模板:剧情立绘"
 PAGE = "泰拉大典:角色/其他"
-README = "见 prts-skin-migration/migration/npc-portrait/README.md"
+README = "见 prts-wikibot/migration/npc-portrait/README.md"
 MODULE_SUMMARY = f"新建：模板:剧情立绘 的 DPL 前缀取图条件（titlematch，走索引）。{README}"
 TEMPLATE_SUMMARY = (
     "止血：DPL 取图由 titleregexp（每次全表 REGEXP 扫描）改为 titlematch 前缀（走索引），取到的文件不变；"

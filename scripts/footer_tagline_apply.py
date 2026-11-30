@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-SCRIPT = "prts-skin-migration/scripts/footer_tagline_apply.py"
+SCRIPT = "prts-wikibot/scripts/footer_tagline_apply.py"
 SUMMARY = "页脚底栏：版权段与备案号之间加宽间隔，备案号整体换行（NBSP / WORD JOINER / EM SPACE）。见 " + SCRIPT
 
 TITLE = "MediaWiki:Arknights-footer-tagline"

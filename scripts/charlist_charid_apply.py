@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-SCRIPT = "prts-skin-migration/scripts/charlist_charid_apply.py"
+SCRIPT = "prts-wikibot/scripts/charlist_charid_apply.py"
 SUMMARY = "干员一览数据加游戏内 ID（data-char-id），头像 / 半身像改从 torappu 取。见 " + SCRIPT
 
 LIST_PAGE = "干员一览"

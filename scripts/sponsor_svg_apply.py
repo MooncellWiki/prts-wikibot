@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config
 from wikibot.wiki import Wiki
 
-SCRIPT = "prts-skin-migration/scripts/sponsor_svg_apply.py"
+SCRIPT = "prts-wikibot/scripts/sponsor_svg_apply.py"
 SUMMARY = (
     "赞助者 SVG 加 max-width:100%;height:auto：裸 <img width=768> 在新皮肤手机宽度下伸出正文栏、把整页撑宽；"
     "桌面仍是 768px。见 " + SCRIPT

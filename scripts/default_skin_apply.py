@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-DOC = "prts-skin-migration/docs/默认皮肤切换方案.md"
+DOC = "prts-wikibot/docs/默认皮肤切换方案.md"
 SUMMARY = "默认皮肤切换准备（{}）。见 " + DOC
 
 # 除 Arknights 之外的全部已装皮肤：切换前对任何人都没有变化

@@ -26,7 +26,7 @@ from wikibot.wiki import Wiki  # noqa: E402
 DIR = Path(__file__).resolve().parents[1] / "migration" / "npc-portrait"
 PAGE = "泰拉大典:角色/其他"
 DEV_WIDGET = "Widget:NpcPortrait/dev"
-SUMMARY = "泰拉人名录立绘新版演练（prts-skin-migration/migration/npc-portrait）"
+SUMMARY = "泰拉人名录立绘新版演练（prts-wikibot/migration/npc-portrait）"
 
 # 覆盖几类情况：手写 wiki 文件、多张全身图、多表情组、表情名带尾点、按文件名排除、键名有大写、# 号文件名、无立绘
 SAMPLES = [

@@ -1,13 +1,23 @@
-# prts-skin-migration
+# prts-wikibot
 
-把 [prts.wiki](https://prts.wiki) 现有的**模板**与**微件**迁移到新版皮肤
-（[mediawiki-skins-Arknights](https://github.com/MooncellWiki/mediawiki-skins-Arknights)）的机器人。
+[prts.wiki](https://prts.wiki) 的维护机器人与工作记录：最早是为了把现有的**模板**与**微件**迁移到新版皮肤
+（[mediawiki-skins-Arknights](https://github.com/MooncellWiki/mediawiki-skins-Arknights)），
+后来模板 / 微件的修复与性能止血、批量编辑、文件上传、线上问题排查也都放在这里。
+
+- `wikibot/`：机器人本体（下面的 `scan` / `plan` / `apply` 是皮肤迁移那一套）
+- `scripts/`：一次性的落地脚本，大多是 `*_apply.py`，默认先预演
+- `migration/<主题>/`：每件事的 README（问题、改法、验证、上线记录）与要写上 wiki 的源文件
+- `docs/`：盘点与排查文档
+
+> 原名 `prts-skin-migration`，2026-11 改名，GitHub 上的旧地址会自动跳转。
+> 已经写到 wiki 上的编辑摘要、页面里的注释还写着 `prts-skin-migration/…`，指的就是本仓库。
+> 仓库里会写进 wiki 页面正文的注释也保留旧名，与线上一致：有的脚本按原文判断是否已经改过，改名会让重跑重复插入或整页重写。
 
 结构上参考 [Ptilopsis_Bot](https://github.com/MooncellWiki/Ptilopsis_Bot)：
 非敏感配置进 `config.toml` 由 pydantic 校验，凭据走环境变量 / `.env`（pydantic-settings），日志用 loguru，
 HTTP 走 httpx + asyncio。
 
-## 它解决什么问题
+## 皮肤迁移：scan / plan / apply
 
 换皮肤会打断一大批写死的东西。先摸清楚有多少，再决定改哪些、怎么改：
 

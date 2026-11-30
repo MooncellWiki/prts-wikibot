@@ -166,7 +166,7 @@ binlog 只能追到 10-13。用附录 A.3 的扫描把这 7 天里「SMW 属性�
 ```php
 # 清缓存不再让「下一次解析」强制改写 SMW 数据：章节解析、打开编辑页这类片段解析
 # 会把整页语义数据换成片段的数据。SMW 照常由编辑、refreshLinks 任务、purge&forcelinkupdate 更新。
-# 见 prts-skin-migration/docs/SMW数据被清空排查.md
+# 见 prts-wikibot/docs/SMW数据被清空排查.md
 $smwgAutoRefreshOnPurge = false;
 ```
 

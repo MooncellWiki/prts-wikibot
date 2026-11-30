@@ -36,7 +36,7 @@ from wikibot.config import get_settings, load_config
 from wikibot.theme_os import add_os_branch, parse_rules, strip_generated
 from wikibot.wiki import Wiki
 
-DOC = "prts-skin-migration/migration/cbox2/README.md"
+DOC = "prts-wikibot/migration/cbox2/README.md"
 SUMMARY = "Cbox2 已换成设计系统 .ak-cbox，{}。见 " + DOC
 
 DEAD = re.compile(r"\bcbox2\b|\bcbox2-[\w-]+|\bcbox-autonarrow\b")

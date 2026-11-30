@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wikibot.config import get_settings, load_config  # noqa: E402
 from wikibot.wiki import Wiki  # noqa: E402
 
-README = "见 prts-skin-migration/migration/story-play-button/README.md"
+README = "见 prts-wikibot/migration/story-play-button/README.md"
 CHAPTER = "章节封面图被旁边 70% / 30% 的格子挤成 0 宽：封面图套 160px 宽的 inline-block。"
 COVER = "封面被三列 33% 的按钮格挤成 20px、图不见：表加类，样式页里封面保持 160px，正文栏放不下时隐藏封面列、改用竖排按钮。"
 
