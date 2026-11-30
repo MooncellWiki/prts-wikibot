@@ -283,12 +283,16 @@ class Wiki:
         minor: bool = False,
         bot: bool = True,
         nocreate: bool = True,
+        createonly: bool = False,
     ) -> dict[str, Any]:
         """提交一次编辑。
 
         默认带 ``nocreate`` 与 ``baserevid``：页面被删掉或在抓取之后被改过时
         直接失败，而不是覆盖别人的编辑。``dry_run`` 下只打日志。
+        新建页面用 ``nocreate=False, createonly=True``，避免覆盖刚被别人创建的页面。
         """
+        if nocreate and createonly:
+            raise ValueError("nocreate 与 createonly 不能同时启用")
         if self.dry_run:
             logger.info("[dry-run] 跳过写入 {}（{}）", title, summary)
             return {"edit": {"result": "DryRun", "title": title}}
@@ -307,6 +311,8 @@ class Wiki:
             params["minor"] = "1"
         if nocreate:
             params["nocreate"] = "1"
+        if createonly:
+            params["createonly"] = "1"
         if baserevid:
             params["baserevid"] = str(baserevid)
         if basetimestamp:
