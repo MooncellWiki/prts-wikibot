@@ -1,0 +1,1019 @@
+<includeonly><style data-mw-deduplicate="Widget:EventTimeline">
+.eb-banner{
+--eb-track:#3c4246;
+--eb-fill:#ffcc33;
+--eb-node:#7c8489;
+--eb-danger:#ff3b30;
+--eb-danger-pale:rgba(233,75,49,.4);
+--eb-stripe-a:#d7dbde;
+--eb-stripe-b:#585e62;
+box-sizing:border-box;display:block;
+font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+font-size:14px;line-height:1.65;
+}
+.eb-banner *,.eb-banner *::before,.eb-banner *::after{box-sizing:border-box}
+.eb-info{padding:9px 12px}
+.eb-title{font-size:1.2em;font-weight:bold;letter-spacing:.4px;}
+.eb-subtitle{opacity:.82}
+.eb-countdown{display:inline-block;margin:2px 0 8px;padding:2px 10px;font-size:12px;line-height:1.6;font-variant-numeric:tabular-nums}
+.eb-countdown.is-long{background:#9cbd55;color:#fff}
+.eb-countdown.is-week{background:#f2cf0a;color:#2f2f2f}
+.eb-countdown.is-soon{background:#9d4d64;color:#fff}
+.eb-countdown.is-imminent{background:red;color:#fff}
+.eb-countdown.is-normal{background:#2f2f2f;color:#fff}
+.eb-timeline{position:relative;padding:0px 12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.eb-timeline::-webkit-scrollbar{height:4px}
+.eb-timeline::-webkit-scrollbar-thumb{background:#3c4246;border-radius:2px}
+.eb-axis{position:relative;height:34px;filter:drop-shadow(rgba(0, 0, 0, 0.733) 0px 0px 3px);}
+.eb-track,.eb-fill,.eb-seg{position:absolute;top:50%;height:4px;margin-top:-2px;}
+.eb-track{left:0;background:var(--eb-track)}
+.eb-fill{left:0;width:0;background:var(--eb-fill);transition:width .9s cubic-bezier(0, 0, 0, 1)}
+.eb-seg{background-image:repeating-linear-gradient(135deg,var(--eb-stripe-a) 0 6px,var(--eb-stripe-b) 6px 12px)}
+.eb-node{position:absolute;top:50%;left:0;width:0;height:0}
+.eb-diamond{
+--eb-size:12px;
+position:absolute;left:0;top:0;
+width:var(--eb-size);height:var(--eb-size);
+margin:calc(var(--eb-size) / -2) 0 0 calc(var(--eb-size) / -2);
+border:2px solid var(--eb-node);background:transparent;
+transform:rotate(45deg);
+transition:background-color .25s ease,border-color .25s ease;
+}
+.eb-node.is-passed .eb-diamond{background:var(--eb-fill);border-color:var(--eb-fill)}
+.eb-node.is-minor .eb-diamond{--eb-size:8px;background:var(--eb-node);border-color:var(--eb-node)}
+.eb-node.is-minor.is-passed .eb-diamond{background:var(--eb-fill);border-color:var(--eb-fill)}
+.eb-node.is-important .eb-diamond{border-color:var(--eb-danger);background:var(--eb-danger-pale)}
+.eb-node.is-important.is-passed .eb-diamond{background:var(--eb-danger);border-color:var(--eb-danger)}
+</style>
+<script>
+/*
+ * 不依赖 jQuery / ResourceLoader：DOMContentLoaded 时初始化。
+ * 悬停提示用 window.tippy6（<head> 里 Tooltip.js 以 type="module" 加载，DOMContentLoaded 前已执行），没有就不挂。
+ * 注意：
+ * - 脚本里（含注释）不要出现「小于号 + 斜杠 + 字母」，即 HTML 结束标签的写法。移动版 MobileFrontend
+ *   用 libxml 重新解析页面，会在那里把 script 截断，后面的代码当正文显示出来。DOM 一律用 createElement 建。
+ * - 线上 HTML 过 CDN 时内联脚本会被压缩（去注释、合并空白），语句一律写分号，不靠换行断句。
+ */
+(function () {
+'use strict';
+
+var EventBanner = (function () {
+
+	// ---------------------------------------------------------------------
+	// 常量
+	// ---------------------------------------------------------------------
+
+	var CONTAINER_ID = 'event-timeline-<!--{$id|escape:'javascript'}-->';
+	var UTC_OFFSET_MINUTES = 8 * 60;      // 数据约定为 UTC+8，无夏令时
+
+	var CLASS_CSS = 'css';
+	var CLASS_TIMEPOINT = 'timeline-ts';
+	var CLASS_PRE = 'pre-ts';
+	var CLASS_TITLE = 'title';
+	var CLASS_SUBTITLE = 'subtitle';
+	var CLASS_POINTTEXT = 'pointtext';
+	var CLASS_DESTTEXT = 'desttext';
+
+	var REGEX_PROPERTY = /^(?:--[\w-]+|-?[A-Za-z][\w-]*)$/;
+	var REGEX_TIME = /^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/;
+
+	var CUSTOM_STYLE_ID = 'event-banner-custom-style';
+	var INTERVAL = 1000;
+
+	var PAD = 10;            // 轴线左右留白，容纳菱形半径
+	var MIN_GAP = 50;        // 相邻时点的最小中心间距（px）
+
+	var MS_PER_MINUTE = 60 * 1000;
+	var MS_PER_HOUR = 60 * MS_PER_MINUTE;
+	var MS_PER_DAY = 24 * MS_PER_HOUR;
+
+	// ---------------------------------------------------------------------
+	// 通用小工具
+	// ---------------------------------------------------------------------
+
+	function trim(value) {
+		return value == null ? '' : String(value).trim();
+	}
+
+	function pad2(n) {
+		return (n < 10 ? '0' : '') + n;
+	}
+
+	function toArray(list) {
+		return Array.prototype.slice.call(list || []);
+	}
+
+	/** 按空白切成 token 列表（class / data-type）。 */
+	function tokensOf(value) {
+		return trim(value).split(/\s+/).filter(Boolean);
+	}
+
+	function classesOf(el) {
+		return tokensOf(el.getAttribute('class'));
+	}
+
+	/** 后代里第一个带该 class 的元素（文档顺序）。 */
+	function firstByClass(root, className) {
+		return root.getElementsByClassName(className)[0] || null;
+	}
+
+	function createEl(tag, className) {
+		var el = document.createElement(tag);
+		if (className) el.className = className;
+		return el;
+	}
+
+	function removeEl(el) {
+		if (el && el.parentNode) el.parentNode.removeChild(el);
+	}
+
+	function emptyEl(el) {
+		while (el.firstChild) el.removeChild(el.firstChild);
+	}
+
+	function toggleClass(el, className, on) {
+		if (on) el.classList.add(className);
+		else el.classList.remove(className);
+	}
+
+	/** 元素内容区宽度（去掉左右内边距）；隐藏时为 0。 */
+	function contentWidth(el) {
+		var style = window.getComputedStyle(el);
+		var width = el.clientWidth -
+			(parseFloat(style.paddingLeft) || 0) -
+			(parseFloat(style.paddingRight) || 0);
+		return width > 0 ? width : 0;
+	}
+
+	/** 转义属性选择器里的字符串值：[id="a\"b"] */
+	function escapeAttributeValue(value) {
+		return String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+	}
+
+	function cssEscapeId(id) {
+		return '#' + String(id).replace(/([^\w-])/g, '\\$1');
+	}
+
+	/**
+	 * 按「顶层」分隔符切分：忽略括号 () [] {} 内以及引号内的分隔符。
+	 * 分隔符可以是多字符（例如 "::" 或 ";"）。
+	 */
+	function splitTopLevel(text, separator) {
+		var parts = [];
+		var buffer = '';
+		var depth = 0;
+		var quote = null;
+		var sepLen = separator.length;
+		var i = 0;
+
+		while (i < text.length) {
+			var ch = text.charAt(i);
+
+			if (quote) {
+				buffer += ch;
+				if (ch === '\\' && i + 1 < text.length) {
+					buffer += text.charAt(i + 1);
+					i += 2;
+					continue;
+				}
+				if (ch === quote) quote = null;
+				i += 1;
+				continue;
+			}
+
+			if (ch === '"' || ch === "'") { quote = ch; buffer += ch; i += 1; continue; }
+			if (ch === '(' || ch === '[' || ch === '{') { depth += 1; buffer += ch; i += 1; continue; }
+			if (ch === ')' || ch === ']' || ch === '}') {
+				if (depth > 0) depth -= 1;
+				buffer += ch;
+				i += 1;
+				continue;
+			}
+			if (depth === 0 && text.substr(i, sepLen) === separator) {
+				parts.push(buffer);
+				buffer = '';
+				i += sepLen;
+				continue;
+			}
+			buffer += ch;
+			i += 1;
+		}
+
+		parts.push(buffer);
+		return parts;
+	}
+
+	/** 返回 needle 在「顶层」出现的所有下标。 */
+	function topLevelIndices(text, needle) {
+		var indices = [];
+		var depth = 0;
+		var quote = null;
+		var needleLen = needle.length;
+		var i = 0;
+
+		while (i < text.length) {
+			var ch = text.charAt(i);
+
+			if (quote) {
+				if (ch === '\\') { i += 2; continue; }
+				if (ch === quote) quote = null;
+				i += 1;
+				continue;
+			}
+			if (ch === '"' || ch === "'") { quote = ch; i += 1; continue; }
+			if (ch === '(' || ch === '[' || ch === '{') { depth += 1; i += 1; continue; }
+			if (ch === ')' || ch === ']' || ch === '}') {
+				if (depth > 0) depth -= 1;
+				i += 1;
+				continue;
+			}
+			if (depth === 0 && text.substr(i, needleLen) === needle) {
+				indices.push(i);
+				i += needleLen;
+				continue;
+			}
+			i += 1;
+		}
+
+		return indices;
+	}
+
+	/**
+	 * source：不传时取 document.getElementById(containerId)；
+	 * 传元素 / document / 选择器时，本身就是容器则直接用，否则在其后代里找。
+	 */
+	function resolveContainer(source, containerId) {
+		if (!source) return document.getElementById(containerId);
+
+		var scope = typeof source === 'string' ? document.querySelector(source) : source;
+		if (!scope) return null;
+		if (scope.nodeType === 1 && scope.id === containerId) return scope;
+		return scope.querySelector('[id="' + escapeAttributeValue(containerId) + '"]');
+	}
+
+	function resolveRoot(root, id) {
+		if (root) return typeof root === 'string' ? document.querySelector(root) : root;
+		return document.getElementById(id);
+	}
+
+	/** 解析 HTML 片段并去掉其中的 <script>，返回处理后的元素。 */
+	function parseFragment(html, contextNode) {
+		var doc = (contextNode && contextNode.ownerDocument) || document;
+		var wrap = doc.createElement('div');
+		wrap.innerHTML = html;
+		toArray(wrap.getElementsByTagName('script')).forEach(removeEl);
+		return wrap;
+	}
+
+	function sanitizeHtml(html, contextNode) {
+		var text = html == null ? '' : String(html);
+		if (!text) return '';
+		return parseFragment(text, contextNode).innerHTML;
+	}
+
+	function plainText(html, contextNode) {
+		var text = html == null ? '' : String(html);
+		if (!text) return '';
+		return parseFragment(text, contextNode).textContent || '';
+	}
+
+	/**
+	 * 读取一个「阶段块」的标题与提示。
+	 * .title / .subtitle 按 class token 匹配，不会把 .subtitle 误判成 .title。
+	 */
+	function readStage(block, label, warnings) {
+		var title = firstByClass(block, CLASS_TITLE);
+		var subtitle = firstByClass(block, CLASS_SUBTITLE);
+
+		if (!title) warnings.push(label + '缺少阶段标题（class 含 title）。');
+		if (!subtitle) warnings.push(label + '缺少阶段提示（class 含 subtitle）。');
+
+		return {
+			title: title
+				? { html: sanitizeHtml(title.innerHTML, block), classes: classesOf(title) }
+				: null,
+			subtitle: subtitle
+				? { html: sanitizeHtml(subtitle.innerHTML, block), classes: classesOf(subtitle) }
+				: null
+		};
+	}
+
+	// ---------------------------------------------------------------------
+	// CSS 文本解析
+	// ---------------------------------------------------------------------
+
+	function parseDeclarations(text) {
+		var declarations = [];
+		var segments = splitTopLevel(text == null ? '' : String(text), ';');
+
+		for (var i = 0; i < segments.length; i++) {
+			var segment = segments[i].trim();
+			if (!segment) continue;
+
+			var colons = topLevelIndices(segment, ':');
+			if (!colons.length) continue;
+
+			var property = segment.slice(0, colons[0]).trim();
+			var rawValue = segment.slice(colons[0] + 1).trim();
+
+			if (!REGEX_PROPERTY.test(property)) continue;
+			// 值以 ":" 开头说明切分位置落在了 "::" 中间（伪元素选择器的情况）。
+			if (!/^--/.test(property) && rawValue.charAt(0) === ':') continue;
+
+			var important = false;
+			var value = rawValue;
+			var importantMatch = /!\s*important\s*$/i.exec(rawValue);
+			if (importantMatch) {
+				important = true;
+				value = rawValue.slice(0, importantMatch.index).trim();
+			}
+			if (!value) continue;
+
+			declarations.push({ property: property, value: value, important: important });
+		}
+
+		return declarations;
+	}
+
+	/**
+	 * 解析 .css 里的「<选择器>::<css>」，每行一条。
+	 * 分隔符取「第一个能解析出合法声明的 ::」，因此选择器可以自带伪元素。
+	 */
+	function parseCssText(text) {
+		var lines = (text == null ? '' : String(text)).replace(/\r\n?/g, '\n').split('\n');
+		var rules = [];
+
+		for (var i = 0; i < lines.length; i++) {
+			var line = lines[i].trim();
+			if (!line) continue;
+
+			var positions = topLevelIndices(line, '::');
+			var rule = null;
+
+			for (var p = 0; p < positions.length; p++) {
+				var candidateSelector = line.slice(0, positions[p]).trim();
+				if (!candidateSelector) continue;
+				var declarations = parseDeclarations(line.slice(positions[p] + 2));
+				if (declarations.length) {
+					rule = { selector: candidateSelector, declarations: declarations };
+					break;
+				}
+			}
+
+			if (!rule && positions.length) {
+				var fallback = parseDeclarations(line.slice(positions[0] + 2));
+				if (fallback.length) rule = { selector: line.slice(0, positions[0]).trim(), declarations: fallback };
+			}
+
+			if (!rule) continue;
+
+			rules.push({
+				selectors: splitTopLevel(rule.selector, ',')
+					.map(function (item) { return item.trim(); })
+					.filter(Boolean),
+				declarations: rule.declarations
+			});
+		}
+
+		return rules;
+	}
+
+	/**
+	 * 把客制化 CSS 限定在横幅容器内并注入，避免泄漏到页面其他部分。
+	 * 每个横幅一个 <style>（id 带容器 id），同页多个横幅互不覆盖。
+	 */
+	function applyCustomCss(containerId, rules) {
+		var scope = cssEscapeId(containerId);
+		var chunks = [];
+		(rules || []).forEach(function (rule) {
+			var body = rule.declarations.map(function (declaration) {
+				return declaration.property + ':' + declaration.value + (declaration.important ? ' !important' : '');
+			}).join(';');
+			if (!body) return;
+			rule.selectors.forEach(function (selector) {
+				chunks.push(scope + ' ' + selector + '{' + body + '}');
+			});
+		});
+
+		var styleId = CUSTOM_STYLE_ID + '-' + containerId;
+		removeEl(document.getElementById(styleId));
+		if (chunks.length) {
+			var style = createEl('style');
+			style.id = styleId;
+			style.textContent = chunks.join('\n');
+			(document.head || document.documentElement).appendChild(style);
+		}
+	}
+
+	// ---------------------------------------------------------------------
+	// 时间
+	// ---------------------------------------------------------------------
+
+	/**
+	 * 解析 data-time。约定为 UTC+8 的「YYYY-MM-DD HH:mm」；"unknown" 表示未知时间。
+	 * 不能用 new Date('2026-11-07 16:00')，那会按运行环境本地时区解释。
+	 *
+	 * @returns { at, raw, reason }
+	 */
+	function parseTimestamp(raw) {
+		var text = trim(raw);
+		var result = { at: null, raw: text, reason: 'missing' };
+
+		if (!text) return result;
+		if (/^unknown$/i.test(text)) { result.reason = 'unknown'; return result; }
+
+		var match = REGEX_TIME.exec(text);
+		if (!match) { result.reason = 'unparsable'; return result; }
+
+		var year = parseInt(match[1], 10);
+		var month = parseInt(match[2], 10);
+		var day = parseInt(match[3], 10);
+		var hour = match[4] === undefined ? 0 : parseInt(match[4], 10);
+		var minute = match[5] === undefined ? 0 : parseInt(match[5], 10);
+		var second = match[6] === undefined ? 0 : parseInt(match[6], 10);
+
+		if (month < 1 || month > 12 || day < 1 || day > 31 ||
+			hour > 23 || minute > 59 || second > 59) {
+			result.reason = 'out-of-range';
+			return result;
+		}
+
+		// 用 UTC 回读校验公历日期，拦住 2026-02-30 之类。
+		var dayMs = Date.UTC(year, month - 1, day);
+		var check = new Date(dayMs);
+		if (check.getUTCFullYear() !== year ||
+			check.getUTCMonth() !== month - 1 ||
+			check.getUTCDate() !== day) {
+			result.reason = 'invalid-date';
+			return result;
+		}
+
+		result.at = dayMs + ((hour * 60 + minute - UTC_OFFSET_MINUTES) * 60 + second) * 1000;
+		result.reason = 'ok';
+		return result;
+	}
+
+	/** 毫秒时间戳 → UTC+8 的「YYYY-MM-DD HH:mm:ss」。 */
+	function formatTime(ms) {
+		var date = new Date(ms + UTC_OFFSET_MINUTES * MS_PER_MINUTE);
+		return date.getUTCFullYear() + '-' + pad2(date.getUTCMonth() + 1) + '-' + pad2(date.getUTCDate()) +
+			' ' + pad2(date.getUTCHours()) + ':' + pad2(date.getUTCMinutes()) + ':' + pad2(date.getUTCSeconds());
+	}
+
+	/** 时长 → 「3天 4小时 5分 6秒」。 */
+	function formatDuration(ms) {
+		var rest = Math.max(0, Math.floor(ms));
+		var days = Math.floor(rest / MS_PER_DAY); rest -= days * MS_PER_DAY;
+		var hours = Math.floor(rest / MS_PER_HOUR); rest -= hours * MS_PER_HOUR;
+		var minutes = Math.floor(rest / MS_PER_MINUTE); rest -= minutes * MS_PER_MINUTE;
+		var seconds = Math.floor(rest / 1000);
+		var out = [];
+		if (days) out.push(days + '天');
+		if (hours) out.push(hours + '小时');
+		if (minutes) out.push(minutes + '分');
+		if (seconds || !out.length) out.push(seconds + '秒');
+		return out.join(' ');
+	}
+
+	/** 倒计时时长：X天Y小时Z分钟（补零不省略）；不足 1 分钟显示秒。 */
+	function formatRemain(ms) {
+		var totalSeconds = Math.max(0, Math.floor(ms / 1000));
+		if (totalSeconds < 60) return totalSeconds + '秒';
+
+		var totalMinutes = Math.floor(totalSeconds / 60);
+		var days = Math.floor(totalMinutes / (24 * 60));
+		var hours = Math.floor(totalMinutes / 60) % 24;
+		var minutes = totalMinutes % 60;
+		return days + '天' + hours + '小时' + minutes + '分钟';
+	}
+
+	// ---------------------------------------------------------------------
+	// 读取：解析 → 应用客制化 CSS → 移除源数据节点
+	// ---------------------------------------------------------------------
+
+	/**
+	 * @param input 不传：读本微件的容器；传元素 / document：在其中找容器；
+	 *              传对象：{ id, source, consume }
+	 */
+	function read(input) {
+		var options;
+		if (!input) options = {};
+		else if (input.nodeType === 9 || input.nodeType === 1) options = { source: input };
+		else options = input;
+
+		var containerId = options.id || CONTAINER_ID;
+		var container = resolveContainer(options.source, containerId);
+
+		if (!container) {
+			throw new Error('EventBanner.read：未找到横幅容器 #' + containerId + '。');
+		}
+
+		var warnings = [];
+
+		// ---- 容器：只校验 display；其余 CSS 本来就作用在元素上，不必另存 ----
+		var display = null;
+		parseDeclarations(container.getAttribute('style') || '').forEach(function (declaration) {
+			if (declaration.property.toLowerCase() === 'display') display = declaration.value;
+		});
+		if (display === null) {
+			warnings.push('容器未声明 display:none（数据约定要求固定为 none）。');
+		} else if (trim(display).toLowerCase() !== 'none') {
+			warnings.push('容器 display 为「' + display + '」，数据约定要求固定为 none。');
+		}
+
+		// ---- .css：解析后立即编译注入，规则本身不留在内存 ----
+		var cssTexts = toArray(container.getElementsByClassName(CLASS_CSS)).map(function (el) {
+			return el.textContent;
+		});
+		if (!cssTexts.length) warnings.push('容器内没有 .css 客制化样式块。');
+		applyCustomCss(containerId, parseCssText(cssTexts.join('\n')));
+
+		// ---- 时点 ----
+		var points = [];
+		var pointEls = toArray(container.getElementsByClassName(CLASS_TIMEPOINT));
+		if (!pointEls.length) warnings.push('容器内没有 .timeline-ts 时间轴时点。');
+
+		pointEls.forEach(function (pointEl) {
+			var time = parseTimestamp(pointEl.getAttribute('data-time'));
+			var label = '第 ' + (points.length + 1) + ' 个时点';
+
+			if (time.reason === 'missing') {
+				warnings.push(label + '缺少 data-time。');
+			} else if (time.reason !== 'ok' && time.reason !== 'unknown') {
+				warnings.push(label + ' data-time 无法解析（' + time.reason + '）：' + time.raw);
+			}
+
+			var stage = readStage(pointEl, label, warnings);
+
+			// tooltip 的简短提示；没有就留 null，悬停时回退到 title
+			var pointtextEl = firstByClass(pointEl, CLASS_POINTTEXT);
+			var pointtext = pointtextEl ? trim(sanitizeHtml(pointtextEl.innerHTML, pointEl)) : '';
+
+			// 倒计时的目标名；data-type="normal" 表示固定灰色样式
+			var desttextEl = firstByClass(pointEl, CLASS_DESTTEXT);
+
+			points.push({
+				at: time.at,
+				types: tokensOf(pointEl.getAttribute('data-type')),
+				pointtext: pointtext || null,
+				desttext: desttextEl ? trim(sanitizeHtml(desttextEl.innerHTML, pointEl)) : null,
+				desttypes: desttextEl ? tokensOf(desttextEl.getAttribute('data-type')) : [],
+				title: stage.title,
+				subtitle: stage.subtitle
+			});
+		});
+
+		// ---- 未开始态：.pre-ts ----
+		var pre = null;
+		var preEl = firstByClass(container, CLASS_PRE);
+		if (preEl) pre = readStage(preEl, '.pre-ts ', warnings);
+
+		// ---- 一致性检查 ----
+		var seen = Object.create(null);
+		var previous = null;
+		points.forEach(function (point, index) {
+			if (point.at == null) return;
+			var key = String(point.at);
+			if (seen[key] != null) {
+				warnings.push('第 ' + (index + 1) + ' 个时点与第 ' + (seen[key] + 1) + ' 个时点触发时间相同。');
+			} else {
+				seen[key] = index;
+			}
+			if (previous != null && point.at < points[previous].at) {
+				warnings.push('第 ' + (index + 1) + ' 个时点早于前一个时点（文档顺序与时间不一致）。');
+			}
+			previous = index;
+		});
+
+		var unknownIndex = -1;
+		for (var i = 0; i < points.length; i++) {
+			if (points[i].at == null) { unknownIndex = i; break; }
+		}
+		if (unknownIndex >= 0) {
+			for (var j = unknownIndex + 1; j < points.length; j++) {
+				if (points[j].at != null) {
+					warnings.push('第 ' + (unknownIndex + 1) + ' 个时点时间未知，但其后仍有已知时间的时点。');
+					break;
+				}
+			}
+		}
+
+		// ---- 数据已进内存，源节点不再需要 ----
+		if (options.consume !== false) {
+			toArray(container.querySelectorAll('.' + CLASS_CSS + ',.' + CLASS_TIMEPOINT + ',.' + CLASS_PRE)).forEach(removeEl);
+		}
+
+		return {
+			id: containerId,
+			pre: pre,
+			points: points,
+			warnings: warnings
+		};
+	}
+
+	// ---------------------------------------------------------------------
+	// 渲染
+	// ---------------------------------------------------------------------
+
+	/**
+	 * @param {Object} options
+	 *        data     EventBanner.read() 的结果（必填）
+	 *        root     容器选择器 / 元素，默认 #<data.id>
+	 *        clock    () => 毫秒时间戳，默认 Date.now
+	 *        interval 刷新间隔，默认 1000ms（传 0 关闭自动刷新）
+	 */
+	function create(options) {
+		options = options || {};
+		var data = options.data;
+		if (!data || !data.points || !data.points.length) {
+			throw new Error('EventBanner.create：data.points 为空，没有可渲染的时点。');
+		}
+
+		var id = data.id || CONTAINER_ID;
+		var root = resolveRoot(options.root, id);
+		if (!root) throw new Error('EventBanner.create：未找到容器 #' + id + '。');
+
+		var points = data.points;
+		var total = points.length;
+		var pre = data.pre || null;
+		var clock = options.clock || function () { return Date.now(); };
+
+		// ---- 清空容器，建立渲染结构 ----
+		emptyEl(root);
+		root.classList.add('eb-banner');
+		root.style.display = 'block';
+
+		var stageEl = createEl('div', 'eb-info info');
+		var titleEl = createEl('div', 'eb-title');
+		var subtitleEl = createEl('div', 'eb-subtitle');
+		var countdownEl = createEl('div', 'eb-countdown');
+		countdownEl.style.display = 'none';
+		stageEl.appendChild(titleEl);
+		stageEl.appendChild(subtitleEl);
+		stageEl.appendChild(countdownEl);
+
+		var timelineEl = createEl('div', 'eb-timeline track');
+		var axisEl = createEl('div', 'eb-axis');
+		var trackEl = createEl('div', 'eb-track');
+		var fillEl = createEl('div', 'eb-fill');
+		axisEl.appendChild(trackEl);
+		axisEl.appendChild(fillEl);
+
+		// stripe 段：任一端未知时间即画灰白斜纹
+		var segments = [];
+		for (var i = 1; i < total; i++) {
+			if (points[i].at == null || points[i - 1].at == null) {
+				var segEl = createEl('div', 'eb-seg');
+				axisEl.appendChild(segEl);
+				segments.push({ el: segEl, from: i - 1, to: i });
+			}
+		}
+
+		var nodes = points.map(function (point, index) {
+			var types = point.types || [];
+			var nodeEl = createEl('div', 'eb-node');
+			nodeEl.setAttribute('data-index', index);
+			toggleClass(nodeEl, 'is-minor', types.indexOf('minor') >= 0);
+			toggleClass(nodeEl, 'is-important', types.indexOf('important') >= 0);
+			nodeEl.appendChild(createEl('i', 'eb-diamond'));
+			axisEl.appendChild(nodeEl);
+			return nodeEl;
+		});
+
+		timelineEl.appendChild(axisEl);
+		root.appendChild(stageEl);
+		root.appendChild(timelineEl);
+
+		// 悬停提示：站内 Tooltip.js 提供的 tippy6；只挂本横幅的时点
+		var tooltips = [];
+		if (typeof window.tippy6 === 'function') {
+			nodes.forEach(function (nodeEl, index) {
+				tooltips.push(window.tippy6(nodeEl, {
+					content: describe(points[index]),
+					arrow: true,
+					theme: 'light-border',
+					interactive: true,
+					appendTo: document.body,
+					maxWidth: 320,
+					trigger: 'mouseenter focus'
+				}));
+			});
+		}
+
+		// ---- 位置计算 ----
+		// 时点按实际时间占比定位；相邻间距不小于 MIN_GAP；未知时点与前方时点固定 MIN_GAP。
+		// 若 50px 下限使总宽超出容器，先按比例回收「高于下限的余量」；
+		// 仍然放不下时才让轴线横向滚动，保证下限不被突破。
+		var positions = [];
+		var extent = 0;
+		var laidOutWidth = -1;
+
+		function layout() {
+			// 按时间轴容器（.track）的内容宽度算，客制化 CSS 给它加 padding/margin 也不会算错
+			var width = contentWidth(timelineEl);
+			var budget = Math.max(0, width - PAD * 2);
+			laidOutWidth = width;
+
+			var firstAt = null;
+			var lastAt = null;
+			for (var i = 0; i < total; i++) {
+				if (points[i].at == null) continue;
+				if (firstAt === null) firstAt = points[i].at;
+				lastAt = points[i].at;
+			}
+			var spanMs = firstAt !== null && lastAt !== null ? lastAt - firstAt : 0;
+
+			var gaps = [];
+			var fixedParts = 0;
+			for (var j = 1; j < total; j++) {
+				if (points[j].at == null || points[j - 1].at == null) {
+					gaps.push(MIN_GAP);
+					fixedParts += MIN_GAP;
+				} else {
+					gaps.push(null);
+				}
+			}
+
+			var timeBudget = Math.max(0, budget - fixedParts);
+			var scale = spanMs > 0 ? timeBudget / spanMs : 0;
+
+			var sum = 0;
+			for (var k = 0; k < gaps.length; k++) {
+				if (gaps[k] === null) {
+					gaps[k] = Math.max((points[k + 1].at - points[k].at) * scale, MIN_GAP);
+				}
+				sum += gaps[k];
+			}
+
+			if (sum > budget) {
+				var excess = sum - budget;
+				var slack = 0;
+				for (var s = 0; s < gaps.length; s++) slack += Math.max(0, gaps[s] - MIN_GAP);
+
+				if (slack > 0) {
+					var factor = Math.min(1, excess / slack);
+					for (var c = 0; c < gaps.length; c++) {
+						gaps[c] -= Math.max(0, gaps[c] - MIN_GAP) * factor;
+					}
+				}
+			}
+
+			positions = [0];
+			for (var p = 1; p < total; p++) positions[p] = positions[p - 1] + gaps[p - 1];
+			extent = positions[total - 1] || 0;
+
+			axisEl.style.width = (extent + PAD * 2) + 'px';
+			trackEl.style.left = PAD + 'px';
+			trackEl.style.width = extent + 'px';
+			fillEl.style.left = PAD + 'px';
+
+			segments.forEach(function (segment) {
+				segment.el.style.left = (PAD + positions[segment.from]) + 'px';
+				segment.el.style.width = (positions[segment.to] - positions[segment.from]) + 'px';
+			});
+
+			nodes.forEach(function (nodeEl, index) {
+				nodeEl.style.left = (PAD + positions[index]) + 'px';
+			});
+		}
+
+		/** 可填充到的最后一个下标：未知时点之前的那个；全是已知时则为 total-1。 */
+		var limit = total - 1;
+		for (var k = 0; k < total; k++) {
+			if (points[k].at == null) { limit = k - 1; break; }
+		}
+
+		function computeState(now) {
+			var passed = -1;
+			for (var i = 0; i <= limit; i++) {
+				if (points[i].at != null && points[i].at <= now) passed = i;
+			}
+
+			var progress = 0;
+			if (passed >= 0) {
+				progress = positions[passed];
+				if (passed < limit) {
+					var from = points[passed].at;
+					var span = points[passed + 1].at - from;
+					var ratio = span > 0 ? (now - from) / span : 1;
+					if (ratio < 0) ratio = 0;
+					if (ratio > 1) ratio = 1;
+					// 按两个时点的实际像素位置插值：间距被下限拉伸后，用时间比例乘总宽会算错。
+					progress = positions[passed] + ratio * (positions[passed + 1] - positions[passed]);
+				}
+			}
+
+			// 一个时点都没到：有 .pre-ts 就输出它（进度恒为 0），否则退回第 0 个时点。
+			var isPre = passed < 0 && !!pre;
+			var index = passed >= 0 ? passed : 0;
+			var nextIndex;
+			if (isPre) nextIndex = 0;
+			else if (passed >= 0) nextIndex = passed + 1 < total ? passed + 1 : -1;
+			else nextIndex = index + 1 < total ? index + 1 : -1;
+
+			return {
+				now: now,
+				started: passed >= 0,
+				pre: isPre,
+				index: isPre ? -1 : index,
+				progress: progress,                                  // 填充宽度（px）
+				progressRatio: extent > 0 ? progress / extent : 0,  // 占轴线总长的比例
+				stage: isPre ? pre : points[index],
+				point: isPre ? null : points[index],
+				nextIndex: nextIndex,
+				next: nextIndex >= 0 ? points[nextIndex] : null
+			};
+		}
+
+		function withToken(classes, token) {
+			var list = (classes || []).slice();
+			if (list.indexOf(token) < 0) list.unshift(token);
+			return list.join(' ');
+		}
+
+		function renderStage(stage) {
+			titleEl.innerHTML = stage && stage.title ? stage.title.html : '';
+			titleEl.setAttribute('class', 'eb-title ' + withToken(stage && stage.title && stage.title.classes, 'title'));
+			subtitleEl.innerHTML = stage && stage.subtitle ? stage.subtitle.html : '';
+			subtitleEl.setAttribute('class', 'eb-subtitle ' + withToken(stage && stage.subtitle && stage.subtitle.classes, 'subtitle'));
+		}
+
+		// 提示框内容：时间一行，提示文字一行；时间未知写 <未定>，提示优先 pointtext，没有才回退 title
+		function describe(point) {
+			var when = point.at == null ? '<未定>' : formatTime(point.at);
+			var text = point.pointtext;
+			if (!text && point.title) text = point.title.html;
+			text = trim(plainText(text, root));
+
+			var box = createEl('div');
+			box.style.textAlign = 'center';
+			box.appendChild(document.createTextNode(when));
+			if (text) {
+				box.appendChild(createEl('br'));
+				box.appendChild(document.createTextNode(text));
+			}
+			return box;
+		}
+
+		var countdownIndex = null;
+		var countdownLabel = '';
+
+		/** 倒计时指向「下一个时点」；未知时间或无下个时点时不显示。 */
+		function updateCountdown(state) {
+			var next = state.next;
+			if (!next || next.at == null) {
+				countdownEl.style.display = 'none';
+				countdownIndex = null;
+				return;
+			}
+
+			// 目标名不随秒数变化，只在 nextIndex 改变时重算
+			if (state.nextIndex !== countdownIndex) {
+				countdownIndex = state.nextIndex;
+				countdownLabel = next.desttext || next.pointtext ||
+					(next.title ? next.title.html : '');
+			}
+
+			var remain = Math.max(0, next.at - state.now);
+			var cls = 'eb-countdown';
+			if (next.desttypes.indexOf('normal') >= 0) {
+				cls += ' is-normal';
+			} else if (remain >= 7 * MS_PER_DAY) {
+				cls += ' is-long';
+			} else if (remain >= 3 * MS_PER_DAY) {
+				cls += ' is-week';
+			} else if (remain >= MS_PER_MINUTE) {
+				cls += ' is-soon';
+			} else {
+				cls += ' is-imminent';
+			}
+
+			countdownEl.setAttribute('class', cls);
+			countdownEl.innerHTML = (countdownLabel ? '距离' + countdownLabel + ' ' : '距离 ') + formatRemain(remain);
+			countdownEl.style.display = 'inline-block';
+		}
+
+		var lastStageKey = null;
+		var lastProgress = -1;
+		var current = null;
+
+		function apply(now) {
+			current = computeState(now);
+
+			var stageKey = current.pre ? 'pre' : current.index;
+			if (stageKey !== lastStageKey) {
+				renderStage(current.stage);
+				lastStageKey = stageKey;
+			}
+
+			if (Math.abs(current.progress - lastProgress) > 0.05) {
+				fillEl.style.width = current.progress.toFixed(2) + 'px';
+				lastProgress = current.progress;
+			}
+
+			for (var i = 0; i < nodes.length; i++) {
+				toggleClass(nodes[i], 'is-passed', points[i].at != null && points[i].at <= now);
+			}
+
+			updateCountdown(current);
+
+			return current;
+		}
+
+		// ---- 宽度变化后重新布局（时点位置依赖实际像素宽度）----
+		// 横幅常放在 模板:限时显示duo 里，那层 span 由 微件:限时显示js 稍后才放出来，
+		// 初始化时可能量到宽度 0；用 ResizeObserver 盯住时间轴，从隐藏变可见时立刻重排。
+		var resizeTimer = null;
+		function relayout() {
+			resizeTimer = null;
+			layout();
+			apply(clock());
+		}
+		function onResize() {
+			var width = contentWidth(timelineEl);
+			if (width === laidOutWidth) return;
+			clearTimeout(resizeTimer);
+			if (laidOutWidth <= 0) relayout();
+			else resizeTimer = setTimeout(relayout, 120);
+		}
+
+		var observer = null;
+		if (typeof window.ResizeObserver === 'function') {
+			observer = new window.ResizeObserver(onResize);
+			observer.observe(timelineEl);
+		} else {
+			window.addEventListener('resize', onResize);
+		}
+
+		layout();
+		apply(clock());
+
+		var timer = null;
+		if (options.interval !== 0) {
+			timer = setInterval(function () { apply(clock()); }, options.interval || INTERVAL);
+		}
+
+		return {
+			el: root,
+			update: function (now) {
+				return apply(typeof now === 'number' ? now : clock());
+			},
+			state: function () {
+				return current || computeState(clock());
+			},
+			relayout: relayout,
+			setClock: function (fn) {
+				clock = fn;
+				return apply(clock());
+			},
+			destroy: function () {
+				if (timer) clearInterval(timer);
+				if (resizeTimer) clearTimeout(resizeTimer);
+				if (observer) observer.disconnect();
+				else window.removeEventListener('resize', onResize);
+				tooltips.forEach(function (instance) {
+					if (instance && instance.destroy) instance.destroy();
+				});
+				timer = null;
+				resizeTimer = null;
+				emptyEl(root);
+				root.classList.remove('eb-banner');
+			}
+		};
+	}
+
+	return {
+		CONTAINER_ID: CONTAINER_ID,
+		MIN_GAP: MIN_GAP,
+		read: read,
+		create: create,
+		formatTime: formatTime,
+		formatDuration: formatDuration
+	};
+})();
+
+function init() {
+	var container = document.getElementById(EventBanner.CONTAINER_ID);
+	if (!container) return;
+	if (container.classList.contains('eb-banner')) return;   // 已经渲染过
+
+	var data;
+	var banner;
+	try {
+		data = EventBanner.read();
+		banner = EventBanner.create({ data: data });
+	} catch (err) {
+		if (window.console && console.error) console.error('[event-banner] 初始化失败：', err);
+		return;
+	}
+	window.eventBanner = banner;
+
+	if (data.warnings.length && window.console && console.warn) {
+		console.warn('[event-banner] 数据警告：', data.warnings);
+	}
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script></includeonly>
