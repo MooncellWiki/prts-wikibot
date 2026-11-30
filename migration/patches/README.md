@@ -50,3 +50,19 @@ $hosts = '(?:[a-z0-9-]+\.)*(?:prts|fgo|mooncell)\.wiki';
 | 裸域 `//prts.wiki/…` `//fgo.wiki/…` | `//mooncell.wiki.evil.com/…` |
 | 大写 `//MEDIA.PRTS.WIKI/…` | `data:image/png;base64,…` |
 | 多层 `//a.b.c.prts.wiki/…` | `https://evil.example.com/…` |
+
+---
+
+## 0002 · docker-config：微件 `scope="global"` 只在一次解析内有效
+
+**状态**：待定（沙箱验证过，`docker-config` 未改、未推）· 2026-11-08
+
+**仓库 / 文件**：`daflyinbed/docker-config` → `k8s/overlays/prts/post-config.php`（末尾追加 `migration/smarty-scope/post-config.smarty-scope.php`）
+
+**为什么**：15 个微件用 Smarty `{assign … scope="global"}` 计数，保证一页里样式 / 脚本只输出一次。这个变量是
+`Smarty::$global_tpl_vars` 静态属性，跟着整个 PHP 请求走：一次请求解析多个页面（API purge 带 forcelinkupdate 等）时，
+第一页以后的页面整段缺失，结果还进解析缓存。钩子给 `{{#widget:}}` 包一层，按 `ParserOutput` 分开存。
+
+**影响面**：只改 prts；同一次解析里的输出与现在逐字节相同，只有「一次请求解析多页」时后面的页面不再缺东西。
+
+**验证**：见 `migration/smarty-scope/README.md`（合成微件经 API 一次 purge 5 页；真实微件进程内连续解析 6 页，加 / 不加钩子对照）。
