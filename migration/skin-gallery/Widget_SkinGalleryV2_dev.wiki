@@ -1,0 +1,7 @@
+<includeonly><div class="prts-skin-gallery-v2" data-brand="<!--{$brand|default:''|escape:'html'}-->" data-mode="<!--{$mode|default:'gallery'|escape:'html'}-->"></div><script type="module" data-prts-vite>
+const port = new URLSearchParams(location.search).get("vitePort") ?? "8080";
+if (!/^\d{1,5}$/.test(port)) throw new Error("vitePort 不是端口号：" + port);
+const origin = "http://localhost:" + port;
+await import(origin + "/@vite/client");
+await import(origin + "/src/entries/widgets/SkinGallery.ts");
+</script></includeonly><noinclude>{{#Widget:SkinGalleryV2/dev}}</noinclude>
