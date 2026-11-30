@@ -1,0 +1,55 @@
+<includeonly>
+{|class="wikitable" style="text-align:center; width:min(600px, 100%); display:table; white-space:normal;table-layout:fixed;"
+!colspan=6 style="position:relative; color:#FFF; font-weight:bold; background-color:#2F2F2F;{{#switch:{{{子类型|}}}|迷雾=background-image:linear-gradient(90deg,#000000,#ae1f01,#e35d00,#860000,#000000);|难关=background-image:linear-gradient(90deg,#ca3801,#7a2005 10%,#2f2f2f,#2f2f2f,#7a2005 90%,#ca3801);|绝境=background-image:linear-gradient(90deg,#cc0806,#6d0605 20%,#2f2f2f,#6d0605 80%,#cc0806);|灰关=background-image: linear-gradient(90deg, transparent, #63635e, transparent);}}{{#switch:{{{关卡类型|}}}|悖论模拟=background-image: linear-gradient(270deg, #861833 0%, #4A0C1B 50%, #861833 100%);}}{{#switch:{{#sub:{{{关卡代号|}}}|0|1}}|<!--支线-->S={{#switch:{{{关卡类型|}}}|主线|支线=background-image:linear-gradient(90deg, #a0a0a0 0%, transparent, transparent, transparent, transparent, #a0a0a0 99%);|}}|}} width:100%;"|<!--教程-->{{#switch:{{#sub:{{{关卡代号|}}}|0|2}}|TR=[[文件:图标 教程.png|25px|link=]]}}<!--教程（活动关）-->{{#ifeq:{{#sub:{{{关卡代号|}}}|3|2}}|TR|[[文件:图标 教程.png|25px|link=]]}}<!--剧情-->{{#ifeq:{{{战斗关卡|true}}}|false|[[文件:图标 剧情.png|25px|link=]]}}<!--Boss-->{{#ifeq:{{{领袖标志|No}}}|Yes|<span style="background: linear-gradient(90deg,transparent, white, transparent);padding: 0px 5px;">{{#switch:{{{子类型|}}}|难关=[[文件:图标 领袖 橙.png|25px|link=]]|[[文件:图标 领袖 灰.png|25px|link=]]}}</span>}} {{{关卡名|}}}
+|-
+|colspan="6" style="color:#FFF; font-weight:bold; background-color:#2F2F2F; width:100%;"|{{{关卡描述|}}}<nowiki/>
+{{!}}-
+!colspan="2" style="width:33%" {{!}}部署上限
+!colspan="2" style="width:33%" {{!}}初始COST
+!colspan="2" style="width:34%" {{!}}COST上限
+{{!}}-
+{{!}}colspan="2"{{!}}{{{部署上限|}}}
+{{!}}colspan="2"{{!}}{{{初始COST|}}}
+{{!}}colspan="2"{{!}}{{{COST上限|}}}
+{{!}}-
+!colspan="2"{{!}}区块地貌
+!colspan="2"{{!}}区块数量
+!colspan="2"{{!}}{{#if:{{{倒计时|}}}|通过时限{{popup|内容=非敌袭情况下允许行动的最大时间}}|最短用时{{popup|内容='''一倍速'''下所有敌人出场即被歼灭的理论用时（不考虑部分可以直接结束战斗的特殊机制）}}}}
+{{!}}-
+{{!}}colspan="2"{{!}}{{{区块地貌|}}}
+{{!}}colspan="2"{{!}}{{{区块数量|}}}
+{{!}}colspan="2"{{!}}{{#if:{{{倒计时|}}}|{{{倒计时|}}}|{{{最短用时|}}}}} 
+{{!}}-
+{{#if:{{{目标|}}}|{{!}}-
+!colspan="1"{{!}}目标
+{{!}}colspan="5" style="position:relative; color:#FFF; font-weight:bold; background-color:#2F2F2F;{{!}}{{{目标|}}}|<nowiki/>}}
+{{!}}-
+{{#if:{{{情报|}}}|{{!}}-
+!colspan="1"{{!}}情报
+{{!}}colspan="5"{{!}}{{{情报|}}}|<nowiki/>}}
+{{!}}-
+{{#if:{{{特殊地形效果|}}}|<nowiki/>
+!特殊地形效果
+{{!}}colspan="5"{{!}}{{{特殊地形效果|}}}}} {{#if:{{{关卡代号|}}}|<nowiki/>
+{{!}}-
+!colspan="6"{{!}}地图{{#ifeq:{{#sub:{{{关卡代号|}}}|0|2}}|RA| {{Popup|内容=生息演算关卡内部分装置的实际所在位置随机生成<br>地图数据展示了其所有可能出现的分布情况|颜色=var(--darkblue)}}|}}
+{{!}}-
+{{!}}colspan="6" class="prts-map-preview"{{!}}<templatestyles src="关卡信息/地图行/styles.css" />{{#if:{{{特殊地图|}}}|{{{特殊地图|}}}|{{#if:{{{地图|}}}|[[文件:{{{地图}}}.png|600px]]|<img alt="{{{关卡代号|}}} {{{关卡名|}}} 地图" loading="lazy" src="//torappu.prts.wiki/assets/map_preview/{{#if:{{{地图预览override|}}}|{{{地图预览override|}}}|{{{关卡id|}}}}}.png" width="600"/>}}}}}}}}{{#vardefine:field|{{#invoke:splitFormat|splitMapField|str={{{地形tag|}}}|stage_code={{{关卡代号|}}}}}}}{{#if:{{#var:field}}|<nowiki/>
+{{!}}-
+!colspan="1" style="width:33%"{{!}}场地地形
+{{!}}colspan="5" style="width:67%"{{!}}{{#var:field}}}}
+|}{{#if:{{NAMESPACE}}||[[分类:普通难度关卡]][[分类:{{{关卡类型|}}}关卡]]{{#set:
+|关卡名称={{{关卡名|}}}
+|关卡代号={{{关卡代号|}}}
+|关卡id={{{关卡id|}}}
+|最短用时={{{最短用时|}}}
+|区块地貌={{{区块地貌|}}}
+|区块数量={{{区块数量|}}}
+|目标={{{目标|}}}
+}}{{#subobject:普通关卡信息
+|关卡名称={{{关卡名|}}}
+|描述={{{关卡描述}}}
+|部署上限={{{部署上限|}}}
+|初始cost={{{初始COST|}}}
+|cost上限={{{COST上限|}}}}}
+{{#if:{{{地形tag|}}}|{{地形tag|{{{地形tag|}}}}}|}}</includeonly><noinclude>{{Documentation}}[[分类:PRTS关卡信息模板]]</noinclude>

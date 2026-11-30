@@ -1,0 +1,5 @@
+/* 仅约束地图单元格，覆盖默认地图和特殊地图；保持原有宽度，放不下时等比缩小。 */
+.prts-map-preview img {
+	max-width: 100%;
+	height: auto;
+}

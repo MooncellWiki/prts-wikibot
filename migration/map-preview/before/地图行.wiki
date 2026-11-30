@@ -1,0 +1,5 @@
+<includeonly>{{#if:{{{关卡代号|}}}|<nowiki/>
+{{!}}-
+!colspan="{{{列数|6}}}"{{!}}地图{{{标题附加|}}}
+{{!}}-
+{{!}}colspan="{{{列数|6}}}"{{!}}{{#if:{{{特殊地图|}}}|{{{特殊地图}}}|{{#if:{{{地图|}}}|[[文件:{{{地图}}}.png|600px]]|<img alt="{{{关卡代号}}} {{{关卡名}}} 地图" loading="lazy" src="//torappu.prts.wiki/assets/map_preview/{{{地图预览|{{{关卡id|}}}}}}.png" width="600" style="max-width:100%;height:auto;"/>}}}}}}</includeonly><noinclude>{{Documentation}}</noinclude>
