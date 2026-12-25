@@ -1,0 +1,66 @@
+/* 模板:敌方情报：16 列表头不再一字一行，放不下时在表内横滑，名称列留在左侧。
+   模板自己的样式（#widget:style，搬进 TemplateStyles 后同样）只管 ≤700px，这里各种宽度都管。 */
+.skin-arknights .mw-parser-output .stage-enemy-table-scroll {
+  margin: var(--ak-space-4) 0;
+  overflow-x: auto;
+}
+.skin-arknights .mw-parser-output .stage-enemy-table-scroll > .stage-enemy-table {
+  box-sizing: border-box;
+  width: 100% !important;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.skin-arknights .mw-parser-output .stage-enemy-table > * > tr > :is(th, td) {
+  padding-inline: var(--ak-space-1);
+  white-space: nowrap;
+}
+.skin-arknights .mw-parser-output .stage-enemy-table > * > tr > th {
+  font-size: var(--ak-fs-xs);
+}
+/* 排序箭头放到文字下面，不占列宽（皮肤默认在右侧留 1.6em，16 列合计多出三百多像素） */
+.skin-arknights .mw-parser-output .stage-enemy-table th.headerSort::after {
+  position: static;
+  display: block;
+  line-height: 1;
+}
+/* 横滑时名称列留在左侧 */
+.skin-arknights .mw-parser-output .stage-enemy-table > * > tr > :nth-child(2) {
+  position: sticky;
+  left: -1px; /* 盖住合并边框露出的 1px */
+  z-index: 1;
+  box-shadow: inset -1px 0 0 var(--ak-border);
+}
+.skin-arknights .mw-parser-output .stage-enemy-table > * > tr > td:nth-child(2) {
+  background: var(--ak-bg-surface);
+}
+/* 一行一个敌人，鼠标所在行加底色，十几列横着对得上 */
+.skin-arknights .mw-parser-output .stage-enemy-table > tbody > tr:hover > td {
+  background-color: var(--ak-bg-hover);
+}
+.skin-arknights .mw-parser-output .stage-enemy-table > tbody > tr:hover > td:nth-child(2) {
+  background: linear-gradient(var(--ak-bg-hover), var(--ak-bg-hover)) var(--ak-bg-surface);
+}
+/* 整表标题和折叠按钮靠左：原来居中、靠右，窄屏上落在屏幕外，只剩一条空的深色条 */
+.skin-arknights .mw-parser-output .stage-enemy-table > * > tr:first-child > th {
+  padding-inline: var(--ak-space-3);
+  font-size: var(--ak-fs-sm);
+  text-align: left;
+}
+.skin-arknights .mw-parser-output .stage-enemy-table > * > tr:first-child .mw-collapsible-toggle {
+  position: static;
+  float: left;
+  margin-right: var(--ak-space-2);
+}
+/* 纸上不能横滑，放开换行让 16 列都印出来 */
+@media print {
+  .skin-arknights .mw-parser-output .stage-enemy-table-scroll {
+    overflow: visible;
+  }
+  .skin-arknights .mw-parser-output .stage-enemy-table > * > tr > :is(th, td) {
+    position: static;
+    white-space: normal;
+  }
+  .skin-arknights .mw-parser-output .stage-enemy-table th.headerSort::after {
+    content: none;
+  }
+}

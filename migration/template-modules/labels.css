@@ -1,0 +1,86 @@
+/* 角标数字、小标签、图标外框：pt / px / smaller 混用的字号归到令牌；统一直角，去掉发光和投影（设计系统里阴影只留给浮层）。
+   多数写在行内，只能按行内写法匹配并用 !important。 */
+/* 道具图标、家具、材料消耗、关卡报酬上的数量。模板参数里另外指定过字号的不动 */
+.skin-arknights .mw-parser-output [class*="prts-item-quantity-label"] {
+  font-size: var(--ak-fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.skin-arknights .mw-parser-output :is(.prts-item-quantity-label-small, .prts-item-quantity-label-center) {
+  font-size: var(--ak-fs-xs);
+}
+.skin-arknights .mw-parser-output [class*="prts-item-quantity-label"][style*="font-size:10pt"] {
+  font-size: var(--ak-fs-sm) !important;
+}
+.skin-arknights .mw-parser-output [class*="prts-item-quantity-label"][style*="font-size:13pt"] {
+  font-size: var(--ak-fs-h4) !important;
+}
+/* 敌人头像左上角的编号（B1、DU18）：原来写死 monospace */
+.skin-arknights .mw-parser-output .enemyicon-index {
+  font-family: var(--ak-font-label) !important;
+}
+/* 编队单位头像上的 LV 和等级：原来 6pt（8px）和 10pt */
+.skin-arknights .mw-parser-output [style*="radial-gradient(#FFF"] [style*="font-size:6pt"] {
+  font-size: max(10px, var(--ak-fs-cjk-min)) !important;
+}
+.skin-arknights .mw-parser-output [style*="radial-gradient(#FFF"] [style*="font-size:10pt"] {
+  font-size: var(--ak-fs-sm) !important;
+}
+/* 装置技能：技能名用的 <big> 是 16.8px */
+.skin-arknights .mw-parser-output table.wikitable.logo > * > tr > td > big {
+  font-size: var(--ak-fs-h4);
+}
+/* IngameStory（关卡内剧情）：原来整表 line-height:40px，长句折行后行距过大 */
+.skin-arknights .mw-parser-output .ingame-story-table {
+  line-height: var(--ak-lh-body) !important;
+}
+
+/* 掉落标签、技能类型、收藏品/角标、家具信息的交互标记、装置天赋名：直角 */
+.skin-arknights .mw-parser-output :is(.drop-label, .wikitable span[style*="border-radius:"]:not([style*="%"]), .mc-tooltips > span[style*="border-radius:"]:not([style*="%"])) {
+  border-radius: var(--ak-radius) !important;
+}
+/* 技能类型：尺寸同 .ak-sp（20px 高、12px 粗体），颜色本来就一致 */
+.skin-arknights .mw-parser-output [style*="margin-left:5px;padding-left:5px;padding-right:5px"] {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 20px;
+  margin-left: var(--ak-space-1) !important;
+  padding: 0 var(--ak-space-2) !important;
+  font-size: var(--ak-fs-xs);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+/* 收藏品/角标、家具信息的交互标记：去掉四周的发光 */
+.skin-arknights .mw-parser-output .mc-tooltips > span[style*="border-radius:"][style*="box-shadow:"] {
+  padding-inline: var(--ak-space-1) !important;
+  box-shadow: none !important;
+}
+/* 关卡装置、装置技能的技能图标和编队单位的头像：去掉投影；图标在手机上不再被挤小（同 prts-wikibot/migration/item-icon-shrink/README.md） */
+.skin-arknights .mw-parser-output [style*="display:inline-block"][style*="box-shadow: 1px 1px 5px"] {
+  box-shadow: none !important;
+}
+.skin-arknights .mw-parser-output [style*="box-shadow: 1px 1px 5px"] .mw-file-element {
+  max-width: none;
+}
+
+/* 剧情跳转：去掉左侧 4px，和正文左缘对齐，390px 宽时两块能并排；四向投影换成 1px 边框，暗色下也看得清边界 */
+.skin-arknights .mw-parser-output div[style*="width: 174px"][style*="height:50px"] {
+  margin: 0 var(--ak-space-1) var(--ak-space-2) 0 !important;
+}
+.skin-arknights .mw-parser-output div[style*="width: 174px"][style*="height:50px"] > div[style*="box-shadow:"] {
+  box-shadow: 0 0 0 1px var(--ak-border-strong) !important;
+}
+/* 焦点框画在里侧：外框有 overflow: hidden，画在外侧会被裁掉 */
+.skin-arknights .mw-parser-output div[style*="width: 174px"][style*="height:50px"] a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Windows 高对比度会抹掉底色，给只靠底色区分的小标签补一圈轮廓（做法同皮肤的 .ak-tag） */
+@media (forced-colors: active) {
+  .skin-arknights .mw-parser-output :is(.drop-label, [style*="margin-left:5px;padding-left:5px;padding-right:5px"]) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

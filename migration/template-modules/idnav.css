@@ -1,0 +1,64 @@
+/* 模板:Navigator/item、Navigator/enemy 的上一个 / 下一个：绝对定位的 600px 灰条改成三栏，跟着正文栏宽走，手机上也显示。
+   定位和宽度都写在行内（enemy 那份还带 !important），所以这里也要 !important。 */
+.skin-arknights .mw-parser-output .tl-idnav {
+  position: static !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 100% !important; /* 行内的 width:600px !important 只有 min / max-width 压得住 */
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 0 var(--ak-space-4) !important;
+  background: var(--ak-gray-500) !important; /* 原 grey 配白字对比度只有 3.9:1 */
+  border-radius: var(--ak-radius) !important;
+  font-size: 0 !important; /* 模板开头有个撑高用的 &nbsp;，不让它占一行 */
+  line-height: 0;
+  transform: none !important;
+}
+.skin-arknights .mw-parser-output .tl-idnav > div {
+  position: static !important;
+  grid-row: 1;
+  box-sizing: border-box;
+  height: auto !important;
+  padding: 0 var(--ak-space-3);
+  overflow: hidden;
+  font-size: var(--ak-fs-sm);
+  line-height: var(--ak-space-8);
+  text-overflow: ellipsis;
+  transform: none !important;
+}
+.skin-arknights .mw-parser-output .tl-idnav > [style*="left:12px"] {
+  grid-column: 1;
+}
+.skin-arknights .mw-parser-output .tl-idnav > [style*="left:50%"] {
+  grid-column: 2;
+}
+.skin-arknights .mw-parser-output .tl-idnav > [style*="right:12px"] {
+  grid-column: 3;
+}
+/* 焦点框画在里侧：外框有 overflow: hidden，画在外侧会被裁掉 */
+.skin-arknights .mw-parser-output .tl-idnav a:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-width: 639px) {
+  /* 模板带 nomobile，皮肤在手机上整条隐藏 */
+  .skin-arknights .mw-parser-output .tl-idnav.nomobile {
+    display: grid !important;
+  }
+  .skin-arknights .mw-parser-output .tl-idnav > div {
+    line-height: var(--ak-space-10);
+  }
+}
+@media print {
+  .skin-arknights .mw-parser-output .tl-idnav {
+    display: none !important;
+  }
+}
+/* Windows 高对比度会抹掉底色 */
+@media (forced-colors: active) {
+  .skin-arknights .mw-parser-output .tl-idnav {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
