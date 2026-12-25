@@ -57,7 +57,6 @@
     overflow: visible;
   }
   .skin-arknights .mw-parser-output .stage-enemy-table > * > tr > :is(th, td) {
-    position: static;
     white-space: normal;
   }
   .skin-arknights .mw-parser-output .stage-enemy-table th.headerSort::after {
