@@ -1,0 +1,10 @@
+/* 能力栏「切换修正版本」按钮：浅色固定浅黄底 #f9e179 配深字，暗色对齐 模板:修正/styles.css
+   （#5d4700 底配 #fff1c2 字，不再在暗色表头里出现黄底浅字 1.10:1）。 */
+.enemy-info-common .enemy-desc-fix-toggle {
+  color: #202122;
+}
+html.skin-theme-clientpref-night body .enemy-info-common .enemy-desc-fix-toggle {
+  background: #5d4700 !important;
+  color: #fff1c2 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}

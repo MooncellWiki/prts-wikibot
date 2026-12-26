@@ -81,3 +81,60 @@ table.prts-table-ra-token > * > tr > th {
 .prts-cell-dark .mw-collapsible-toggle .mw-collapsible-text {
   color: inherit;
 }
+
+/* 裸写 <mark style="background-color:#F9E179;"> 与未加载 修正/styles.css 的 .template-fix-mark：
+   浅色固定黑字（同浏览器默认 mark），暗色对齐 模板:修正/styles.css（#5d4700 底配 #fff1c2 字）。 */
+.mw-parser-output mark.template-fix-mark,
+.mw-parser-output mark[style*="background-color:#F9E179"],
+.mw-parser-output mark[style*="background-color: #F9E179"],
+.mw-parser-output mark[style*="background-color:#f9e179"],
+.mw-parser-output mark[style*="background-color: #f9e179"],
+.mw-parser-output mark[style*="background:#F9E179"],
+.mw-parser-output mark[style*="background: #F9E179"],
+.mw-parser-output mark[style*="background:#f9e179"],
+.mw-parser-output mark[style*="background: #f9e179"] {
+  color: #000;
+}
+html.skin-theme-clientpref-night body .mw-parser-output mark.template-fix-mark,
+html.skin-theme-clientpref-night body .mw-parser-output mark[style*="background-color:#F9E179"],
+html.skin-theme-clientpref-night body .mw-parser-output mark[style*="background-color: #F9E179"],
+html.skin-theme-clientpref-night body .mw-parser-output mark[style*="background-color:#f9e179"],
+html.skin-theme-clientpref-night body .mw-parser-output mark[style*="background-color: #f9e179"],
+html.skin-theme-clientpref-night body .mw-parser-output mark[style*="background:#F9E179"],
+html.skin-theme-clientpref-night body .mw-parser-output mark[style*="background: #F9E179"],
+html.skin-theme-clientpref-night body .mw-parser-output mark[style*="background:#f9e179"],
+html.skin-theme-clientpref-night body .mw-parser-output mark[style*="background: #f9e179"] {
+  background-color: #5d4700 !important;
+  color: #fff1c2 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* 考据行内提示高亮（模板:存疑内容 / 来源请求 / 主观表达）：浅色保留原色补深字，暗色用 dark_variant 暗底配浅字（链接同可读）。 */
+.prts-note-mark {
+  color: #202122;
+}
+html.skin-theme-clientpref-night body .prts-note-mark--dubious {
+  background: #3b3100 !important;
+  color: #f0f0f0 !important;
+}
+html.skin-theme-clientpref-night body .prts-note-mark--citation {
+  background: #29241a !important;
+  color: #f0f0f0 !important;
+}
+html.skin-theme-clientpref-night body .prts-note-mark--subjective {
+  background: #602f2f !important;
+  color: #f0f0f0 !important;
+}
+
+/* 模板:简易折叠 暗色适配：不能在主模板里放 <templatestyles>（Flow 版头 模板:反馈与建议/描述 调用它 6 次，
+   Flow 会把 TemplateStyles 源码吐成正文，历史 r403326 曾因此回退），统一放进 Common.css；
+   调用方自行配好底色与字色的挂 .simple-collapse-custom 排除。 */
+html.skin-theme-clientpref-night body .simple-collapse-toggle:not(.simple-collapse-custom) {
+  background: #34373d !important;
+  color: #f1f3f5 !important;
+  border: 1px solid #54595d;
+}
+html.skin-theme-clientpref-night body .simple-collapse-toggle:not(.simple-collapse-custom) .mw-collapsible-text,
+html.skin-theme-clientpref-night body .simple-collapse-toggle:not(.simple-collapse-custom) .mdi {
+  color: #a7c0ff !important;
+}

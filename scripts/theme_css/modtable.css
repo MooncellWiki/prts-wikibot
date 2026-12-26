@@ -1,0 +1,21 @@
+/* 交替行暗色表面层级（原写死 #EBECEE / #FAFAFA / #F2F2F3，暗色下浅底浅字 1.02–1.09:1）。 */
+html.skin-theme-clientpref-night body table.CustomModule > tbody > tr:nth-child(odd) {
+  background-color: #2d2e30;
+}
+html.skin-theme-clientpref-night body table.CustomModule > tbody > tr:nth-child(even) {
+  background-color: #1a1b1c;
+}
+html.skin-theme-clientpref-night body table.ModuleData > tbody > tr:nth-child(3n-2) {
+  background-color: #1a1b1c;
+}
+html.skin-theme-clientpref-night body table.ModuleData > tbody > tr:nth-child(3n-1) {
+  background-color: #232425;
+}
+html.skin-theme-clientpref-night body table.ModuleData > tbody > tr:nth-child(3n) {
+  background-color: #2d2e30;
+}
+/* Vector 2022 小工具给 wikitable td 铺不透明深底，透明化后才能透出上面的交替行底色。 */
+html.skin-theme-clientpref-night body.skin-vector-2022 table.CustomModule > tbody > tr > td:not(.typeback),
+html.skin-theme-clientpref-night body.skin-vector-2022 table.ModuleData > tbody > tr > td {
+  background-color: transparent !important;
+}

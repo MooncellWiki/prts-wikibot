@@ -1,0 +1,27 @@
+/* 名片预览弹窗：底色 / 文字 / 边框跟随主题（原写死 #fefefe 白底，暗色下白底浅字 1.07:1），
+   遮罩层 z-index 改用皮肤模态层变量以盖过粘性顶栏。与 enemy_rank.css 同款做法。 */
+.cardThemePreviewModal {
+  z-index: var(--ak-z-modal, 2);
+}
+.CTPModal-content {
+  background-color: var(--prts-page-card-bg, #fefefe);
+  color: var(--prts-page-text, #202122);
+  border-color: var(--prts-page-border, #888);
+}
+.CTPModal-close {
+  color: var(--prts-muted-text, #72777d);
+}
+.CTPModal-close:hover,
+.CTPModal-close:focus {
+  color: var(--prts-page-text, #000);
+}
+html.skin-theme-clientpref-night body .CTPModal-stylelist {
+  background: rgba(255, 255, 255, 0.06);
+}
+html.skin-theme-clientpref-night body .CTPModal-stylelist .select,
+html.skin-theme-clientpref-night body .CTPModal-stylelist-button.select:hover {
+  background: #202d32; /* dark_variant(#def1fa) */
+}
+html.skin-theme-clientpref-night body .CTPModal-stylelist-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}

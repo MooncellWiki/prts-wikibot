@@ -1,0 +1,19 @@
+/* 首页场景预览弹窗：底色 / 文字 / 边框跟随主题，遮罩层 z-index 盖过皮肤粘性顶栏。 */
+.homeBgPreviewModal {
+  z-index: var(--ak-z-modal, 2);
+}
+.BGPModal-content {
+  background-color: var(--prts-page-card-bg, #fefefe);
+  color: var(--prts-page-text, #202122);
+  border-color: var(--prts-page-border, #888);
+}
+.BGPModal-close,
+.BGPModal-openimg {
+  color: var(--prts-muted-text, #72777d);
+}
+.BGPModal-close:hover,
+.BGPModal-close:focus,
+.BGPModal-openimg:hover,
+.BGPModal-openimg:focus {
+  color: var(--prts-page-text, #000);
+}

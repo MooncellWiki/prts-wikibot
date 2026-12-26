@@ -1,0 +1,36 @@
+/* 筛选按钮与下拉菜单跟随页面语义变量（原写死黑字与白底，暗色下漏斗图标 1.24:1、菜单白底浅字 1.14:1）。
+   变量定义在 MediaWiki:Common.css，带原色回退以兼容旧皮肤。 */
+.filterable-button,
+.filterable-button-active {
+  color: var(--prts-page-text, #202122);
+}
+.filterable-input-group.dropdown-menu {
+  background-color: var(--prts-page-card-bg, #ffffff);
+  color: var(--prts-page-text, #202122);
+  border-color: var(--prts-page-border, rgba(0, 0, 0, 0.15));
+  box-shadow: 0 6px 12px var(--prts-page-shadow, rgba(0, 0, 0, 0.175));
+}
+.filterable-input-group.dropdown-menu .divider {
+  background-color: var(--prts-page-border, #e5e5e5);
+}
+.filterable-input-group.dropdown-menu > li > a {
+  color: var(--prts-page-text, #333333);
+}
+.filterable-input-group.dropdown-menu > li > a:hover,
+.filterable-input-group.dropdown-menu > li > a:focus {
+  color: var(--prts-page-text, #262626);
+  background-color: var(--prts-page-subtle-bg, #f5f5f5);
+}
+.filterable-input-group.dropdown-menu > .disabled > a,
+.filterable-input-group.dropdown-menu > .disabled > a:hover,
+.filterable-input-group.dropdown-menu > .disabled > a:focus {
+  color: var(--prts-muted-text, #777777);
+}
+.filterable-input-group.dropdown-menu .dropdown-header {
+  color: var(--prts-muted-text, #72777d);
+}
+.filterable-input-group.dropdown-menu .form-control {
+  background-color: var(--prts-page-subtle-bg, #ffffff);
+  color: var(--prts-page-text, #202122);
+  border: 1px solid var(--prts-page-border, #a2a9b1);
+}

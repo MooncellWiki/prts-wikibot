@@ -4,15 +4,18 @@
 table.story {
 	width: min( 800px, 100% ); /* 不用 max-width：WebKit 把表格的定长宽度当最小宽度 */
 }
-/* 底色写死是浅的，暗色主题下皮肤的链接色（#5ddcff）落在黄底上看不清：固定用浅色主题的三个链接色 */
+/* 底色写死是浅的，暗色主题下皮肤的链接色（#5ddcff）落在黄底上看不清：固定用浅色主题的三个链接色；
+   折叠按钮文字 .mw-collapsible-text 走核心的 --color-progressive，也要一并覆盖。 */
 table.story a,
-table.story .mw-collapsible-toggle {
+table.story .mw-collapsible-toggle,
+table.story .mw-collapsible-toggle .mw-collapsible-text {
 	color: #0072a8;
 }
 table.story a:visited {
 	color: #2c6b88;
 }
-table.story a:hover {
+table.story a:hover,
+table.story .mw-collapsible-toggle:hover .mw-collapsible-text {
 	color: #005a82;
 }
 

@@ -1033,14 +1033,12 @@ async def step_arknights_css(c: Ctx) -> None:
 
 @step("enemy_level")
 async def step_enemy_level(c: Ctx) -> None:
-    """敌人信息等级表：皮肤的行悬停底色盖掉了深底只剩白字；评级弹窗写死白底。"""
-    await c.edit(
-        "微件:EnemyDataController",
-        edit_style_tag(
-            lambda css: upsert_block(css, "enemy-rank", snippet("enemy_rank.css"), NOTE)
-        ),
-        "评级单元格悬停蓝底不再被皮肤行悬停盖掉；评级弹窗底色 / 文字跟随主题",
-    )
+    """敌人信息等级表：变更高亮格悬停时保持深底。
+
+    微件:EnemyDataController 的评级弹窗已迁移到原生 <dialog class="ak-dialog">
+    （migration/enemy-data-dialog/），statusRanked:hover 也已迁进 levelcontent/styles.css，
+    不再在这里向微件插入旧的 .EnemyRankModal 规则。
+    """
     await c.edit(
         "模板:敌人信息/levelcontent/styles.css",
         with_block("enemy-level-diff", "enemy_level_diff.css", NOTE),
@@ -1490,6 +1488,268 @@ async def step_stage_list(c: Ctx) -> None:
             await _embedded_articles(source, STAGE_LIST_MAIN),
         ),
         "关卡格的浅色底、页内深色字与图标补暗色值",
+    )
+
+
+_TIPPY_DYNAMIC_THEME = (
+    "theme: (document.documentElement.classList.contains('skin-theme-clientpref-night') || "
+    "(document.documentElement.classList.contains('skin-theme-clientpref-os') && "
+    "window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) "
+    "? 'dark-border' : 'light-border',\n"
+    "{indent}onShow: function (inst) {{ "
+    "var cl = document.documentElement.classList; "
+    "var night = cl.contains('skin-theme-clientpref-night') || "
+    "(cl.contains('skin-theme-clientpref-os') && window.matchMedia && "
+    "window.matchMedia('(prefers-color-scheme: dark)').matches); "
+    "if (inst && inst.popper && inst.popper.firstElementChild) "
+    "inst.popper.firstElementChild.setAttribute('data-theme', night ? 'dark-border' : 'light-border'); "
+    "}},"
+)
+
+
+def _simple_collapse_styles(text: str) -> str | None:
+    """模板:简易折叠/styles.css：校验预期旧正文后去重并排除 .simple-collapse-custom。"""
+    target = (
+        "html.skin-theme-clientpref-night body .simple-collapse-toggle:not(.simple-collapse-custom) {\n"
+        "\tbackground: #34373d !important;\n"
+        "\tcolor: #f1f3f5 !important;\n"
+        "\tborder: 1px solid #54595d;\n"
+        "}\n\n"
+        "html.skin-theme-clientpref-night body .simple-collapse-toggle:not(.simple-collapse-custom) .mw-collapsible-text,\n"
+        "html.skin-theme-clientpref-night body .simple-collapse-toggle:not(.simple-collapse-custom) .mdi {\n"
+        "\tcolor: #a7c0ff !important;\n"
+        "}\n"
+    )
+    base = strip_generated(text).strip()
+    if base == target.strip():
+        return None
+    # 仅允许替换已知的 .simple-collapse-toggle 旧规则，避免误覆盖他人新加的规则
+    known_old = (
+        "html.skin-theme-clientpref-night body .simple-collapse-toggle {\n"
+        "\tbackground: #34373d !important;\n"
+        "\tcolor: #f1f3f5 !important;\n"
+        "\tborder: 1px solid #54595d;\n"
+        "}\n\n"
+        "html.skin-theme-clientpref-night body .simple-collapse-toggle .mw-collapsible-text,\n"
+        "html.skin-theme-clientpref-night body .simple-collapse-toggle .mdi {\n"
+        "\tcolor: #a7c0ff !important;\n"
+        "}"
+    )
+    if base not in (known_old, known_old + "\n\n" + known_old):
+        raise SystemExit("模板:简易折叠/styles.css 含有预期之外的规则，请人工核对")
+    return target
+
+
+def _simple_collapse_tpl(text: str) -> str | None:
+    """模板:简易折叠：不插 <templatestyles>（Flow 版头会泄露正文，样式改由 Common.css 提供）；
+    仅对自带完整自定义配色的调用挂 .simple-collapse-custom（空格放在 #if 外，防止被吞掉）：
+    - 传了 overcss 或 class
+    - bg 含 transparent / gradient
+    - css 同时写了 color: 且存在自定义底色（bg 非空或 css 含 background）
+    """
+    custom_cls = (
+        "simple-collapse-toggle "
+        "{{#if:{{{overcss|}}}{{{class|}}}"
+        "{{#pos:{{lc:{{{bg|}}}}}|transparent}}"
+        "{{#pos:{{lc:{{{bg|}}}}}|gradient}}"
+        "{{#if:{{#pos:{{lc:{{{css|}}}}}|color:}}"
+        "|{{{bg|}}}{{#pos:{{lc:{{{css|}}}}}|background}}}}"
+        "|simple-collapse-custom}} {{{class|}}}"
+    )
+    if custom_cls in text and '<templatestyles src="简易折叠/styles.css" />' not in text:
+        return None
+    new = text.replace('<templatestyles src="简易折叠/styles.css" />', "")
+    # 兼容清理沙箱里上一版漏空格的写法
+    old_bad = (
+        "simple-collapse-toggle"
+        "{{#if:{{{overcss|}}}{{{class|}}}"
+        "{{#pos:{{lc:{{{bg|}}}}}|transparent}}"
+        "{{#pos:{{lc:{{{bg|}}}}}|gradient}}"
+        "{{#pos:{{lc:{{{bg|}}}}}|#fb6679}}"
+        "{{#pos:{{lc:{{{css|}}}}}|#131313}}"
+        "| simple-collapse-custom}}"
+        " {{{class|}}}"
+    )
+    if old_bad in new:
+        new = replace_n(new, old_bad, custom_cls, 2)
+    else:
+        new = replace_n(new, "simple-collapse-toggle {{{class|}}}", custom_cls, 2)
+    return None if new == text else new
+
+
+def _duel_channel_titlebar(css: str) -> str:
+    """争锋频道选手信息页：浅色下 .titlebar (#585858) 补白字，保留既有 night 规则。"""
+    rule = ".duel-channel-article .titlebar { color: #fff; }\n"
+    if ".duel-channel-article .titlebar { color: #fff; }" in css:
+        return css
+    return rule + css.lstrip("\n")
+
+
+@step("interactive_r2")
+async def step_interactive_r2(c: Ctx) -> None:
+    """§13.21：悬停提示框、弹窗、下拉菜单、折叠按钮、考据高亮、直调 tippy6 等同类问题。"""
+    # 1. 尖灭测试作战任务地图悬停提示框（.text_warp）
+    await c.edit(
+        "微件:Act38 map css",
+        edit_style_tag(with_block("act38-tooltip", "act38_tooltip.css", NOTE)),
+        "任务地图悬停提示框 .text_warp 浅色补深字、暗色改暗黄底配浅字（含 os 分支）",
+    )
+    # 2. 敌人信息「切换修正版本」按钮（#f9e179 浅黄底缺字色）
+    await c.edit(
+        "模板:敌人信息/common2",
+        sub(
+            '<span style="background: #f9e179;position: absolute;left: 0.2em;'
+            'padding-inline: 0.3em;border-radius: 3px;" '
+            'class="mw-customtoggle-description">',
+            '<span style="background: #f9e179;color: #202122;position: absolute;left: 0.2em;'
+            'padding-inline: 0.3em;border-radius: 3px;" '
+            'class="mw-customtoggle-description enemy-desc-fix-toggle">',
+        ),
+        "「切换修正版本」按钮浅黄底补深字并挂暗色适配类",
+    )
+    await c.edit(
+        "模板:敌人信息/common2/styles.css",
+        with_block("enemy-common2-toggle", "enemy_common2_toggle.css", NOTE),
+        "「切换修正版本」按钮暗色对齐 模板:修正（#5d4700 底配 #fff1c2 字，含 os 分支）",
+    )
+    # 3. Filterable 筛选按钮与下拉菜单
+    await c.edit(
+        "MediaWiki:Gadget-Filterable.css",
+        with_block("filterable-dark", "filterable.css", NOTE),
+        "筛选图标与下拉菜单改用页面语义变量（暗色下不再黑图标、白底浅字）",
+    )
+    # 4. 个人名片 / 首页场景预览弹窗
+    await c.edit(
+        "微件:CardThemePreview",
+        chain(
+            edit_style_tag(with_block("ctp-modal", "ctp_modal.css", NOTE)),
+            sub(
+                '.css({ color: "#000000", opacity: "0.53" })',
+                '.css({ color: "var(--prts-muted-text, #72777d)", opacity: "0.75" })',
+            ),
+        ),
+        "名片预览弹窗底色 / 字色 / 选中态 / 未选中单选图标适配暗色主题，遮罩层级盖过顶栏",
+    )
+    await c.edit(
+        "微件:HomeBGPreview",
+        edit_style_tag(with_block("bgp-modal", "bgp_modal.css", NOTE)),
+        "首页场景预览弹窗底色 / 字色 / 关闭按钮适配暗色主题，遮罩层级盖过顶栏",
+    )
+    # 5. 模板:简易折叠：暗色样式改由 Common.css 提供（避免 Flow 版头泄露 <style>），
+    # 模板仅对自带完整自定义配色的调用挂 .simple-collapse-custom
+    await c.edit(
+        "模板:简易折叠/styles.css",
+        _simple_collapse_styles,
+        "去重并排除 .simple-collapse-custom，保留调用方自定义深色/透明底色",
+    )
+    await c.edit(
+        "模板:简易折叠",
+        _simple_collapse_tpl,
+        "为自带自定义底色与字色的调用挂 simple-collapse-custom 排除类（暗色规则由 Common.css 统一提供，避免 Flow 泄露样式）",
+    )
+    # 6. 3 页漏 os 分支（+ 两个争锋频道页浅色 .titlebar 补白字）
+    await c.edit(
+        "关卡一览/悖论模拟",
+        lambda _: None,
+        "干员切换按钮补自动偏好（os）暗色分支",
+    )
+    for duel_page in ("争锋频道：青草城/选手信息", "争锋频道：蜜果城/选手信息"):
+        await c.edit(
+            duel_page,
+            edit_widget_style(_duel_channel_titlebar),
+            "补自动偏好（os）暗色分支；浅色下深灰 .titlebar 补白字",
+        )
+    # 7. 模板:黍的试验田/剧情/styles.css 折叠按钮文字 .mw-collapsible-text
+    await c.edit(
+        "模板:黍的试验田/剧情/styles.css",
+        chain(
+            sub(
+                "table.story a,\ntable.story .mw-collapsible-toggle {\n\tcolor: #0072a8;\n}",
+                "table.story a,\ntable.story .mw-collapsible-toggle,\n"
+                "table.story .mw-collapsible-toggle .mw-collapsible-text {\n\tcolor: #0072a8;\n}",
+            ),
+            sub(
+                "table.story a:hover {\n\tcolor: #005a82;\n}",
+                "table.story a:hover,\n"
+                "table.story .mw-collapsible-toggle:hover .mw-collapsible-text {\n\tcolor: #005a82;\n}",
+            ),
+        ),
+        "黄底对话表头折叠按钮文字 .mw-collapsible-text 固定深蓝（暗色下不再浅青压黄底）",
+    )
+    # 8. 考据行内高亮模板（存疑内容 / 来源请求 / 主观表达）
+    await c.edit(
+        "模板:存疑内容",
+        sub(
+            '<span style="background:#F9E179">',
+            '<span class="prts-note-mark prts-note-mark--dubious" style="background:#F9E179;color:#202122">',
+        ),
+        "浅黄高亮补深字并挂暗色适配类",
+    )
+    await c.edit(
+        "模板:来源请求",
+        sub(
+            '<span style="background:#FEF6E7">',
+            '<span class="prts-note-mark prts-note-mark--citation" style="background:#FEF6E7;color:#202122">',
+        ),
+        "浅米高亮补深字并挂暗色适配类",
+    )
+    await c.edit(
+        "模板:主观表达",
+        sub(
+            '<span style="background:#F3ACAA">',
+            '<span class="prts-note-mark prts-note-mark--subjective" style="background:#F3ACAA;color:#202122">',
+        ),
+        "浅粉高亮补深字并挂暗色适配类",
+    )
+    # 9. 干员模组一览/简表 交替行暗色底
+    await c.edit(
+        "干员模组一览/简表",
+        edit_widget_style(with_block("modtable-dark", "modtable.css", NOTE)),
+        "模组简表交替行补暗色表面层级（含 os 分支）",
+    )
+    # 10. 直调 tippy6 的 3 个微件改为按当前主题动态切换 light-border / dark-border
+    await c.edit(
+        "微件:EventTimeline",
+        sub(
+            "\t\t\t\t\tarrow: true,\n\t\t\t\t\ttheme: 'light-border',\n\t\t\t\t\tinteractive: true,",
+            "\t\t\t\t\tarrow: true,\n\t\t\t\t\t"
+            + _TIPPY_DYNAMIC_THEME.format(indent="\t\t\t\t\t")
+            + "\n\t\t\t\t\tinteractive: true,",
+        ),
+        "时间轴 tippy6 浮层跟随明暗 / 自动偏好切换 dark-border",
+    )
+    await c.edit(
+        "微件:EnemyDataController",
+        chain(
+            sub(
+                "\t\t      arrow: true,\n\t\t      theme: 'light-border',\n\t\t      size: 'large',",
+                "\t\t      arrow: true,\n\t\t      "
+                + _TIPPY_DYNAMIC_THEME.format(indent="\t\t      ")
+                + "\n\t\t      size: 'large',",
+                expected=2,
+            ),
+            sub(
+                "@media (prefers-color-scheme: dark) {\n\thtml.skin-theme-clientpref-night .statusRanked:hover {",
+                "@media (prefers-color-scheme: dark) {\n\thtml.skin-theme-clientpref-os .statusRanked:hover {",
+            ),
+        ),
+        "敌人说明对话框内 tippy6 术语浮层跟随暗色切换 dark-border；修正 os 媒体查询类名笔误",
+    )
+    await c.edit(
+        "微件:MemoryMedalCatcher",
+        sub(
+            "                    arrow: true,\n"
+            "                    theme: 'light-border',\n"
+            "                    size: 'large',\n"
+            "                    maxWidth: parseInt(e.children[1].dataset.size),",
+            "                    arrow: true,\n"
+            "                    "
+            + _TIPPY_DYNAMIC_THEME.format(indent="                    ")
+            + "\n"
+            "                    size: 'large',\n"
+            "                    maxWidth: parseInt(e.children[1].dataset.size),",
+        ),
+        "干员密录蚀刻章 tippy6 浮层跟随暗色切换 dark-border",
     )
 
 

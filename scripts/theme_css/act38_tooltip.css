@@ -1,0 +1,18 @@
+/* 悬停提示框固定浅黄底、未写文字色，暗色下继承皮肤浅字（1.06:1）。
+   浅色补深字并略留内边距与细边框；暗色按 dark_variant(#fffaa3) 换暗黄底配浅字（13.27:1），
+   与暗底地图协调、不再刺眼。os 分支由 theme_os.py 从下方 night 规则自动生成。
+   因新增内边距与边框多占 10px 高度，底部预留空间同步扩到 5em，避免最底一排提示框纵向溢出。 */
+.skin-arknights .act38_map_main {
+  padding-bottom: 5em;
+}
+.act38_map_main .text_warp {
+  color: #1d1f20;
+  padding: 4px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+html.skin-theme-clientpref-night body .act38_map_main .text_warp {
+  background-color: #2a2700;
+  color: #f0f0f0;
+  border-color: #6b6120;
+}
