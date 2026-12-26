@@ -1,0 +1,56 @@
+/* 信息表宽度：行内写的 500 / 567 / 600 / 700 / 800 / 825 / 1000px 七种宽度统一到正文栏宽，右边缘和标题、提示框对齐。
+   想保留限宽，把 --prts-module-w 设成 825px 之类；单个表例外，在它自己的 style 里写 --prts-module-w:600px。
+   单元格里的嵌套表、浮动表、.ak-not-prose 与首页 .mp 不动；采购中心、攻击范围这类图标小表仍按内容宽。
+   宽度写在行内，只能按行内写法匹配并用 !important。 */
+.skin-arknights .mw-parser-output table.wikitable:is([style*="width:min("], [style*="width: min("], [style*="max-width:800px"], [style*="max-width:1000px"], .multi-relic-table):not([style*="float"], td *, :where(.ak-not-prose, .mp) *) {
+  box-sizing: border-box;
+  width: var(--prts-module-w, 100%) !important;
+  max-width: 100% !important;
+  margin: var(--ak-space-4) 0;
+}
+/* 关卡模组任务没有自己的类，靠前面的标题认。单独一条：不支持 :has() 的旧浏览器只丢这一条 */
+.skin-arknights .mw-parser-output .mw-heading:has(> #模组任务) + table.wikitable {
+  box-sizing: border-box;
+  width: var(--prts-module-w, 100%) !important;
+  max-width: 100% !important;
+  margin: var(--ak-space-4) 0;
+}
+/* 敌人的级别卡片：390px 宽时原来超出正文 2px */
+.skin-arknights .mw-parser-output .prts-enemy-level-card {
+  box-sizing: border-box;
+  max-width: var(--prts-module-w, 100%) !important;
+}
+/* 表头折行时两行字数相当，不出现「部署费 / 用」。用长写，简写会把 white-space 一起重置 */
+.skin-arknights .mw-parser-output table.wikitable > * > tr > th {
+  text-wrap-style: balance;
+}
+/* 平板及以下：表头左右内边距减到 4px，两个字的表头不再竖排 */
+@media (max-width: 1119px) {
+  .skin-arknights .mw-parser-output table.wikitable:is([style*="width:min("], [style*="width: min("], [style*="max-width:800px"], [style*="max-width:1000px"], .nodesktop) > * > tr > th {
+    padding-inline: var(--ak-space-1);
+  }
+}
+@media (max-width: 639px) {
+  .skin-arknights .mw-parser-output table.wikitable:is([style*="width:min("], [style*="width: min("], [style*="max-width:800px"], .multi-relic-table, .nodesktop) > * > tr > :is(th, td) {
+    padding: var(--ak-space-1);
+  }
+  .skin-arknights .mw-parser-output table.wikitable:is([style*="width:min("], [style*="width: min("], [style*="max-width:800px"], .multi-relic-table, .nodesktop) > * > tr > td:last-child {
+    padding-inline: var(--ak-space-2);
+  }
+  .skin-arknights .mw-parser-output table.wikitable:is([style*="width:min("], [style*="width: min("], [style*="max-width:800px"], .multi-relic-table, .nodesktop) > * > tr > th:not(:only-child) {
+    font-size: var(--ak-fs-xs);
+  }
+  /* 独占一行的格子里，连续破折号之类不能断行的内容不再撑宽表格 */
+  .skin-arknights .mw-parser-output table.wikitable[style*="width:min("] > * > tr > :only-child {
+    overflow-wrap: anywhere;
+  }
+  /* 装置信息的攻击范围：固定 300px，手机上铺满 */
+  .skin-arknights .mw-parser-output table.wikitable[style*="width:300px"] {
+    width: 100% !important;
+  }
+  /* 表里的折叠、切换按钮只有 18–24px 高。上下各扩 8px 可点范围，不改排版 */
+  .skin-arknights .mw-parser-output table.wikitable :is(.mw-collapsible-toggle, [class*="mw-customtoggle-"]:not(tr, th, td, [style*="background"])) {
+    margin-block: calc(-1 * var(--ak-space-2));
+    padding-block: var(--ak-space-2);
+  }
+}

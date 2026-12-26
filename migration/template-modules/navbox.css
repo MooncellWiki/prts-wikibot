@@ -1,0 +1,23 @@
+/* 导航框（模块:Navbox 与各「…导航」模板）：和正文之间留一档，手机上三层分组不再把条目挤成一字一行。
+   配色和 ≤1119px 的折行仍由 模板:Navbox/styles.css 负责（见 prts-wikibot/migration/navbox-narrow/README.md）。 */
+.skin-arknights .mw-parser-output table.navbox {
+  margin-top: var(--ak-space-4);
+}
+/* 相邻两张不加（中间常夹着 TemplateStyles 的 link 或空段落） */
+.skin-arknights .mw-parser-output table.navbox + table.navbox,
+.skin-arknights .mw-parser-output table.navbox + :is(link, style, p) + table.navbox {
+  margin-top: -1px;
+}
+@media (max-width: 639px) {
+  /* 带 # 的长关卡名不能断行，360px 宽时把整页撑宽 12px */
+  .skin-arknights .mw-parser-output .navbox .navbox-list li {
+    overflow-wrap: anywhere;
+  }
+  /* 分组套到第三层时（保全派驻、剿灭作战），三列名字占掉大半屏宽，条目只剩 48px：第二层起，名字挪到列表上面 */
+  .skin-arknights .mw-parser-output .navbox-subgroup .navbox-subgroup > tbody > tr > :is(.navbox-group, .navbox-list) {
+    display: block;
+    box-sizing: border-box;
+    width: auto !important;
+    text-align: left;
+  }
+}

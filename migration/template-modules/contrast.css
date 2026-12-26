@@ -1,0 +1,47 @@
+/* 文字和底色都写死在模板里、对比度低于 4.5:1 的几处。暗色仍由各模板的 theme 段负责 */
+/* 道具信息的稀有度标题：白字压在黄绿、浅紫、黄、天蓝底上只有 1.5–2.4:1，换深字；灰底加深一档，仍用白字 */
+.skin-arknights .mw-parser-output .itemInfo > * > tr > td[style*="background-color:#"] {
+  color: var(--ak-gray-900) !important;
+}
+.skin-arknights .mw-parser-output .itemInfo > * > tr > td[style*="background-color:Grey"] {
+  background-color: var(--ak-gray-500) !important;
+  color: var(--ak-gray-0) !important;
+}
+/* 收藏品/common 稀有级的标题：白字压在青底上 2.1:1 */
+.skin-arknights .mw-parser-output .multi-relic-name-head[style*="#2ac5c9"] :is(span, b) {
+  color: var(--ak-gray-900);
+}
+/* 家具信息的交互标记、收藏品/角标里的浅绿一枚：白字压在浅底上，靠黑色光晕才看得清 */
+.skin-arknights .mw-parser-output .mc-tooltips > span:is([style*="#f2c966"], [style*="#51f6b9"]) {
+  color: var(--ak-gray-900) !important;
+  text-shadow: none !important;
+}
+/* 敌人信息/common2 的能力栏：白字 3.4:1，里面的橙字和灰底亮度相同，几乎看不见 */
+.skin-arknights .mw-parser-output .enemy-info-common td[style*="#8c8c8c"] {
+  background: var(--ak-gray-800) !important;
+}
+.skin-arknights .mw-parser-output .enemy-info-common span[style*="#8c8c8c"] {
+  background: var(--ak-gray-500) !important; /* 切换原文版本 */
+}
+/* 突袭关卡信息：暗红底上的「附加条件」3.8:1，用站点暗色主题里已有的浅红 */
+.skin-arknights .mw-parser-output td[style*="background-color:#540003"] {
+  --prts-alert-text: #ff9d9d;
+}
+/* 关卡装置的「初始 / 消耗」技力：绿字压在白底上 2.1:1，改成技力芯片 .ak-sp-cost 的荧光绿底深字 */
+.skin-arknights .mw-parser-output table.wikitable > * > tr > td > span[style="color:#8EC31F;"] {
+  padding: 2px var(--ak-space-2);
+  background: var(--ak-lime-400);
+  color: var(--ak-gray-900) !important;
+  font-size: var(--ak-fs-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* 收藏品/common/主题的「展开」：旧版链接蓝换成皮肤的链接色 */
+.skin-arknights .mw-parser-output .wikitable.multi-relic-table .multi-relic-collapse-toggle {
+  color: var(--ak-link);
+}
+/* 掉落标签「首次掉落」：白字压在天蓝底上 2.4:1。优先级故意写低，暗色仍用模板自己的配色 */
+.skin-arknights .drop-label-首次掉落 {
+  color: var(--ak-gray-900) !important;
+}
