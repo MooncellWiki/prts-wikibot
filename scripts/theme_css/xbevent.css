@@ -1,0 +1,7 @@
+/* 皮肤 tables.css 的 .wikitable > * > tr > th { color: var(--ak-fg) }（0,1,3）压过了 .xbevent { color: #fff }，
+   浅色下 #343434 标题栏与深灰选项条（th.choices 内的 .choice-*）均变成深底深字（1.33:1）。
+   补足特指度，浅/暗色均保持白字（.desicion 徽章自带白底黑字不受影响）。 */
+.wikitable.xbevent > tbody > tr > th.title,
+.wikitable.xbevent th.choices [class|="choice"] {
+  color: #fff;
+}

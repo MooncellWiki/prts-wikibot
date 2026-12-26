@@ -1,0 +1,49 @@
+/* 生息演算区块地图导航器（.ra4-nav）暗色适配：地图地块语义色不动，外壳 / 方向按钮 / 槽位 / 悬浮提示跟随暗色主题。 */
+.ra4-nav {
+  color: var(--prts-page-text, #202122);
+}
+html.skin-theme-clientpref-night body .ra4-nav {
+  background: var(--prts-page-card-bg, #1a1b1c);
+  border-color: var(--prts-page-border, #54595d);
+  color: var(--prts-page-text, #f0f0f0);
+}
+html.skin-theme-clientpref-night body .ra4-nav__stage {
+  border-color: var(--prts-page-border, #54595d);
+}
+html.skin-theme-clientpref-night body .ra4-nav__mapbox {
+  background: var(--prts-page-subtle-bg, #232425);
+  border-color: var(--prts-page-border, #54595d);
+}
+html.skin-theme-clientpref-night body .ra4-nav [data-dir],
+html.skin-theme-clientpref-night body .ra4-nav__slot {
+  background: var(--prts-page-subtle-bg, #232425);
+  color: var(--prts-page-text, #f0f0f0);
+  border-color: var(--prts-page-border, #54595d);
+}
+html.skin-theme-clientpref-night body .ra4-nav [data-dir]:hover,
+html.skin-theme-clientpref-night body .ra4-nav__slot:hover {
+  background: var(--prts-muted-section-bg, #2d2e30);
+  border-color: #5ddcff;
+  color: #5ddcff;
+}
+html.skin-theme-clientpref-night body .ra4-nav [data-dir]:disabled,
+html.skin-theme-clientpref-night body .ra4-nav__slot.is-empty {
+  background: #1a1b1c;
+  color: var(--prts-muted-text, #8d8d8d);
+  border-color: #3a3d40;
+}
+html.skin-theme-clientpref-night body .ra4-nav__slot.is-current {
+  background: #232830; /* dark_variant(#eaf3ff) */
+  border-color: #5ddcff;
+  box-shadow: inset 0 0 0 2px #5ddcff;
+  color: #f0f0f0;
+}
+html.skin-theme-clientpref-night body .ra4-nav__tooltip {
+  background: #202122;
+  color: #eaecf0;
+  border-color: #54595d;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+html.skin-theme-clientpref-night body .ra4-nav__tooltip hr {
+  border-top-color: #54595d;
+}

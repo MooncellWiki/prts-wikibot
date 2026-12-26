@@ -1866,6 +1866,21 @@ async def step_event_shop(c: Ctx) -> None:
     )
 
 
+@step("ra4_xbevent")
+async def step_ra4_xbevent(c: Ctx) -> None:
+    """§13.21：生息演算区块地图导航器暗色适配 + 生息演算事件表头浅色白字。"""
+    await c.edit(
+        "微件:BlockStageMapViewer",
+        edit_style_tag(with_block("ra4-nav-dark", "ra4_nav.css", NOTE)),
+        "区块地图导航器外壳 / 方向按钮 / 槽位 / 悬浮提示补暗色适配（含 os 分支）",
+    )
+    await c.edit(
+        "微件:XbEvent",
+        edit_style_tag(with_block("xbevent-title", "xbevent.css", NOTE)),
+        "深灰标题栏 th.title 补足特指度保持白字（浅色下不再被皮肤 th 规则压成深字）",
+    )
+
+
 @step("os_branch")
 async def step_os_branch(c: Ctx) -> None:
     """§3：由 night 规则机械生成 os 分支。"""
