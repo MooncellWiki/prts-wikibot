@@ -26,6 +26,7 @@ th.navbox-group,
 .navbox-subgroup .navbox-title {
   background: #85c1f7;
 }
+/* 二级子框标题沿用 .navbox-title 固定白字（与 Vector 原设计及 Pathnav2 一致，见 docs/主题适配盘点.md §7.2） */
 .navbox-subgroup .navbox-group,
 .navbox-subgroup .navbox-abovebelow {
   background: #ebf7fe;
