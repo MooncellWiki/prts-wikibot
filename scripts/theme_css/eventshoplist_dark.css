@@ -1,0 +1,118 @@
+/* 模块:EventShopList 自带档位色与分组标题的暗色适配（浅色沿用模块内联色，暗色压暗以保文字与链接可读）。
+   os 分支由 theme_os.py 从下方 night 规则自动生成。 */
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-gold,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-orange,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-tan {
+  background: #6f451e !important;
+  color: #f8f1e7 !important;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-purple,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-lavender {
+  background: #563463 !important;
+  color: #f7effa !important;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-blue {
+  background: #244766 !important;
+  color: #eef6ff !important;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-gray,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-white {
+  background: #3e454c !important;
+  color: #f1f3f5 !important;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-onestar {
+  background: linear-gradient(90deg, #34383d, #3a4047 7%, #2f4352, #2b3036) !important;
+  color: #f1f3f5 !important;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-reprint,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-rainbow,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-rarity-gradient {
+  background: linear-gradient(90deg, #275263, #543d73) !important;
+  color: #f6f1ff !important;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-gold a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-orange a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-tan a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-purple a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-lavender a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-blue a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-gray a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-white a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-onestar a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-reprint a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-tone-rainbow a,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-item.eventshoplist-rarity-gradient a {
+  color: #d7e6ff !important;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-group,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section {
+  color: #f1f3f5;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-title:not([style*="background"]) {
+  background: #30343a !important;
+  color: #f1f3f5 !important;
+}
+
+/* 半透明浅色渐变底（如 #EAEBEE40）：先垫一层浅色不透明底，防止暗色下透出深底导致深字降到 2.1:1；
+   下方命中金/紫阶段的专用规则特指度相同且靠后，会将其升级为暗色渐变配浅字。 */
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-fixed-light[style*="#EAEBEE40"],
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-fixed-light[style*="#eaebee40"] {
+  background-color: #eaebee !important;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-gold .eventshoplist-section-title,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-title[style*="#F1E944"],
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-title[style*="#f1e944"],
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-title[style*="#F4CF36"],
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-title[style*="#f4cf36"] {
+  background: linear-gradient(45deg, #6f5f16, #6b421f, #30343a 45%) !important;
+  color: #fff4cf !important;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-purple .eventshoplist-section-title,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-title[style*="#C0C0D5"],
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-title[style*="#c0c0d5"],
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-title[style*="#9191b2"] {
+  background: linear-gradient(45deg, #4d4f75, #30343a 45%) !important;
+  color: #f1f0ff !important;
+}
+
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-gray .eventshoplist-section-title,
+html.skin-theme-clientpref-night .eventshoplist .eventshoplist-section-infinite .eventshoplist-section-title {
+  background: #3b3f46 !important;
+  color: #f1f3f5 !important;
+}
+
+/* Vector 2022 的默认主题小工具会给 wikitable td 铺不透明深底，遮住 tr 上的档位色与自定义行底色。 */
+html.skin-theme-clientpref-night body.skin-vector-2022 table.wikitable.eventshoplist tr.eventshoplist-item > td:not([style*="background"]),
+html.skin-theme-clientpref-night body.skin-vector-2022 table.wikitable.eventshoplist tr.eventshoplist-fixed-light > td:not([style*="background"]) {
+  background-color: transparent !important;
+  color: inherit;
+}
+
+.eventshoplist .eventshoplist-fixed-light a,
+.eventshoplist .eventshoplist-fixed-light .mw-collapsible-toggle,
+.eventshoplist .eventshoplist-fixed-light .mw-collapsible-toggle .mw-collapsible-text {
+  color: #005a82;
+}
+.eventshoplist .eventshoplist-fixed-light a:visited {
+  color: #2c6b88;
+}
+html.skin-theme-clientpref-night body.skin-vector-2022 .eventshoplist .eventshoplist-fixed-light a {
+  color: #005a82 !important;
+}
+html.skin-theme-clientpref-night body.skin-vector-2022 .eventshoplist .eventshoplist-fixed-light a:visited {
+  color: #2c6b88 !important;
+}
+
+.eventshoplist td img {
+  vertical-align: middle;
+}

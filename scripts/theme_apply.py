@@ -154,7 +154,8 @@ class Ctx:
             new,
             SUMMARY.format(what),
             baserevid=None if page.missing else page.revid,
-            nocreate=not create,
+            nocreate=not page.missing,
+            createonly=page.missing,
         )
         self.written.append(title)
         print(f"  ✔ {title}")
@@ -549,14 +550,120 @@ EVENT_SHOP_TONES = """
 -- 模块自带的档位色才加暗色类（暗色值在 模板:EventShopList/styles.css）。
 -- 调用方自定义的颜色、渐变不加：它们的配色由调用方决定，暗色下原样保留。
 local toneClassTable = {
-	["金"] = "eventshoplist-tone-gold",
-	["紫"] = "eventshoplist-tone-purple",
-	["蓝"] = "eventshoplist-tone-blue",
-	["灰"] = "eventshoplist-tone-gray",
-	["复刻"] = "eventshoplist-tone-reprint",
-	["彩"] = "eventshoplist-tone-rainbow",
+\t["金"] = "eventshoplist-tone-gold",
+\t["紫"] = "eventshoplist-tone-purple",
+\t["蓝"] = "eventshoplist-tone-blue",
+\t["灰"] = "eventshoplist-tone-gray",
+\t["复刻"] = "eventshoplist-tone-reprint",
+\t["彩"] = "eventshoplist-tone-rainbow",
+\t["一星"] = "eventshoplist-tone-onestar",
 }
 """
+
+
+def _event_shop_r2(text: str) -> str | None:
+    """模块:EventShopList（基于 2026-11 Enko 重构版 r449273）：
+
+    - 恢复内置档位暗色类（eventshoplist-tone-*，含「一星」）与 TemplateStyles 引用
+    - 表格宽度 width:600px → width:min(600px, 100%)
+    - 调用方给了自定义底色但未给文字色时补固定深字 #202122，并挂 eventshoplist-fixed-light
+      让行内链接同样使用深蓝（避免暗色浅青链接压浅底）
+    - 保留行内 style 的 gsub 拼法（不破坏调用方与「一星」的 %% 转义）
+    - 顺手清掉重构后残留的未替换属性 __curColl__
+    """
+    if "eventshoplist-tone-onestar" in text and "eventshoplist-fixed-light" in text:
+        return None
+    if "toneClassTable" in text:
+        raise SystemExit("模块:EventShopList 含旧版 toneClassTable，请人工核对后再改")
+
+    text = replace_once(
+        text,
+        "local p = {}\n",
+        "local p = {}\n" + EVENT_SHOP_FIXED_TEXT + EVENT_SHOP_TONES,
+    )
+    text = replace_once(
+        text,
+        '\tif import_func then\n\t\ttable.insert(res_table, list_func .. "\\n")\n\tend\n',
+        '\tif import_func then\n\t\ttable.insert(res_table, list_func .. "\\n")\n\tend\n'
+        "\ttable.insert(res_table, frame:extensionTag{ name = 'templatestyles', "
+        "args = { src = 'EventShopList/styles.css' } } .. \"\\n\")\n",
+    )
+    text = replace_once(
+        text,
+        "width:600px;max-width:100%%;",
+        "width:min(600px, 100%%);max-width:100%%;",
+    )
+    # 折叠组标题（G）
+    text = replace_once(
+        text,
+        '\t\t\t\tlocal style_text = ""\n'
+        "\t\t\t\tif datum_table[3] or datum_table[4] then\n"
+        '\t\t\t\t\tstyle_text = "style=\\"text-align:center;"\n'
+        '\t\t\t\t\tif datum_table[3] then style_text = style_text.."background:"..datum_table[3]..";" end\n'
+        '\t\t\t\t\tif datum_table[4] then style_text = style_text.."color:"..datum_table[4]..";" end\n'
+        '\t\t\t\t\tstyle_text = style_text .."\\""\n'
+        "\t\t\t\tend\n",
+        '\t\t\t\tlocal style_text = ""\n'
+        '\t\t\t\tlocal bg = mw.text.trim(datum_table[3] or "")\n'
+        '\t\t\t\tlocal fg = mw.text.trim(datum_table[4] or "")\n'
+        '\t\t\t\tif bg ~= "" or fg ~= "" then\n'
+        '\t\t\t\t\tlocal fixed_fg = fg == "" and isColor(bg)\n'
+        '\t\t\t\t\tstyle_text = (fixed_fg and \'class="eventshoplist-fixed-light" \' or "") .. "style=\\"text-align:center;"\n'
+        '\t\t\t\t\tif bg ~= "" then style_text = style_text.."background:"..bg..";" end\n'
+        '\t\t\t\t\tif fg ~= "" then style_text = style_text.."color:"..fg..";" '
+        'elseif fixed_fg then style_text = style_text.."color:"..FIXED_TEXT_COLOR..";" end\n'
+        '\t\t\t\t\tstyle_text = style_text .."\\""\n'
+        "\t\t\t\tend\n",
+    )
+    # 普通标题（X）：同步挂 eventshoplist-section-title，让金/紫阶段半透明渐变在暗色下走暗色渐变规则
+    text = replace_once(
+        text,
+        "\t\t\tif datum_table[3] or datum_table[4] then\n"
+        '\t\t\t\tlocal str = "|style=\\"text-align:center; "\n'
+        '\t\t\t\tif datum_table[3] then str = str.."background:"..datum_table[3].."; " end\n'
+        '\t\t\t\tif datum_table[4] then str = str.."color:"..datum_table[4]..";" end\n'
+        '\t\t\t\tstr = str..string.format("\\" colspan=4|\'\'\'%s\'\'\'\\n", name)\n',
+        '\t\t\tlocal bg = mw.text.trim(datum_table[3] or "")\n'
+        '\t\t\tlocal fg = mw.text.trim(datum_table[4] or "")\n'
+        '\t\t\tif bg ~= "" or fg ~= "" then\n'
+        '\t\t\t\tlocal fixed_fg = fg == "" and isColor(bg)\n'
+        '\t\t\t\tlocal cls = fixed_fg and "eventshoplist-section-title eventshoplist-fixed-light" or "eventshoplist-section-title"\n'
+        '\t\t\t\tlocal str = "|class=\\"" .. cls .. "\\" style=\\"text-align:center; "\n'
+        '\t\t\t\tif bg ~= "" then str = str.."background:"..bg.."; " end\n'
+        '\t\t\t\tif fg ~= "" then str = str.."color:"..fg..";" '
+        'elseif fixed_fg then str = str.."color:"..FIXED_TEXT_COLOR..";" end\n'
+        '\t\t\t\tstr = str..string.format("\\" colspan=4|\'\'\'%s\'\'\'\\n", name)\n',
+    )
+    # 注释（C）：去掉未替换的 __curColl__
+    text = replace_once(
+        text,
+        '\t\t\tlocal str = "|__style__ __curColl__ colspan=4|%s\\n"\n',
+        '\t\t\tlocal str = "|__style__ colspan=4|%s\\n"\n',
+    )
+    # 商品行：档位类 / 自定义浅底深字 + 清理 __curColl__
+    text = replace_once(
+        text,
+        "\t\t\t--换行\n"
+        "\t\t\tlocal str = '|-__style__ __curColl__\\n'\n"
+        '\t\t\tif color~="" or textColor~="" then\n'
+        '\t\t\t\tstr = str:gsub("__style__", string.format("style=\\"background:%s;color:%s\\"", colorTable[color] or color, textColor) )\n'
+        "\t\t\telse\n"
+        '\t\t\t\tstr = str:gsub("__style__ ", "")\n'
+        "\t\t\tend\n",
+        '\t\t\tlocal toneClass = toneClassTable[color] and ("eventshoplist-item " .. toneClassTable[color]) or nil\n'
+        '\t\t\tlocal fixedLight = textColor == "" and isColor(color) and not toneClassTable[color]\n'
+        "\t\t\tif fixedLight then textColor = FIXED_TEXT_COLOR end\n"
+        '\t\t\tlocal rowClass = toneClass or (fixedLight and "eventshoplist-fixed-light" or nil)\n'
+        "\t\t\t--换行\n"
+        "\t\t\tlocal str = '|-__style__ __curColl__\\n'\n"
+        '\t\t\tif color~="" or textColor~="" then\n'
+        '\t\t\t\tstr = str:gsub("__style__", string.format("style=\\"background:%s;color:%s\\"", colorTable[color] or color, textColor) )\n'
+        "\t\t\telse\n"
+        '\t\t\t\tstr = str:gsub("__style__ ", "")\n'
+        "\t\t\tend\n"
+        "\t\t\tstr = str:gsub(\"__curColl__\", rowClass and ('class=\"' .. rowClass .. '\"') or \"\")\n",
+    )
+    return text
 
 
 def event_shop_tone_classes(text: str) -> str | None:
@@ -839,17 +946,6 @@ async def step_d_class(c: Ctx) -> None:
             ),
         ),
         "卡片底色、分隔线改用语义变量（带暗色值）",
-    )
-    await c.edit(
-        "模块:EventShopList",
-        chain(event_shop_tone_classes, event_shop_fixed_text),
-        "模块自带的档位色加暗色类并输出 EventShopList/styles.css（行内样式的拼法不变，"
-        "自定义颜色 / 渐变不加类）；有底色没文字色的行文字固定深色",
-    )
-    await c.edit(
-        "模板:EventShopList/styles.css",
-        with_block("eventshoplist-align", "eventshoplist.css", NOTE),
-        "图标与文字垂直居中",
     )
     await c.edit(
         "模块:EnemyStageAppearance",
@@ -1750,6 +1846,23 @@ async def step_interactive_r2(c: Ctx) -> None:
             "                    maxWidth: parseInt(e.children[1].dataset.size),",
         ),
         "干员密录蚀刻章 tippy6 浮层跟随暗色切换 dark-border",
+    )
+
+
+@step("event_shop")
+async def step_event_shop(c: Ctx) -> None:
+    """§13.21：恢复 模块:EventShopList 暗色档位适配并重建 模板:EventShopList/styles.css。"""
+    await c.edit(
+        "模板:EventShopList/styles.css",
+        with_block("eventshoplist-dark", "eventshoplist_dark.css", NOTE),
+        "重建活动商店暗色档位与链接样式（含「一星」与 os 分支）",
+        create=True,
+    )
+    await c.edit(
+        "模块:EventShopList",
+        _event_shop_r2,
+        "恢复内置档位暗色类与 EventShopList/styles.css 引用（保留新版折叠与 %% 转义）；"
+        "自定义浅底行补固定深字与深蓝链接；表格宽度改 min(600px, 100%)",
     )
 
 

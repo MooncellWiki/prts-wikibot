@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from theme_apply import (
     _duel_channel_titlebar,
+    _event_shop_r2,
     _simple_collapse_styles,
     _simple_collapse_tpl,
     place_page_block,
@@ -80,3 +81,51 @@ def test_duel_channel_titlebar_idempotent() -> None:
     assert out.startswith(".duel-channel-article .titlebar { color: #fff; }\n")
     assert _duel_channel_titlebar(out) == out
 
+
+def test_event_shop_r2_preserves_gsub_and_is_idempotent() -> None:
+    lua = (
+        "local p = {}\n"
+        "function p.list(frame)\n"
+        '\tif import_func then\n\t\ttable.insert(res_table, list_func .. "\\n")\n'
+        "\tend\n"
+        "\ttable.insert(res_table, string.format("
+        '\'{| class="wikitable logo eventshoplist" '
+        'style="width:600px;max-width:100%%;"\\n\'))\n'
+        '\t\t\t\tlocal style_text = ""\n'
+        "\t\t\t\tif datum_table[3] or datum_table[4] then\n"
+        '\t\t\t\t\tstyle_text = "style=\\"text-align:center;"\n'
+        '\t\t\t\t\tif datum_table[3] then style_text = style_text..'
+        '"background:"..datum_table[3]..";" end\n'
+        '\t\t\t\t\tif datum_table[4] then style_text = style_text..'
+        '"color:"..datum_table[4]..";" end\n'
+        '\t\t\t\t\tstyle_text = style_text .."\\""\n'
+        "\t\t\t\tend\n"
+        "\t\t\tif datum_table[3] or datum_table[4] then\n"
+        '\t\t\t\tlocal str = "|style=\\"text-align:center; "\n'
+        '\t\t\t\tif datum_table[3] then str = str.."background:"..'
+        'datum_table[3].."; " end\n'
+        '\t\t\t\tif datum_table[4] then str = str.."color:"..'
+        'datum_table[4]..";" end\n'
+        '\t\t\t\tstr = str..string.format("\\" colspan=4|\'\'\'%s\'\'\'\\n", name)\n'
+        '\t\t\tlocal str = "|__style__ __curColl__ colspan=4|%s\\n"\n'
+        "\t\t\t--换行\n"
+        "\t\t\tlocal str = '|-__style__ __curColl__\\n'\n"
+        '\t\t\tif color~="" or textColor~="" then\n'
+        '\t\t\t\tstr = str:gsub("__style__", string.format('
+        '"style=\\"background:%s;color:%s\\"", colorTable[color] or color, '
+        "textColor) )\n"
+        "\t\t\telse\n"
+        '\t\t\t\tstr = str:gsub("__style__ ", "")\n'
+        "\t\t\tend\n"
+        "end\n"
+    )
+    out = _event_shop_r2(lua)
+    assert out is not None
+    assert "EventShopList/styles.css" in out
+    assert "width:min(600px, 100%%);max-width:100%%;" in out
+    assert "eventshoplist-tone-onestar" in out
+    assert "eventshoplist-section-title" in out
+    assert "eventshoplist-fixed-light" in out
+    assert 'str:gsub("__style__"' in out
+    assert 'str:gsub("__curColl__"' in out
+    assert _event_shop_r2(out) is None
